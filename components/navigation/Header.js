@@ -1,0 +1,503 @@
+import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
+import Link from "next/link";
+import Image from "next/image";
+
+import { ChevronDown, ArrowRight, Menu, X, Check, Globe } from "lucide-react";
+
+import HeaderDropdown from "./HeaderDropdown";
+
+import styles from "../../styles/navigation/Header.module.css";
+
+const PRODUCT_LINKS = [
+  {
+    label: "Opportunity discovery",
+    description: "Find your next customers and buying signals.",
+    id: "discover",
+    image: "/illustrations/navigation/discover.png",
+  },
+  {
+    label: "Company intelligence",
+    description: "Dig deeper into companies and their relationships.",
+    id: "explore",
+    image: "/illustrations/navigation/explore.png",
+  },
+  {
+    label: "Market monitoring",
+    description: "Stay ahead of your market and competitors.",
+    id: "monitor",
+    image: "/illustrations/navigation/monitor.png",
+  },
+];
+
+const USE_CASE_LINKS = [
+  {
+    label: "Software & ERP integrators",
+    description: "Find implementation and migration projects.",
+    id: "integrators",
+    image: "/illustrations/navigation/integrators.png",
+  },
+  {
+    label: "IT consulting & services",
+    description: "Identify emerging IT needs.",
+    id: "consulting",
+    image: "/illustrations/navigation/consulting.png",
+  },
+  {
+    label: "Cybersecurity & infrastructure",
+    description: "Discover security and infrastructure projects.",
+    id: "cybersecurity",
+    image: "/illustrations/navigation/cybersecurity.png",
+  },
+  {
+    label: "Software vendors & digital agencies",
+    description: "Find new customers for your solutions.",
+    id: "software",
+    image: "/illustrations/navigation/software.png",
+  },
+];
+
+const NAVIGATION_LINKS = [
+  { label: "Data sources", id: "data-sources" },
+  { label: "Pricing", id: "pricing" },
+];
+
+const LANGUAGES = [
+  {
+    code: "en",
+    label: "English",
+    flag: "/flags/united-kingdom.svg",
+  },
+  {
+    code: "fr",
+    label: "Français",
+    flag: "/flags/france.svg",
+  },
+  {
+    code: "nl",
+    label: "Nederlands",
+    flag: "/flags/netherlands.svg",
+  },
+];
+
+export default function Header({ onEarlyAccess, onLogin }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+
+  const [activeMenu, setActiveMenu] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const [showEarlyAccess, setShowEarlyAccess] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const currentLanguage = router.locale || "en";
+
+  const overlayVisible = Boolean(activeMenu) || mobileMenuOpen;
+
+  // Detect whether the hero CTA is still visible
+  useEffect(() => {
+    const heroButton = document.getElementById("hero-early-access");
+
+    if (!heroButton) {
+      setShowEarlyAccess(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setShowEarlyAccess(
+          !entry.isIntersecting && entry.boundingClientRect.top < 92,
+        );
+      },
+      {
+        threshold: 0,
+        rootMargin: "-92px 0px 0px 0px",
+      },
+    );
+
+    observer.observe(heroButton);
+
+    return () => observer.disconnect();
+  }, [router.asPath]);
+
+  // Detect scroll position
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 24);
+    }
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  // Close menus with Escape
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setActiveMenu(null);
+        setMobileMenuOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  // Close menus when navigating
+  useEffect(() => {
+    function handleRouteChange() {
+      setActiveMenu(null);
+      setMobileMenuOpen(false);
+    }
+
+    router.events.on("routeChangeStart", handleRouteChange);
+    router.events.on("hashChangeStart", handleRouteChange);
+
+    return () => {
+      router.events.off("routeChangeStart", handleRouteChange);
+      router.events.off("hashChangeStart", handleRouteChange);
+    };
+  }, [router.events]);
+
+  function closeMenus() {
+    setActiveMenu(null);
+    setMobileMenuOpen(false);
+  }
+
+  function closeDropdown(menu) {
+    setActiveMenu((previous) => (previous === menu ? null : previous));
+  }
+
+  function toggleDropdown(menu) {
+    setActiveMenu((previous) => (previous === menu ? null : menu));
+  }
+
+  function handleEarlyAccess() {
+    closeMenus();
+    onEarlyAccess?.();
+  }
+
+  function handleLogin() {
+    closeMenus();
+
+    if (onLogin) {
+      onLogin();
+    } else {
+      onEarlyAccess?.();
+    }
+  }
+
+  function handleLanguageChange(locale) {
+    closeMenus();
+
+    router.push(router.asPath, router.asPath, {
+      locale,
+      scroll: false,
+    });
+  }
+
+  return (
+    <>
+      <div
+        className={`${styles.overlay} ${
+          activeMenu || mobileMenuOpen ? styles.overlayVisible : ""
+        }`}
+        onClick={closeMenus}
+        aria-hidden="true"
+      />
+
+      <header
+        className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}
+      >
+        <div className={styles.container}>
+          <div className={styles.left}>
+            <Link
+              href="/"
+              className={styles.logoLink}
+              aria-label="DealMine"
+              onClick={closeMenus}
+            >
+              <Image
+                src="/logo/logo.png"
+                alt=""
+                width={36}
+                height={36}
+                className={styles.logo}
+                priority
+              />
+
+              <span className={styles.logoText}>dealmine</span>
+            </Link>
+
+            <nav
+              className={styles.navigation}
+              aria-label={t("Main navigation")}
+            >
+              <HeaderDropdown
+                id="product"
+                label="Product"
+                items={PRODUCT_LINKS}
+                isOpen={activeMenu === "product"}
+                onOpen={() => setActiveMenu("product")}
+                onClose={() => closeDropdown("product")}
+                onToggle={() => toggleDropdown("product")}
+                onNavigate={closeMenus}
+              />
+
+              <HeaderDropdown
+                id="use-cases"
+                label="Use cases"
+                items={USE_CASE_LINKS}
+                isOpen={activeMenu === "use-cases"}
+                onOpen={() => setActiveMenu("use-cases")}
+                onClose={() => closeDropdown("use-cases")}
+                onToggle={() => toggleDropdown("use-cases")}
+                onNavigate={closeMenus}
+              />
+
+              {NAVIGATION_LINKS.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  className={styles.navLink}
+                  onMouseEnter={() => setActiveMenu(null)}
+                  onClick={closeMenus}
+                >
+                  {t(item.label)}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Right navigation */}
+          <div className={styles.actions}>
+            <div
+              className={styles.languageSelector}
+              onMouseEnter={() => {
+                if (window.matchMedia("(hover: hover)").matches) {
+                  setActiveMenu("language");
+                }
+              }}
+              onMouseLeave={() => closeDropdown("language")}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  closeDropdown("language");
+                }
+              }}
+            >
+              <button
+                type="button"
+                className={styles.languageButton}
+                aria-label={t("Select language")}
+                aria-expanded={activeMenu === "language"}
+                aria-controls="language-navigation"
+                onClick={() => toggleDropdown("language")}
+              >
+                <Globe size={16} strokeWidth={1.7} />
+                {currentLanguage.toUpperCase()}
+
+                <ChevronDown
+                  size={13}
+                  className={`${styles.chevron} ${
+                    activeMenu === "language" ? styles.chevronOpen : ""
+                  }`}
+                />
+              </button>
+
+              <div
+                id="language-navigation"
+                className={`${styles.languageWrapper} ${
+                  activeMenu === "language" ? styles.languageWrapperOpen : ""
+                }`}
+                inert={activeMenu !== "language"}
+              >
+                <div className={styles.languageContent}>
+                  {LANGUAGES.map((language) => (
+                    <button
+                      key={language.code}
+                      type="button"
+                      className={styles.languageOption}
+                      onClick={() => handleLanguageChange(language.code)}
+                      aria-current={
+                        currentLanguage === language.code ? "true" : undefined
+                      }
+                    >
+                      <Image
+                        src={language.flag}
+                        alt=""
+                        width={22}
+                        height={22}
+                        className={styles.flag}
+                        unoptimized
+                      />
+
+                      <span>{language.label}</span>
+
+                      {currentLanguage === language.code && (
+                        <Check size={14} className={styles.languageCheck} />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className={styles.login}
+              onClick={handleLogin}
+            >
+              {t("Log in")}
+            </button>
+
+            <div
+              className={`${styles.ctaWrapper} ${
+                showEarlyAccess ? styles.ctaWrapperVisible : ""
+              }`}
+              inert={!showEarlyAccess}
+            >
+              <button
+                type="button"
+                className={styles.cta}
+                onClick={handleEarlyAccess}
+              >
+                {t("Get early access")}
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile menu toggle */}
+          <button
+            type="button"
+            className={styles.mobileToggle}
+            onClick={() => {
+              setActiveMenu(null);
+              setMobileMenuOpen((previous) => !previous);
+            }}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileMenuOpen ? t("Close menu") : t("Open menu")}
+          >
+            {mobileMenuOpen ? <X size={25} /> : <Menu size={25} />}
+          </button>
+        </div>
+
+        {/* Mobile navigation */}
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-navigation"
+            className={styles.mobileMenu}
+            aria-label={t("Main navigation")}
+          >
+            <div className={styles.mobileGroup}>
+              <span className={styles.mobileGroupTitle}>{t("Product")}</span>
+
+              {PRODUCT_LINKS.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  className={styles.mobileLink}
+                  onClick={closeMenus}
+                >
+                  <Image
+                    src={item.image}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className={styles.mobileIllustration}
+                  />
+
+                  {t(item.label)}
+                </Link>
+              ))}
+            </div>
+
+            <div className={styles.mobileGroup}>
+              <span className={styles.mobileGroupTitle}>{t("Use cases")}</span>
+
+              {USE_CASE_LINKS.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  className={styles.mobileLink}
+                  onClick={closeMenus}
+                >
+                  <Image
+                    src={item.image}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className={styles.mobileIllustration}
+                  />
+
+                  {t(item.label)}
+                </Link>
+              ))}
+            </div>
+
+            <div className={styles.mobileGroup}>
+              {NAVIGATION_LINKS.map((item) => (
+                <Link
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  className={styles.mobileLink}
+                  onClick={closeMenus}
+                >
+                  {t(item.label)}
+                </Link>
+              ))}
+            </div>
+
+            <div className={styles.mobileLanguages}>
+              {LANGUAGES.map((language) => (
+                <button
+                  key={language.code}
+                  type="button"
+                  onClick={() => handleLanguageChange(language.code)}
+                  className={
+                    currentLanguage === language.code
+                      ? styles.activeLanguage
+                      : ""
+                  }
+                >
+                  {language.flag} {language.code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+
+            <div className={styles.mobileActions}>
+              <button
+                type="button"
+                className={styles.mobileLogin}
+                onClick={handleLogin}
+              >
+                {t("Log in")}
+              </button>
+
+              <button
+                type="button"
+                className={styles.cta}
+                onClick={handleEarlyAccess}
+              >
+                {t("Get early access")}
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </nav>
+        )}
+      </header>
+    </>
+  );
+}

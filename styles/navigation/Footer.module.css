@@ -1,0 +1,235 @@
+.footer {
+  position: relative;
+  background: #0b0e14;
+  color: var(--color-text-light);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.main {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 56px;
+
+  padding-block: 48px 56px;
+
+  /*border-top: 1px solid rgba(255, 255, 255, 0.12);*/
+}
+
+/* ========================================
+   BRAND
+======================================== */
+
+.brand {
+  min-width: 0;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--color-text-light);
+  text-decoration: none;
+}
+
+.logoImage {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.logoText {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+.description {
+  max-width: 220px;
+  margin: 18px 0 0;
+
+  color: rgba(245, 245, 245, 0.6);
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.navigation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.groupTitle {
+  margin: 0 0 20px;
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+
+  color: var(--color-text-light);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-block;
+
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+
+  color: rgba(245, 245, 245, 0.65);
+  text-decoration: none;
+
+  transition: color var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--color-primary);
+}
+
+.link:focus-visible,
+.logo:focus-visible {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ========================================
+   BOTTOM
+======================================== */
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding-block: 24px 32px;
+
+  /*border-top: 1px solid rgba(255, 255, 255, 0.12);*/
+}
+
+.copyright {
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.6;
+
+  color: rgba(245, 245, 245, 0.5);
+}
+
+/* ========================================
+   LANGUAGE
+======================================== */
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: rgba(245, 245, 245, 0.7);
+}
+
+.languageSelect {
+  padding: 5px 4px;
+
+  font-family: var(--font-body);
+  font-size: 13px;
+
+  color: inherit;
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.languageSelect:hover {
+  color: var(--color-primary);
+}
+
+.languageSelect:focus-visible {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.languageSelect option {
+  background: #0b0e14;
+  color: var(--color-text-light);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+  .main {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .description {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding-block: 36px 40px;
+  }
+
+  .navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+
+  .groupTitle {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+
+  .navigation {
+    gap: 32px 20px;
+  }
+
+  .link {
+    font-size: 13px;
+  }
+}

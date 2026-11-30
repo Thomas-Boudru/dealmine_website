@@ -1,0 +1,278 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background: #090c13;
+
+  --transition-height: clamp(180px, 18vw, 350px);
+
+  padding-top: clamp(100px, 8vw, 150px);
+  padding-bottom: 60px;
+}
+
+/* ========================================
+   BACKGROUND
+======================================== */
+
+.spaceBackground {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  background-image: url("/footer/space-background.png");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.spaceBackground::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(9, 12, 19, 0.45),
+    rgba(9, 12, 19, 0.08) 65%,
+    transparent
+  );
+}
+
+/* ========================================
+   TRANSITIONS
+======================================== */
+
+.transitionTop {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+
+  height: var(--transition-height);
+
+  z-index: -1;
+
+  background-image: url("/footer/space-transition.png");
+  background-position: top center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  pointer-events: none;
+}
+
+.transitionTop::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 25%;
+
+  background: linear-gradient(to bottom, var(--color-background), transparent);
+}
+
+.transitionBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  z-index: -1;
+
+  background: linear-gradient(180deg, rgba(11, 14, 20, 0), #0b0e14);
+
+  pointer-events: none;
+}
+
+/* ========================================
+   LAYOUT
+======================================== */
+
+.container {
+  position: relative;
+
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+
+  min-height: 380px;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding-block: 40px;
+}
+
+.visual {
+  position: relative;
+  min-width: 0;
+}
+
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+.title {
+  margin: 0 0 32px;
+
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 3.5vw, 52px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+
+  color: var(--color-text-light);
+}
+
+.highlight {
+  color: var(--color-primary);
+}
+
+/* ========================================
+   CTA
+======================================== */
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  min-height: 54px;
+  padding: 14px 24px;
+
+  background: var(--color-primary);
+  color: var(--color-text);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-medium);
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.ctaButton:hover {
+  background: var(--color-primary-light);
+
+  box-shadow: 0 4px 24px rgba(223, 194, 155, 0.18);
+
+  transform: translateY(-2px);
+}
+
+.ctaButton svg {
+  transition: transform var(--transition-normal);
+}
+
+.ctaButton:hover svg {
+  transform: translateX(3px);
+}
+
+.ctaButton:active {
+  transform: translateY(0);
+}
+
+.ctaButton:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1024px) {
+  .section {
+    padding-top: 160px;
+    padding-bottom: 40px;
+  }
+
+  .transitionTop {
+    height: 160px;
+  }
+
+  .container {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-top: 140px;
+    padding-bottom: 20px;
+  }
+
+  .transitionTop {
+    height: 140px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .content {
+    padding-block: 24px 0;
+    text-align: center;
+  }
+
+  .title {
+    max-width: 550px;
+    margin-inline: auto;
+    margin-bottom: 24px;
+  }
+
+  .visual {
+    width: 100%;
+  }
+
+  .spaceBackground {
+    background-position: 65% center;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-top: 110px;
+  }
+
+  .transitionTop {
+    height: 110px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .ctaButton {
+    min-height: 50px;
+    padding: 12px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaButton,
+  .ctaButton svg {
+    transition: none;
+  }
+
+  .ctaButton:hover,
+  .ctaButton:hover svg {
+    transform: none;
+  }
+}

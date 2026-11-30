@@ -1,0 +1,402 @@
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.45;
+  isolation: isolate;
+  pointer-events: none;
+
+  /* Position et orientation du projecteur */
+  --projector-x: 67%;
+  --projector-y: 52%;
+  --beam-angle: -5deg;
+  --beam-length: 125%;
+  --beam-height: 60px;
+}
+
+/* ========================================
+   ASTEROID
+======================================== */
+
+.asteroidGroup {
+  position: absolute;
+  top: 14%;
+  right: -2%;
+  width: 65%;
+  z-index: 3;
+
+  animation: asteroidFloat 18s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.asteroidImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+.asteroidLight {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 30% 45%,
+    rgba(248, 227, 195, 0.24) 0%,
+    rgba(223, 194, 155, 0.08) 30%,
+    transparent 60%
+  );
+
+  mask-image: url("/images/footer/asteroid.webp");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+
+  -webkit-mask-image: url("/images/footer/asteroid.webp");
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+
+  mix-blend-mode: screen;
+
+  animation: asteroidLightPulse 8s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+@keyframes asteroidFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+
+@keyframes asteroidLightPulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* ========================================
+   EXPLORATION PROBE
+======================================== */
+
+.probeGroup {
+  position: absolute;
+  top: 28%;
+  left: 3%;
+  width: 44%;
+  z-index: 2;
+
+  animation: probeFloat 10s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.probeImage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  z-index: 2;
+}
+
+@keyframes probeFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-1deg);
+  }
+
+  50% {
+    transform: translate(8px, -10px) rotate(1deg);
+  }
+}
+
+/* ========================================
+   LIGHT BEAM
+======================================== */
+
+.beamOrigin {
+  position: absolute;
+  top: var(--projector-y);
+  left: var(--projector-x);
+  width: var(--beam-length);
+  height: 0;
+
+  transform: rotate(var(--beam-angle));
+  transform-origin: left center;
+
+  z-index: 1;
+}
+
+.beamWrapper {
+  position: absolute;
+  top: calc(var(--beam-height) / -2);
+  left: 0;
+  width: 100%;
+  height: var(--beam-height);
+
+  filter: blur(5px);
+
+  animation: beamPulse 8s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.beam {
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 232, 195, 0.85) 0%,
+    rgba(248, 227, 195, 0.35) 25%,
+    rgba(223, 194, 155, 0.15) 70%,
+    rgba(223, 194, 155, 0) 100%
+  );
+
+  clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
+}
+
+.projectorGlow {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  width: 36px;
+  height: 36px;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 242, 219, 0.9) 0%,
+    rgba(248, 227, 195, 0.35) 25%,
+    transparent 70%
+  );
+
+  animation: projectorPulse 8s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+@keyframes beamPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleY(0.9);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scaleY(1.1);
+  }
+}
+
+@keyframes projectorPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* ========================================
+   TWINKLING STARS
+======================================== */
+
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff4e3;
+  box-shadow: 0 0 5px rgba(248, 227, 195, 0.6);
+
+  animation: starTwinkle var(--star-duration, 5s) ease-in-out
+    var(--star-delay, 0s) infinite;
+
+  animation-play-state: paused;
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* ========================================
+   SHOOTING STARS
+======================================== */
+
+.shootingStar {
+  position: absolute;
+  top: 12%;
+  right: 5%;
+  width: 100px;
+  height: 1px;
+  z-index: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 244, 227, 0.35),
+    #fff4e3
+  );
+
+  opacity: 0;
+
+  animation: shootingStar 19s linear infinite;
+  animation-play-state: paused;
+}
+
+.shootingStarSecondary {
+  top: 5%;
+  right: 45%;
+  width: 65px;
+
+  animation-duration: 27s;
+  animation-delay: 8s;
+}
+
+.shootingStarThird {
+  top: 30%;
+  right: 15%;
+  width: 140px;
+
+  animation-duration: 23s;
+  animation-delay: -12s;
+}
+
+.shootingStarFourth {
+  top: 8%;
+  right: 70%;
+  width: 45px;
+
+  animation-duration: 17s;
+  animation-delay: -8s;
+}
+
+.shootingStarFifth {
+  top: 65%;
+  right: 0;
+  width: 80px;
+
+  animation-duration: 31s;
+  animation-delay: -18s;
+}
+
+@keyframes shootingStar {
+  0%,
+  85% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(145deg);
+  }
+
+  87% {
+    opacity: 0.85;
+  }
+
+  93% {
+    opacity: 0;
+    transform: translate(-260px, 182px) rotate(145deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-260px, 182px) rotate(145deg);
+  }
+}
+
+/* ========================================
+   ANIMATION VISIBILITY
+======================================== */
+
+.sceneActive .asteroidGroup,
+.sceneActive .asteroidLight,
+.sceneActive .probeGroup,
+.sceneActive .beamWrapper,
+.sceneActive .projectorGlow,
+.sceneActive .star,
+.sceneActive .shootingStar {
+  animation-play-state: running;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .scene {
+    max-width: 500px;
+    margin-inline: auto;
+
+    --beam-height: 45px;
+  }
+
+  .asteroidGroup {
+    right: 0;
+  }
+
+  .probeGroup {
+    left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .scene {
+    --beam-height: 32px;
+  }
+
+  .beamWrapper {
+    filter: blur(4px);
+  }
+
+  .projectorGlow {
+    width: 24px;
+    height: 24px;
+    top: -12px;
+    left: -12px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .sceneActive * {
+    animation: none !important;
+  }
+
+  .beamWrapper {
+    opacity: 0.6;
+  }
+
+  .asteroidLight {
+    opacity: 0.4;
+  }
+
+  .star {
+    opacity: 0.5;
+  }
+
+  .shootingStar {
+    display: none;
+  }
+}

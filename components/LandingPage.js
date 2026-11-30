@@ -1,0 +1,55 @@
+import Header from "./navigation/Header";
+import Hero from "./landing/Hero";
+import Footer from "./navigation/Footer";
+import InteractiveDemo from "./landing/InteractiveDemo";
+
+import styles from "../styles/landing/LandingPage.module.css";
+
+export default function LandingPage() {
+  function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }
+
+  function handleEarlyAccess() {
+    scrollToSection("early-access");
+  }
+
+  function handleExplore() {
+    scrollToSection("interactive-demo");
+  }
+
+  return (
+    <div className={styles.page}>
+      <Header onEarlyAccess={handleEarlyAccess} />
+
+      <main>
+        <Hero onEarlyAccess={handleEarlyAccess} onExplore={handleExplore} />
+
+        <InteractiveDemo />
+
+        {/* Discover */}
+
+        {/* Explore */}
+
+        {/* Monitor */}
+
+        {/* Solutions */}
+
+        {/* Data sources */}
+
+        {/* Pricing */}
+
+        {/* Early access */}
+      </main>
+
+      <Footer onEarlyAccess={handleEarlyAccess} />
+    </div>
+  );
+}

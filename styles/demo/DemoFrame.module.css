@@ -1,0 +1,294 @@
+.frame {
+  position: relative;
+
+  width: 100%;
+  margin: 0 auto;
+
+  background: #ffffff;
+  color: #141414;
+
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.14),
+    0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* Browser toolbar */
+
+.toolbar {
+  display: flex;
+  align-items: stretch;
+
+  min-height: 54px;
+
+  background: #f7f7f8;
+  border-bottom: 1px solid #e5e5e7;
+}
+
+.windowControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  gap: 7px;
+  padding: 0 18px;
+}
+
+.windowControls span {
+  display: block;
+
+  width: 11px;
+  height: 11px;
+
+  border-radius: 50%;
+}
+
+.redDot {
+  background: #ff5f57;
+}
+
+.yellowDot {
+  background: #febc2e;
+}
+
+.greenDot {
+  background: #28c840;
+}
+
+/* Navigation tabs */
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+
+  flex: 1;
+  min-width: 0;
+
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tab {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+
+  gap: 8px;
+  padding: 14px 18px;
+
+  border: none;
+  border-right: 1px solid transparent;
+  border-left: 1px solid transparent;
+
+  background: transparent;
+  color: #8b8d95;
+
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.tab svg {
+  flex-shrink: 0;
+}
+
+.tab:hover {
+  color: #141414;
+  background: #eeeeef;
+}
+
+.activeTab {
+  background: #ffffff;
+  color: #141414;
+
+  border-right-color: #e5e5e7;
+  border-left-color: #e5e5e7;
+}
+
+.activeTab:hover {
+  background: #ffffff;
+}
+
+.activeTab::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 18px;
+  right: 18px;
+
+  height: 2px;
+
+  background: var(--color-primary);
+  border-radius: 2px 2px 0 0;
+}
+
+/* Application header */
+
+.appHeader {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+  min-height: 62px;
+  padding: 0 24px;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e9e9eb;
+}
+
+.appBrand {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.appLogo {
+  display: block;
+  width: 24px;
+  height: 24px;
+
+  object-fit: contain;
+}
+
+.appName {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.separator {
+  width: 1px;
+  height: 22px;
+  background: #e5e5e7;
+}
+
+.currentPage {
+  color: #52545b;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Interactive workspace */
+
+.workspace {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 580px;
+
+  background: #f8f9fb;
+}
+
+/* Temporary placeholder */
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+  padding: 24px;
+
+  text-align: center;
+}
+
+.placeholderIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 64px;
+  height: 64px;
+
+  margin-bottom: 8px;
+
+  background: #f0e9df;
+  color: var(--color-primary-dark);
+
+  border-radius: 16px;
+}
+
+.placeholder h3 {
+  margin: 0;
+
+  color: #242424;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.placeholder p {
+  margin: 0;
+
+  color: #92949b;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .tab {
+    flex: 0 0 auto;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .frame {
+    border-radius: 10px;
+  }
+
+  .toolbar {
+    min-height: 48px;
+  }
+
+  .windowControls {
+    gap: 5px;
+    padding: 0 12px;
+  }
+
+  .windowControls span {
+    width: 8px;
+    height: 8px;
+  }
+
+  .tab {
+    font-size: 0.75rem;
+    padding: 12px;
+  }
+
+  .appHeader {
+    min-height: 54px;
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .workspace {
+    min-height: 420px;
+  }
+
+  .currentPage {
+    font-size: 0.75rem;
+  }
+}
