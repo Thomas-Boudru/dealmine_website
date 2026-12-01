@@ -10,65 +10,10 @@
   border-top: 1px solid var(--color-section-line);
   border-bottom: 1px solid var(--color-section-line);
 }
-.container {
-  position: relative;
-
-  width: calc(100% - var(--page-padding) * 2);
-  max-width: calc(var(--container-width) - var(--page-padding) * 2);
-
-  height: 100%;
-  margin: 0 auto;
-}
-.markerTopLeft,
-.markerTopRight,
-.markerBottomLeft,
-.markerBottomRight {
-  position: absolute;
-  z-index: 2;
-
-  width: 8px;
-  height: 8px;
-
-  background: #e9ddcc;
-  border: 1px solid #cdbda7;
-  border-radius: 50%;
-}
-
-.markerTopLeft {
-  top: 0;
-  left: 0;
-  transform: translate(-50%, -50%);
-}
-
-.markerTopRight {
-  top: 0;
-  right: 0;
-  transform: translate(50%, -50%);
-}
-
-.markerBottomLeft {
-  bottom: 0;
-  left: 0;
-  transform: translate(-50%, 50%);
-}
-
-.markerBottomRight {
-  bottom: 0;
-  right: 0;
-  transform: translate(50%, 50%);
-}
 
 @media (max-width: 768px) {
   .divider {
     height: 36px;
     background-size: 16px 16px;
-  }
-
-  .markerTopLeft,
-  .markerTopRight,
-  .markerBottomLeft,
-  .markerBottomRight {
-    width: 6px;
-    height: 6px;
   }
 }

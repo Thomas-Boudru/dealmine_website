@@ -167,7 +167,7 @@ export default function UseCases() {
     <section id="use-cases" className={styles.section}>
       <div className={styles.container}>
         <div className={styles.heading}>
-          <span className={styles.eyebrow}>{t("Use cases")}</span>
+          {/*<span className={styles.eyebrow}>{t("Use cases")}</span>*/}
 
           <h2 className={styles.title}>
             {t("Your expertise. Real opportunities.")}
@@ -208,7 +208,7 @@ export default function UseCases() {
 
           <button
             type="button"
-            className={`${styles.arrow} ${styles.arrowPrevious}`}
+            className={`${styles.arrow} ${styles.arrowLeft}`}
             onClick={() => navigate(-1)}
             aria-label={t("Previous use case")}
           >
@@ -217,7 +217,7 @@ export default function UseCases() {
 
           <button
             type="button"
-            className={`${styles.arrow} ${styles.arrowNext}`}
+            className={`${styles.arrow} ${styles.arrowRight}`}
             onClick={() => navigate(1)}
             aria-label={t("Next use case")}
           >
@@ -238,10 +238,6 @@ export default function UseCases() {
               />
             ))}
           </div>
-
-          <span className={styles.srOnly} aria-live="polite">
-            {t(USE_CASES[activeIndex].title)}
-          </span>
         </div>
       </div>
     </section>

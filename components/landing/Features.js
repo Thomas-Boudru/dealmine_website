@@ -14,8 +14,6 @@ import {
   Bell,
 } from "lucide-react";
 
-import SectionFrame from "./SectionFrame";
-
 import styles from "../../styles/landing/Features.module.css";
 
 const FEATURES = [
@@ -89,6 +87,8 @@ export default function Features() {
 
     const cards = Array.from(stack.querySelectorAll("[data-feature-card]"));
 
+    if (!cards.length) return;
+
     const mediaQuery = window.matchMedia(
       "(min-width: 1025px) and (prefers-reduced-motion: no-preference)",
     );
@@ -140,7 +140,9 @@ export default function Features() {
       frameId = window.requestAnimationFrame(updateCards);
     };
 
-    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("scroll", requestUpdate, {
+      passive: true,
+    });
 
     window.addEventListener("resize", requestUpdate);
 
@@ -164,17 +166,15 @@ export default function Features() {
   }, []);
 
   return (
-    <SectionFrame id="features" className={styles.features}>
+    <section id="features" className={styles.features}>
       <div className={styles.heading}>
         <h2 className={styles.title}>
           {t("Discover more. Know more. Stay ahead.")}
         </h2>
 
-        {
-          <p className={styles.subtitle}>
-            {t("Turn market intelligence into your next business opportunity.")}
-          </p>
-        }
+        <p className={styles.subtitle}>
+          {t("Turn market intelligence into your next business opportunity.")}
+        </p>
       </div>
 
       <div ref={stackRef} className={styles.stack}>
@@ -199,7 +199,9 @@ export default function Features() {
 
                   <span className={styles.featureLabel}>
                     {String(index + 1).padStart(2, "0")}
+
                     <span className={styles.labelDash}>—</span>
+
                     {t(feature.label)}
                   </span>
                 </div>
@@ -208,6 +210,7 @@ export default function Features() {
 
                 <div className={styles.cardDescription}>
                   <p>{t(feature.description)}</p>
+
                   <p>{t(feature.benefit)}</p>
                 </div>
 
@@ -233,6 +236,6 @@ export default function Features() {
           </article>
         ))}
       </div>
-    </SectionFrame>
+    </section>
   );
 }

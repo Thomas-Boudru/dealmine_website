@@ -34,6 +34,12 @@
   --header-height: 65px;
   --header-animation: 350ms cubic-bezier(0.22, 1, 0.36, 1);
   --color-section-line: #e2dcd3;
+
+  --landing-section-width: calc(100% - var(--page-padding) * 2);
+  --landing-section-max-width: calc(
+    var(--container-width) - var(--page-padding) * 2
+  );
+  --landing-section-border: #e0dcd5;
 }
 
 @media (max-width: 768px) {

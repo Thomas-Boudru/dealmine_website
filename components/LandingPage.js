@@ -3,6 +3,7 @@ import Hero from "./landing/Hero";
 import Footer from "./navigation/Footer";
 import InteractiveDemo from "./landing/InteractiveDemo";
 import Features from "./landing/Features";
+import SectionFrame from "./landing/SectionFrame";
 import SectionDivider from "./landing/SectionDivider";
 import UseCases from "./landing/UseCases";
 
@@ -39,11 +40,15 @@ export default function LandingPage() {
 
         <SectionDivider />
 
-        <Features />
+        <SectionFrame>
+          <Features />
+        </SectionFrame>
 
         <SectionDivider />
 
-        <UseCases />
+        <SectionFrame>
+          <UseCases />
+        </SectionFrame>
 
         <SectionDivider />
 

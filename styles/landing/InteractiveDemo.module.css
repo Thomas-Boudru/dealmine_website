@@ -16,10 +16,9 @@
 }
 
 .container {
-  width: 100%;
-  max-width: var(--container-width);
+  width: var(--landing-section-width);
+  max-width: var(--landing-section-max-width);
   margin: 0 auto;
-  padding: 0 var(--page-padding);
 }
 
 .intro {

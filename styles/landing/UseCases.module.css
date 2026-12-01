@@ -1,272 +1,248 @@
 .section {
   position: relative;
-  isolation: isolate;
-
-  padding: var(--section-spacing) 0;
-
-  background: var(--color-background);
-  overflow: hidden;
+  width: 100%;
+  background: #f8f7f5;
+  color: var(--color-text);
 }
 
 .container {
+  position: relative;
   width: 100%;
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: 0 var(--page-padding);
-}
+  min-width: 0;
+  box-sizing: border-box;
 
-/* ==============================
+  margin: 0 auto;
+  padding: var(--section-spacing) var(--page-padding);
+}
+/* ========================================
    SECTION HEADING
-============================== */
+======================================== */
 
 .heading {
-  position: relative;
-  z-index: 1;
-
-  max-width: 900px;
+  max-width: 850px;
   margin: 0 auto 64px;
-
+  padding: 0 20px;
   text-align: center;
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
+  display: inline-block;
+  margin: 0 0 18px;
 
-  margin-bottom: 20px;
+  color: #8b7557;
 
-  color: #927b5e;
-  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
-.eyebrow::before,
-.eyebrow::after {
-  content: "";
-  width: 28px;
-  height: 1px;
-  background: var(--color-primary);
-}
-
-.title {
+.heading h2 {
   margin: 0;
 
-  color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: clamp(2.2rem, 3.5vw, 3.75rem);
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
   font-weight: 600;
-  line-height: 1.12;
+  line-height: 1.15;
   letter-spacing: -0.045em;
-
   text-wrap: balance;
 }
 
-.description {
-  max-width: 700px;
-  margin: 22px auto 0;
+.heading p:not(.eyebrow) {
+  max-width: 680px;
+  margin: 20px auto 0;
 
   color: var(--color-text-secondary);
   font-family: var(--font-body);
   font-size: 1.05rem;
   line-height: 1.7;
-
   text-wrap: balance;
 }
 
-/* ==============================
+/* ========================================
    CAROUSEL
-============================== */
+======================================== */
 
 .carousel {
-  --card-width: 540px;
-  --card-offset: 390px;
+  --card-width: 520px;
+  --card-offset: 48%;
 
   position: relative;
-  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .stage {
   position: relative;
-
   display: grid;
-  grid-template-columns: minmax(0, var(--card-width));
-  justify-content: center;
-  align-items: center;
-
-  padding: 24px 0 42px;
-
-  perspective: 1600px;
-  touch-action: pan-y;
-}
-
-/* ==============================
-   CARDS
-============================== */
-
-.card {
-  position: relative;
-  grid-area: 1 / 1;
-
-  display: flex;
-  flex-direction: column;
+  place-items: center;
 
   width: 100%;
-  min-width: 0;
+  padding: 32px 0 48px;
+}
 
-  padding: 12px;
+/* ========================================
+   CARDS
+======================================== */
 
-  border: 1px solid #e8e1d8;
-  border-radius: 26px;
+.card {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+
+  box-sizing: border-box;
+  width: var(--card-width);
+  padding: 10px;
 
   background: #ffffff;
+  border: 1px solid #e5e2dd;
+  border-radius: 24px;
 
   box-shadow:
-    0 24px 60px rgba(65, 48, 28, 0.09),
-    0 4px 12px rgba(65, 48, 28, 0.03);
+    0 16px 40px rgba(30, 25, 20, 0.06),
+    0 4px 12px rgba(30, 25, 20, 0.025);
 
   transform-origin: center center;
 
   transition:
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 550ms ease,
-    filter 550ms ease,
-    box-shadow 550ms ease;
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 500ms ease,
+    filter 500ms ease,
+    box-shadow 500ms ease;
+
+  will-change: transform, opacity, filter;
 }
 
-/* Central card */
+/* ACTIVE CARD */
 
 .active {
-  z-index: 3;
+  position: relative;
+  top: auto;
+  left: auto;
 
+  z-index: 3;
   opacity: 1;
   filter: blur(0);
 
-  transform: translateX(0) translateY(0) scale(1) rotate(-0.5deg);
+  transform: translateX(0) scale(1) rotate(-0.4deg);
 
   box-shadow:
-    0 30px 70px rgba(85, 62, 32, 0.13),
-    0 6px 20px rgba(85, 62, 32, 0.05);
+    0 24px 55px rgba(30, 25, 20, 0.09),
+    0 6px 16px rgba(30, 25, 20, 0.035);
 }
 
-/* Left card */
+/* PREVIOUS CARD */
 
 .previous {
   z-index: 1;
-
   opacity: 0.48;
-  filter: blur(1.3px);
+  filter: blur(4px);
 
-  transform: translateX(calc(-1 * var(--card-offset))) translateY(22px)
-    scale(0.86) rotate(-2deg);
-
-  cursor: pointer;
-}
-
-/* Right card */
-
-.next {
-  z-index: 1;
-
-  opacity: 0.48;
-  filter: blur(1.3px);
-
-  transform: translateX(var(--card-offset)) translateY(22px) scale(0.86)
-    rotate(2deg);
-
-  cursor: pointer;
-}
-
-.previous:hover,
-.next:hover {
-  opacity: 0.72;
-  filter: blur(0.6px);
-}
-
-/* Fourth card stays behind the others */
-
-.hidden {
-  z-index: 0;
-
-  opacity: 0;
-  filter: blur(5px);
-
-  transform: translateX(0) translateY(40px) scale(0.72);
+  transform: translateX(calc(-50% - var(--card-offset))) translateY(24px)
+    scale(0.88) rotate(-2.5deg);
 
   pointer-events: none;
 }
 
-/* ==============================
-   CARD PHOTOGRAPHY
-============================== */
+/* NEXT CARD */
+
+.next {
+  z-index: 1;
+  opacity: 0.48;
+  filter: blur(4px);
+
+  transform: translateX(calc(-50% + var(--card-offset))) translateY(24px)
+    scale(0.88) rotate(2.5deg);
+
+  pointer-events: none;
+}
+
+/* HIDDEN CARD */
+
+.hidden {
+  z-index: 0;
+  opacity: 0;
+  filter: blur(6px);
+
+  transform: translateX(-50%) translateY(30px) scale(0.78);
+
+  pointer-events: none;
+}
+
+/* ========================================
+   CARD IMAGE
+======================================== */
 
 .cardImage {
   position: relative;
-
   width: 100%;
-  aspect-ratio: 2.25 / 1;
+  aspect-ratio: 2.2 / 1;
 
-  border-radius: 17px;
   overflow: hidden;
+  border-radius: 16px;
 
-  background: linear-gradient(135deg, #e8ded0, #c5b7a5);
+  background: linear-gradient(135deg, #eeece9 0%, #dedbd6 100%);
 }
 
 .image {
+  display: block;
+  width: 100%;
+  height: 100%;
+
   object-fit: cover;
   object-position: center;
 }
 
-/* ==============================
+/* ========================================
    CARD CONTENT
-============================== */
+======================================== */
 
 .cardContent {
-  flex: 1;
-  padding: 26px 20px 24px;
+  padding: 24px 22px 26px;
 }
 
+.cardContent h3,
 .cardTitle {
   margin: 0;
 
   color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-size: 1.5rem;
   font-weight: 600;
-  line-height: 1.2;
   letter-spacing: -0.035em;
-
-  text-wrap: balance;
+  line-height: 1.25;
 }
 
-.cardDescription {
+.cardDescription,
+.description {
   margin: 12px 0 0;
 
   color: var(--color-text-secondary);
   font-family: var(--font-body);
-  font-size: 0.94rem;
-  line-height: 1.65;
+  font-size: 0.875rem;
+  line-height: 1.7;
 }
 
-/* ==============================
+/* ========================================
    EXAMPLE PROMPTS
-============================== */
+======================================== */
 
 .prompts {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 12px;
 
   margin-top: 24px;
 }
 
-.promptsLabel {
-  margin-bottom: 3px;
+.promptsLabel,
+.promptLabel {
+  margin: 0 0 14px;
 
-  color: #927b5e;
+  color: #92816a;
+  font-family: var(--font-body);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -274,170 +250,163 @@
 }
 
 .prompt {
-  position: relative;
-
   display: flex;
   align-items: center;
   gap: 12px;
 
-  width: 94%;
-  min-height: 48px;
-  padding: 13px 16px;
+  box-sizing: border-box;
+  width: calc(100% - 24px);
+  min-height: 46px;
+  padding: 12px 16px;
 
-  border: 1px solid rgba(169, 141, 103, 0.12);
-  border-radius: 12px;
+  background: #f5f5f4;
+  border: 1px solid #e8e7e4;
+  border-radius: 10px;
 
-  background: #f7f4ef;
-
-  color: var(--color-text);
+  color: #303030;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.5;
 
-  box-shadow: 0 4px 8px rgba(70, 50, 25, 0.035);
-
-  transition:
-    transform 250ms ease,
-    background 250ms ease;
+  box-shadow: 0 3px 8px rgba(30, 25, 20, 0.025);
 }
 
-.promptIcon {
-  flex-shrink: 0;
-  color: #9c805c;
-}
-
-.prompt1 {
+.prompt:nth-of-type(odd) {
   align-self: flex-start;
   transform: rotate(-1.5deg);
 }
 
-.prompt2 {
+.prompt:nth-of-type(even) {
   align-self: flex-end;
   transform: rotate(1.5deg);
-  background: #f4e9d8;
+
+  background: #f0ebe3;
+  border-color: #e7dfd3;
 }
 
-.prompt3 {
-  align-self: flex-start;
-  transform: rotate(-0.8deg);
+.promptIcon,
+.prompt svg {
+  flex-shrink: 0;
+  color: #aa9271;
 }
 
-.active .prompt:hover {
-  transform: rotate(0) translateY(-2px);
-  background: #f1e7d8;
+.promptText,
+.prompt span {
+  min-width: 0;
 }
 
-/* ==============================
+/* ========================================
    NAVIGATION ARROWS
-============================== */
+======================================== */
 
 .arrow {
   position: absolute;
   top: 50%;
-  z-index: 5;
+  z-index: 10;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 48px;
-  height: 48px;
-
+  width: 44px;
+  height: 44px;
   padding: 0;
 
-  border: 1px solid #e5ded4;
+  background: #ffffff;
+  color: #76664f;
+
+  border: 1px solid #e3dfd8;
   border-radius: 50%;
 
-  background: #ffffff;
-  color: #786348;
-
-  box-shadow: 0 5px 16px rgba(50, 35, 20, 0.07);
-
   cursor: pointer;
+
   transform: translateY(-50%);
+
+  box-shadow: 0 4px 14px rgba(30, 25, 20, 0.06);
 
   transition:
     background 200ms ease,
     border-color 200ms ease,
+    color 200ms ease,
     transform 200ms ease;
 }
 
-.arrowPrevious {
-  left: 0;
-}
-
-.arrowNext {
-  right: 0;
-}
-
 .arrow:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+  background: #f3eee6;
+  border-color: #d7c7b2;
+  color: #141414;
 
   transform: translateY(-50%) scale(1.06);
 }
 
 .arrow:active {
-  transform: translateY(-50%) scale(0.94);
+  transform: translateY(-50%) scale(0.95);
 }
 
-/* ==============================
+.arrowLeft,
+.previousArrow {
+  left: 24px;
+  right: auto;
+}
+
+.arrowRight,
+.nextArrow {
+  right: 24px;
+  left: auto;
+}
+
+/* ========================================
    PAGINATION
-============================== */
+======================================== */
 
 .pagination {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 
   margin-top: 8px;
 }
 
 .dot {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 24px;
-  height: 24px;
+  width: 7px;
+  height: 7px;
   padding: 0;
 
+  background: #d7d3cd;
   border: 0;
-  background: transparent;
+  border-radius: 999px;
 
   cursor: pointer;
-}
-
-.dot::before {
-  content: "";
-
-  width: 8px;
-  height: 8px;
-
-  border-radius: 999px;
-  background: #dcd5cb;
 
   transition:
-    width 300ms ease,
-    background 300ms ease;
+    width 350ms ease,
+    background 350ms ease;
 }
 
-.dotActive::before {
+.dot:hover {
+  background: #b6a58e;
+}
+
+.dotActive,
+.activeDot {
   width: 22px;
-  background: #a88b65;
+  background: #b69a76;
 }
 
 .arrow:focus-visible,
 .dot:focus-visible {
-  outline: 2px solid #927b5e;
+  outline: 2px solid #9a8060;
   outline-offset: 4px;
 }
 
-.srOnly {
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.srOnly,
+.visuallyHidden {
   position: absolute;
 
   width: 1px;
@@ -446,174 +415,228 @@
   margin: -1px;
 
   overflow: hidden;
+  clip: rect(0, 0, 0, 0);
   clip-path: inset(50%);
+
   white-space: nowrap;
   border: 0;
 }
 
-/* ==============================
+/* ========================================
    LARGE DESKTOP
-============================== */
+======================================== */
 
-@media (min-width: 1440px) {
+@media (min-width: 1600px) {
   .carousel {
-    --card-width: 580px;
-    --card-offset: 430px;
+    --card-width: 560px;
+    --card-offset: 48%;
   }
 
   .cardContent {
-    padding: 30px 24px 28px;
+    padding: 28px 26px 30px;
+  }
+
+  .cardContent h3,
+  .cardTitle {
+    font-size: 1.65rem;
+  }
+
+  .cardDescription,
+  .description {
+    font-size: 0.95rem;
   }
 
   .prompt {
-    font-size: 0.92rem;
-    padding: 15px 18px;
+    min-height: 50px;
+    font-size: 0.875rem;
+  }
+
+  .arrowLeft,
+  .previousArrow {
+    left: 40px;
+  }
+
+  .arrowRight,
+  .nextArrow {
+    right: 40px;
   }
 }
 
-@media (min-width: 1800px) {
+/* ========================================
+   LAPTOP
+======================================== */
+
+@media (max-width: 1200px) {
   .carousel {
-    --card-width: 620px;
-    --card-offset: 470px;
+    --card-width: 480px;
+    --card-offset: 48%;
+  }
+
+  .heading {
+    margin-bottom: 48px;
   }
 }
 
-/* ==============================
-   SMALL DESKTOP & TABLET
-============================== */
+/* ========================================
+   TABLET
+======================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1024px) {
+  .container {
+    padding: 80px 0;
+  }
+
   .carousel {
-    --card-width: 490px;
-    --card-offset: 320px;
+    --card-width: 460px;
+    --card-offset: 44%;
   }
 
   .previous,
   .next {
-    opacity: 0.4;
+    opacity: 0.35;
+    filter: blur(4px);
+  }
+
+  .arrowLeft,
+  .previousArrow {
+    left: 8px;
+  }
+
+  .arrowRight,
+  .nextArrow {
+    right: 8px;
   }
 }
 
-/* ==============================
+/* ========================================
    MOBILE
-============================== */
+======================================== */
 
 @media (max-width: 768px) {
+  .container {
+    padding: 64px 0;
+  }
+
   .heading {
     margin-bottom: 32px;
+    padding: 0;
   }
 
-  .title {
-    font-size: clamp(2rem, 6vw, 2.8rem);
+  .eyebrow {
+    margin-bottom: 14px;
+    font-size: 0.65rem;
   }
 
-  .description {
+  .heading h2 {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+  }
+
+  .heading p:not(.eyebrow) {
     margin-top: 16px;
     font-size: 0.95rem;
   }
 
   .carousel {
-    --card-width: min(440px, 100%);
+    --card-width: min(440px, calc(100% - 32px));
     --card-offset: 85%;
   }
 
   .stage {
-    padding: 12px 0 24px;
+    padding: 16px 0 32px;
   }
 
   .card {
-    padding: 9px;
+    top: 16px;
+    padding: 8px;
     border-radius: 20px;
   }
 
   .active {
-    transform: translateX(0) scale(1);
+    top: auto;
+    transform: translateX(0) scale(1) rotate(0);
   }
 
-  .previous {
-    opacity: 0.22;
-
-    transform: translateX(calc(-1 * var(--card-offset))) scale(0.88)
-      rotate(-2deg);
-  }
-
+  .previous,
   .next {
-    opacity: 0.22;
-
-    transform: translateX(var(--card-offset)) scale(0.88) rotate(2deg);
+    opacity: 0.2;
+    filter: blur(4px);
   }
 
   .cardImage {
-    aspect-ratio: 1.9 / 1;
+    aspect-ratio: 1.85 / 1;
     border-radius: 13px;
   }
 
   .cardContent {
-    padding: 22px 12px 18px;
+    padding: 20px 14px 22px;
   }
 
+  .cardContent h3,
   .cardTitle {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
 
-  .cardDescription {
-    font-size: 0.87rem;
+  .cardDescription,
+  .description {
+    font-size: 0.85rem;
   }
 
   .prompts {
-    gap: 11px;
-    margin-top: 22px;
+    gap: 10px;
+    margin-top: 20px;
   }
 
   .prompt {
-    width: 97%;
-    padding: 12px;
-    font-size: 0.8rem;
+    width: calc(100% - 12px);
+    padding: 11px 12px;
+
+    font-size: 0.78rem;
+    gap: 8px;
   }
 
   .arrow {
-    top: auto;
-    bottom: 0;
-
-    width: 40px;
-    height: 40px;
-
-    transform: none;
+    width: 36px;
+    height: 36px;
   }
 
-  .arrowPrevious {
-    left: calc(50% - 115px);
+  .arrowLeft,
+  .previousArrow {
+    left: 0;
   }
 
-  .arrowNext {
-    right: calc(50% - 115px);
-  }
-
-  .arrow:hover,
-  .arrow:active {
-    transform: none;
+  .arrowRight,
+  .nextArrow {
+    right: 0;
   }
 
   .pagination {
-    height: 40px;
-    margin-top: 0;
-    gap: 3px;
-  }
-
-  .dot {
-    width: 20px;
-  }
-
-  .dotActive::before {
-    width: 18px;
+    margin-top: 4px;
   }
 }
 
+@media (max-width: 420px) {
+  .cardContent h3,
+  .cardTitle {
+    font-size: 1.2rem;
+  }
+
+  .cardContent {
+    padding: 18px 12px 20px;
+  }
+
+  .prompt {
+    font-size: 0.75rem;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .prompt,
   .arrow,
-  .dot::before {
+  .dot {
     transition: none;
   }
 }
