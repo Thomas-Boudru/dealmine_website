@@ -4,6 +4,7 @@ import Footer from "./navigation/Footer";
 import InteractiveDemo from "./landing/InteractiveDemo";
 import Features from "./landing/Features";
 import SectionDivider from "./landing/SectionDivider";
+import UseCases from "./landing/UseCases";
 
 import styles from "../styles/landing/LandingPage.module.css";
 
@@ -42,7 +43,9 @@ export default function LandingPage() {
 
         <SectionDivider />
 
-        {/* Solutions */}
+        <UseCases />
+
+        <SectionDivider />
 
         {/* Data sources */}
 

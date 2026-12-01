@@ -1,0 +1,619 @@
+.section {
+  position: relative;
+  isolation: isolate;
+
+  padding: var(--section-spacing) 0;
+
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+/* ==============================
+   SECTION HEADING
+============================== */
+
+.heading {
+  position: relative;
+  z-index: 1;
+
+  max-width: 900px;
+  margin: 0 auto 64px;
+
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 20px;
+
+  color: #927b5e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--color-primary);
+}
+
+.title {
+  margin: 0;
+
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 3.5vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 700px;
+  margin: 22px auto 0;
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+
+  text-wrap: balance;
+}
+
+/* ==============================
+   CAROUSEL
+============================== */
+
+.carousel {
+  --card-width: 540px;
+  --card-offset: 390px;
+
+  position: relative;
+  isolation: isolate;
+}
+
+.stage {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: minmax(0, var(--card-width));
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px 0 42px;
+
+  perspective: 1600px;
+  touch-action: pan-y;
+}
+
+/* ==============================
+   CARDS
+============================== */
+
+.card {
+  position: relative;
+  grid-area: 1 / 1;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px;
+
+  border: 1px solid #e8e1d8;
+  border-radius: 26px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 24px 60px rgba(65, 48, 28, 0.09),
+    0 4px 12px rgba(65, 48, 28, 0.03);
+
+  transform-origin: center center;
+
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 550ms ease,
+    filter 550ms ease,
+    box-shadow 550ms ease;
+}
+
+/* Central card */
+
+.active {
+  z-index: 3;
+
+  opacity: 1;
+  filter: blur(0);
+
+  transform: translateX(0) translateY(0) scale(1) rotate(-0.5deg);
+
+  box-shadow:
+    0 30px 70px rgba(85, 62, 32, 0.13),
+    0 6px 20px rgba(85, 62, 32, 0.05);
+}
+
+/* Left card */
+
+.previous {
+  z-index: 1;
+
+  opacity: 0.48;
+  filter: blur(1.3px);
+
+  transform: translateX(calc(-1 * var(--card-offset))) translateY(22px)
+    scale(0.86) rotate(-2deg);
+
+  cursor: pointer;
+}
+
+/* Right card */
+
+.next {
+  z-index: 1;
+
+  opacity: 0.48;
+  filter: blur(1.3px);
+
+  transform: translateX(var(--card-offset)) translateY(22px) scale(0.86)
+    rotate(2deg);
+
+  cursor: pointer;
+}
+
+.previous:hover,
+.next:hover {
+  opacity: 0.72;
+  filter: blur(0.6px);
+}
+
+/* Fourth card stays behind the others */
+
+.hidden {
+  z-index: 0;
+
+  opacity: 0;
+  filter: blur(5px);
+
+  transform: translateX(0) translateY(40px) scale(0.72);
+
+  pointer-events: none;
+}
+
+/* ==============================
+   CARD PHOTOGRAPHY
+============================== */
+
+.cardImage {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 2.25 / 1;
+
+  border-radius: 17px;
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #e8ded0, #c5b7a5);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ==============================
+   CARD CONTENT
+============================== */
+
+.cardContent {
+  flex: 1;
+  padding: 26px 20px 24px;
+}
+
+.cardTitle {
+  margin: 0;
+
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+
+  text-wrap: balance;
+}
+
+.cardDescription {
+  margin: 12px 0 0;
+
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+/* ==============================
+   EXAMPLE PROMPTS
+============================== */
+
+.prompts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.promptsLabel {
+  margin-bottom: 3px;
+
+  color: #927b5e;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.prompt {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 94%;
+  min-height: 48px;
+  padding: 13px 16px;
+
+  border: 1px solid rgba(169, 141, 103, 0.12);
+  border-radius: 12px;
+
+  background: #f7f4ef;
+
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.5;
+
+  box-shadow: 0 4px 8px rgba(70, 50, 25, 0.035);
+
+  transition:
+    transform 250ms ease,
+    background 250ms ease;
+}
+
+.promptIcon {
+  flex-shrink: 0;
+  color: #9c805c;
+}
+
+.prompt1 {
+  align-self: flex-start;
+  transform: rotate(-1.5deg);
+}
+
+.prompt2 {
+  align-self: flex-end;
+  transform: rotate(1.5deg);
+  background: #f4e9d8;
+}
+
+.prompt3 {
+  align-self: flex-start;
+  transform: rotate(-0.8deg);
+}
+
+.active .prompt:hover {
+  transform: rotate(0) translateY(-2px);
+  background: #f1e7d8;
+}
+
+/* ==============================
+   NAVIGATION ARROWS
+============================== */
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 0;
+
+  border: 1px solid #e5ded4;
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: #786348;
+
+  box-shadow: 0 5px 16px rgba(50, 35, 20, 0.07);
+
+  cursor: pointer;
+  transform: translateY(-50%);
+
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.arrowPrevious {
+  left: 0;
+}
+
+.arrowNext {
+  right: 0;
+}
+
+.arrow:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+
+  transform: translateY(-50%) scale(1.06);
+}
+
+.arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+/* ==============================
+   PAGINATION
+============================== */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 8px;
+}
+
+.dot {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.dot::before {
+  content: "";
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 999px;
+  background: #dcd5cb;
+
+  transition:
+    width 300ms ease,
+    background 300ms ease;
+}
+
+.dotActive::before {
+  width: 22px;
+  background: #a88b65;
+}
+
+.arrow:focus-visible,
+.dot:focus-visible {
+  outline: 2px solid #927b5e;
+  outline-offset: 4px;
+}
+
+.srOnly {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==============================
+   LARGE DESKTOP
+============================== */
+
+@media (min-width: 1440px) {
+  .carousel {
+    --card-width: 580px;
+    --card-offset: 430px;
+  }
+
+  .cardContent {
+    padding: 30px 24px 28px;
+  }
+
+  .prompt {
+    font-size: 0.92rem;
+    padding: 15px 18px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .carousel {
+    --card-width: 620px;
+    --card-offset: 470px;
+  }
+}
+
+/* ==============================
+   SMALL DESKTOP & TABLET
+============================== */
+
+@media (max-width: 1100px) {
+  .carousel {
+    --card-width: 490px;
+    --card-offset: 320px;
+  }
+
+  .previous,
+  .next {
+    opacity: 0.4;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+  .heading {
+    margin-bottom: 32px;
+  }
+
+  .title {
+    font-size: clamp(2rem, 6vw, 2.8rem);
+  }
+
+  .description {
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  .carousel {
+    --card-width: min(440px, 100%);
+    --card-offset: 85%;
+  }
+
+  .stage {
+    padding: 12px 0 24px;
+  }
+
+  .card {
+    padding: 9px;
+    border-radius: 20px;
+  }
+
+  .active {
+    transform: translateX(0) scale(1);
+  }
+
+  .previous {
+    opacity: 0.22;
+
+    transform: translateX(calc(-1 * var(--card-offset))) scale(0.88)
+      rotate(-2deg);
+  }
+
+  .next {
+    opacity: 0.22;
+
+    transform: translateX(var(--card-offset)) scale(0.88) rotate(2deg);
+  }
+
+  .cardImage {
+    aspect-ratio: 1.9 / 1;
+    border-radius: 13px;
+  }
+
+  .cardContent {
+    padding: 22px 12px 18px;
+  }
+
+  .cardTitle {
+    font-size: 1.4rem;
+  }
+
+  .cardDescription {
+    font-size: 0.87rem;
+  }
+
+  .prompts {
+    gap: 11px;
+    margin-top: 22px;
+  }
+
+  .prompt {
+    width: 97%;
+    padding: 12px;
+    font-size: 0.8rem;
+  }
+
+  .arrow {
+    top: auto;
+    bottom: 0;
+
+    width: 40px;
+    height: 40px;
+
+    transform: none;
+  }
+
+  .arrowPrevious {
+    left: calc(50% - 115px);
+  }
+
+  .arrowNext {
+    right: calc(50% - 115px);
+  }
+
+  .arrow:hover,
+  .arrow:active {
+    transform: none;
+  }
+
+  .pagination {
+    height: 40px;
+    margin-top: 0;
+    gap: 3px;
+  }
+
+  .dot {
+    width: 20px;
+  }
+
+  .dotActive::before {
+    width: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .prompt,
+  .arrow,
+  .dot::before {
+    transition: none;
+  }
+}
