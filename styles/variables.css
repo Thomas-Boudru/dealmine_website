@@ -30,6 +30,9 @@
 
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
+
+  --header-height: 65px;
+  --header-animation: 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (max-width: 768px) {

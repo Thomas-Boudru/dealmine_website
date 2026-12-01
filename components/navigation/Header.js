@@ -95,6 +95,8 @@ export default function Header({ onEarlyAccess, onLogin }) {
 
   const overlayVisible = Boolean(activeMenu) || mobileMenuOpen;
 
+  const showMobileEarlyAccess = showEarlyAccess && !mobileMenuOpen;
+
   // Detect whether the hero CTA is still visible
   useEffect(() => {
     const heroButton = document.getElementById("hero-early-access");
@@ -104,21 +106,39 @@ export default function Header({ onEarlyAccess, onLogin }) {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setShowEarlyAccess(
-          !entry.isIntersecting && entry.boundingClientRect.top < 92,
-        );
-      },
-      {
-        threshold: 0,
-        rootMargin: "-92px 0px 0px 0px",
-      },
-    );
+    const mobileQuery = window.matchMedia("(max-width: 1150px)");
 
-    observer.observe(heroButton);
+    let observer;
 
-    return () => observer.disconnect();
+    function createObserver() {
+      observer?.disconnect();
+
+      const headerHeight = mobileQuery.matches ? 60 : 65;
+
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          setShowEarlyAccess(
+            !entry.isIntersecting &&
+              entry.boundingClientRect.bottom <= headerHeight,
+          );
+        },
+        {
+          threshold: 0,
+          rootMargin: `-${headerHeight}px 0px 0px 0px`,
+        },
+      );
+
+      observer.observe(heroButton);
+    }
+
+    createObserver();
+
+    mobileQuery.addEventListener("change", createObserver);
+
+    return () => {
+      observer?.disconnect();
+      mobileQuery.removeEventListener("change", createObserver);
+    };
   }, [router.asPath]);
 
   // Detect scroll position
@@ -170,6 +190,22 @@ export default function Header({ onEarlyAccess, onLogin }) {
     };
   }, [router.events]);
 
+  // Close menus when switching between desktop and mobile
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 1150px)");
+
+    function handleBreakpointChange() {
+      setActiveMenu(null);
+      setMobileMenuOpen(false);
+    }
+
+    mobileQuery.addEventListener("change", handleBreakpointChange);
+
+    return () => {
+      mobileQuery.removeEventListener("change", handleBreakpointChange);
+    };
+  }, []);
+
   function closeMenus() {
     setActiveMenu(null);
     setMobileMenuOpen(false);
@@ -209,18 +245,26 @@ export default function Header({ onEarlyAccess, onLogin }) {
 
   return (
     <>
+      {/* Background overlay */}
       <div
         className={`${styles.overlay} ${
-          activeMenu || mobileMenuOpen ? styles.overlayVisible : ""
+          overlayVisible ? styles.overlayVisible : ""
         }`}
         onClick={closeMenus}
         aria-hidden="true"
       />
 
       <header
-        className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}
+        className={[
+          styles.header,
+          scrolled ? styles.headerScrolled : "",
+          showMobileEarlyAccess ? styles.headerCtaVisible : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
       >
         <div className={styles.container}>
+          {/* Logo and desktop navigation */}
           <div className={styles.left}>
             <Link
               href="/"
@@ -280,7 +324,7 @@ export default function Header({ onEarlyAccess, onLogin }) {
             </nav>
           </div>
 
-          {/* Right navigation */}
+          {/* Desktop right navigation */}
           <div className={styles.actions}>
             <div
               className={styles.languageSelector}
@@ -305,6 +349,7 @@ export default function Header({ onEarlyAccess, onLogin }) {
                 onClick={() => toggleDropdown("language")}
               >
                 <Globe size={16} strokeWidth={1.7} />
+
                 {currentLanguage.toUpperCase()}
 
                 <ChevronDown
@@ -361,6 +406,7 @@ export default function Header({ onEarlyAccess, onLogin }) {
               {t("Log in")}
             </button>
 
+            {/* Desktop early access CTA */}
             <div
               className={`${styles.ctaWrapper} ${
                 showEarlyAccess ? styles.ctaWrapperVisible : ""
@@ -378,20 +424,39 @@ export default function Header({ onEarlyAccess, onLogin }) {
             </div>
           </div>
 
-          {/* Mobile menu toggle */}
-          <button
-            type="button"
-            className={styles.mobileToggle}
-            onClick={() => {
-              setActiveMenu(null);
-              setMobileMenuOpen((previous) => !previous);
-            }}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={mobileMenuOpen ? t("Close menu") : t("Open menu")}
-          >
-            {mobileMenuOpen ? <X size={25} /> : <Menu size={25} />}
-          </button>
+          {/* Mobile header actions */}
+          <div className={styles.mobileHeaderActions}>
+            {/* Mobile early access CTA */}
+            <div
+              className={`${styles.mobileCtaWrapper} ${
+                showMobileEarlyAccess ? styles.mobileCtaWrapperVisible : ""
+              }`}
+              inert={!showMobileEarlyAccess}
+            >
+              <button
+                type="button"
+                className={`${styles.cta} ${styles.mobileHeaderCta}`}
+                onClick={handleEarlyAccess}
+              >
+                {t("Get early access")}
+              </button>
+            </div>
+
+            {/* Mobile menu toggle */}
+            <button
+              type="button"
+              className={styles.mobileToggle}
+              onClick={() => {
+                setActiveMenu(null);
+                setMobileMenuOpen((previous) => !previous);
+              }}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
+              aria-label={mobileMenuOpen ? t("Close menu") : t("Open menu")}
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile navigation */}
@@ -401,6 +466,7 @@ export default function Header({ onEarlyAccess, onLogin }) {
             className={styles.mobileMenu}
             aria-label={t("Main navigation")}
           >
+            {/* Product links */}
             <div className={styles.mobileGroup}>
               <span className={styles.mobileGroupTitle}>{t("Product")}</span>
 
@@ -424,6 +490,7 @@ export default function Header({ onEarlyAccess, onLogin }) {
               ))}
             </div>
 
+            {/* Use case links */}
             <div className={styles.mobileGroup}>
               <span className={styles.mobileGroupTitle}>{t("Use cases")}</span>
 
@@ -447,6 +514,7 @@ export default function Header({ onEarlyAccess, onLogin }) {
               ))}
             </div>
 
+            {/* Other navigation links */}
             <div className={styles.mobileGroup}>
               {NAVIGATION_LINKS.map((item) => (
                 <Link
@@ -460,6 +528,7 @@ export default function Header({ onEarlyAccess, onLogin }) {
               ))}
             </div>
 
+            {/* Mobile language selector */}
             <div className={styles.mobileLanguages}>
               {LANGUAGES.map((language) => (
                 <button
@@ -471,12 +540,25 @@ export default function Header({ onEarlyAccess, onLogin }) {
                       ? styles.activeLanguage
                       : ""
                   }
+                  aria-current={
+                    currentLanguage === language.code ? "true" : undefined
+                  }
                 >
-                  {language.flag} {language.code.toUpperCase()}
+                  <Image
+                    src={language.flag}
+                    alt=""
+                    width={22}
+                    height={22}
+                    className={styles.flag}
+                    unoptimized
+                  />
+
+                  <span>{language.code.toUpperCase()}</span>
                 </button>
               ))}
             </div>
 
+            {/* Mobile menu actions */}
             <div className={styles.mobileActions}>
               <button
                 type="button"
