@@ -1,0 +1,31 @@
+.frame {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  background: var(--color-background);
+}
+
+.guides {
+  position: absolute;
+  inset: 0;
+
+  width: calc(100% - var(--page-padding) * 2);
+  max-width: calc(var(--container-width) - var(--page-padding) * 2);
+
+  margin: 0 auto;
+
+  border-left: 1px solid var(--color-section-line);
+  border-right: 1px solid var(--color-section-line);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
