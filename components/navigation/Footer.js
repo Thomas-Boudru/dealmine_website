@@ -6,6 +6,7 @@ import { Globe } from "lucide-react";
 
 import FooterCTA from "../landing/FooterCTA";
 import styles from "../../styles/navigation/Footer.module.css";
+import FooterLanguageSelector from "../navigation/FooterLanguageSelector";
 
 const FOOTER_GROUPS = [
   {
@@ -150,22 +151,7 @@ export default function Footer({ onEarlyAccess }) {
             © {new Date().getFullYear()} DealMine. {t("All rights reserved.")}
           </p>
 
-          <div className={styles.language}>
-            <Globe size={16} strokeWidth={1.7} aria-hidden="true" />
-
-            <select
-              value={currentLanguage}
-              onChange={handleLanguageChange}
-              className={styles.languageSelect}
-              aria-label={t("Select language")}
-            >
-              {LANGUAGES.map((language) => (
-                <option key={language.code} value={language.code}>
-                  {language.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <FooterLanguageSelector />
         </div>
       </div>
     </footer>
