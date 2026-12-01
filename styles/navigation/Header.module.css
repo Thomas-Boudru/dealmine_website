@@ -946,3 +946,29 @@
     animation: none;
   }
 }
+
+@media (max-width: 600px) {
+  .mobileMenu {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .mobileGroup {
+    gap: 2px;
+  }
+
+  .mobileLink {
+    min-height: 44px;
+    padding: 6px 8px;
+    gap: 10px;
+  }
+
+  .mobileIllustration {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mobileLanguages {
+    padding: 12px 0;
+  }
+}
