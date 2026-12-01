@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Play } from "lucide-react";
 
@@ -7,25 +7,45 @@ import styles from "../../styles/landing/Hero.module.css";
 export default function Hero({ onEarlyAccess, onExplore }) {
   const { t } = useTranslation();
 
+  const commonImageProps = {
+    alt: "",
+    fill: true,
+    sizes: "100vw",
+    className: styles.backgroundImage,
+    loading: "eager",
+    fetchPriority: "high",
+  };
+
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({
+    ...commonImageProps,
+    src: "/background/lunar-background-mobile.webp",
+  });
+
+  const { props: desktopProps } = getImageProps({
+    ...commonImageProps,
+    src: "/background/lunar-background.webp",
+  });
+
   return (
     <section className={styles.hero} id="hero">
       <div className={styles.background}>
-        <Image
-          src="/background/hero.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className={styles.backgroundImage}
-        />
+        <picture>
+          <source
+            media="(max-width: 768px)"
+            srcSet={mobileSrcSet}
+            sizes="100vw"
+          />
+
+          <img {...desktopProps} />
+        </picture>
       </div>
 
       <div className={styles.overlay} />
 
       <div className={styles.container}>
         <div className={styles.content}>
-          {/*<p className={styles.eyebrow}>{t("Sales & Market Intelligence")}</p>*/}
-
           <h1 className={styles.title}>
             <span className={styles.titleLine}>{t("Find opportunities.")}</span>
 

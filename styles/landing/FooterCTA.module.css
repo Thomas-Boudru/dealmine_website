@@ -20,7 +20,7 @@
   inset: 0;
   z-index: -3;
 
-  background-image: url("/footer/space-background.png");
+  background-image: url("/footer/space-background.webp");
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -53,7 +53,7 @@
 
   z-index: -1;
 
-  background-image: url("/footer/space-transition.png");
+  background-image: url("/footer/space-transition.webp");
   background-position: top center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -146,18 +146,18 @@
   justify-content: center;
   gap: 14px;
 
-  min-height: 54px;
-  padding: 14px 24px;
+  min-height: 44px;
+  padding: 10px 20px;
 
   background: var(--color-primary);
   color: var(--color-text);
 
   border: 1px solid transparent;
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius-small);
 
   font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
 
   cursor: pointer;
 

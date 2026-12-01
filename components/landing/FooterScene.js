@@ -86,7 +86,7 @@ export default function FooterScene() {
         </div>
 
         <Image
-          src="/footer/exploration-probe.png"
+          src="/footer/exploration-probe.webp"
           alt=""
           width={900}
           height={600}
@@ -97,7 +97,7 @@ export default function FooterScene() {
 
       <div className={styles.asteroidGroup}>
         <Image
-          src="/footer/asteroid.png"
+          src="/footer/asteroid.webp"
           alt=""
           width={900}
           height={600}

@@ -124,13 +124,13 @@
   justify-content: center;
   gap: 12px;
 
-  min-height: 54px;
-  padding: 15px 24px;
+  min-height: 44px;
+  padding: 10px 20px;
 
   border-radius: var(--radius-small);
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 
   transition:
@@ -184,25 +184,30 @@
 @media (max-width: 768px) {
   .hero {
     align-items: flex-start;
-    min-height: 100svh;
-    padding: 150px 0 340px;
+    min-height: max(100svh, 177.78vw);
+    padding: 170px 0 240px;
   }
 
   .backgroundImage {
-    object-position: 73% center;
+    object-position: center 70%;
   }
 
   .overlay {
     background:
-      linear-gradient(0deg, var(--color-hero-end) 0%, transparent 25%),
+      linear-gradient(
+        0deg,
+        var(--color-hero-end) 0%,
+        rgba(9, 12, 19, 0.4) 5%,
+        transparent 15%
+      ),
       linear-gradient(
         180deg,
-        rgba(10, 12, 17, 0.9) 0%,
-        rgba(10, 12, 17, 0.75) 38%,
-        rgba(10, 12, 17, 0.15) 75%,
-        rgba(10, 12, 17, 0.25) 100%
+        rgba(10, 12, 17, 0.2) 0%,
+        rgba(10, 12, 17, 0.1) 40%,
+        transparent 65%
       );
   }
+
   .content {
     max-width: 100%;
   }
