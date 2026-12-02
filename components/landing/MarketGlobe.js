@@ -5,8 +5,16 @@ import { MeshBasicMaterial } from "three";
 
 import styles from "../../styles/landing/MarketCoverage.module.css";
 
+const MOBILE_BREAKPOINT = 768;
+
 const INITIAL_VIEW = {
   lat: 46,
+  lng: 5,
+  altitude: 1.8,
+};
+
+const MOBILE_VIEW = {
+  lat: 49,
   lng: 5,
   altitude: 1.8,
 };
@@ -47,17 +55,36 @@ export default function MarketGlobe({
   const [hoveredCountry, setHoveredCountry] = useState(null);
 
   const [shouldLoad, setShouldLoad] = useState(false);
-
   const [isVisible, setIsVisible] = useState(false);
-
   const [isReady, setIsReady] = useState(false);
-
   const [hasError, setHasError] = useState(false);
+
+  const [isMobile, setIsMobile] = useState(false);
 
   const [dimensions, setDimensions] = useState({
     width: 0,
     height: 0,
   });
+
+  /* ========================================
+     RESPONSIVE MODE
+  ======================================== */
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+
+    function updateMobileMode() {
+      setIsMobile(mediaQuery.matches);
+    }
+
+    updateMobileMode();
+
+    mediaQuery.addEventListener("change", updateMobileMode);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateMobileMode);
+    };
+  }, []);
 
   /* ========================================
      MARKET LOOKUP
@@ -181,7 +208,6 @@ export default function MarketGlobe({
 
     function updateDimensions() {
       const width = Math.round(container.clientWidth);
-
       const height = Math.round(container.clientHeight);
 
       setDimensions((previous) => {
@@ -211,13 +237,19 @@ export default function MarketGlobe({
 
     if (!globe) return;
 
+    const mobile = window.matchMedia(
+      `(max-width: ${MOBILE_BREAKPOINT}px)`,
+    ).matches;
+
     const controls = globe.controls();
+
+    controls.enabled = !mobile;
 
     controls.enableZoom = false;
     controls.enablePan = false;
-    controls.enableRotate = true;
+    controls.enableRotate = !mobile;
 
-    controls.enableDamping = true;
+    controls.enableDamping = !mobile;
     controls.dampingFactor = 0.08;
 
     controls.rotateSpeed = 0.4;
@@ -227,13 +259,37 @@ export default function MarketGlobe({
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
-    globe.pointOfView(INITIAL_VIEW, 0);
+    globe.pointOfView(mobile ? MOBILE_VIEW : INITIAL_VIEW, 0);
 
     setIsReady(true);
   }, []);
 
   /* ========================================
-     PAUSE WHEN OUTSIDE VIEWPORT
+     RESPONSIVE INTERACTION MODE
+  ======================================== */
+
+  useEffect(() => {
+    if (!isReady || !globeRef.current) return;
+
+    const globe = globeRef.current;
+    const controls = globe.controls();
+
+    controls.enabled = !isMobile;
+
+    controls.enableRotate = !isMobile;
+    controls.enableDamping = !isMobile;
+
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.autoRotate = false;
+
+    if (isMobile) {
+      globe.pointOfView(MOBILE_VIEW, 0);
+    }
+  }, [isMobile, isReady]);
+
+  /* ========================================
+     RENDERING MANAGEMENT
   ======================================== */
 
   useEffect(() => {
@@ -260,10 +316,11 @@ export default function MarketGlobe({
 
   /* ========================================
      SUBTLE IDLE MOVEMENT
+     DESKTOP ONLY
   ======================================== */
 
   useEffect(() => {
-    if (!isReady || !isVisible) return;
+    if (!isReady || !isVisible || isMobile) return;
 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -309,7 +366,7 @@ export default function MarketGlobe({
     return () => {
       cancelAnimationFrame(frameId);
     };
-  }, [isReady, isVisible]);
+  }, [isReady, isVisible, isMobile]);
 
   /* ========================================
      USER INTERACTION
@@ -321,10 +378,11 @@ export default function MarketGlobe({
 
   /* ========================================
      CAMERA NAVIGATION
+     DESKTOP ONLY
   ======================================== */
 
   useEffect(() => {
-    if (!isReady || !selectedMarket || !globeRef.current) {
+    if (!isReady || isMobile || !selectedMarket || !globeRef.current) {
       return;
     }
 
@@ -342,7 +400,7 @@ export default function MarketGlobe({
       },
       reducedMotion ? 0 : 1100,
     );
-  }, [selectedMarket, isReady, stopIdleMovement]);
+  }, [selectedMarket, isReady, isMobile, stopIdleMovement]);
 
   /* ========================================
      COUNTRY COLORS
@@ -357,19 +415,19 @@ export default function MarketGlobe({
         return COLORS.country;
       }
 
-      if (selectedMarket?.id === code) {
+      if (!isMobile && selectedMarket?.id === code) {
         return market.status === "available"
           ? COLORS.selected
           : COLORS.selectedUpcoming;
       }
 
-      if (hoveredCountry === country) {
+      if (!isMobile && hoveredCountry === country) {
         return COLORS.hover;
       }
 
       return market.status === "available" ? COLORS.available : COLORS.upcoming;
     },
-    [marketMap, selectedMarket, hoveredCountry],
+    [marketMap, selectedMarket, hoveredCountry, isMobile],
   );
 
   const getPolygonBorder = useCallback(
@@ -393,21 +451,26 @@ export default function MarketGlobe({
 
   /* ========================================
      COUNTRY INTERACTIONS
+     DESKTOP ONLY
   ======================================== */
 
   const handleCountryHover = useCallback(
     (country) => {
+      if (isMobile) return;
+
       const code = getCountryCode(country);
 
       const isMarket = Boolean(marketMap[code]);
 
       setHoveredCountry(isMarket ? country : null);
     },
-    [marketMap],
+    [marketMap, isMobile],
   );
 
   const handleCountryClick = useCallback(
     (country) => {
+      if (isMobile) return;
+
       const market = marketMap[getCountryCode(country)];
 
       if (market) {
@@ -415,7 +478,7 @@ export default function MarketGlobe({
         onMarketSelect?.(market);
       }
     },
-    [marketMap, onMarketSelect, stopIdleMovement],
+    [marketMap, onMarketSelect, stopIdleMovement, isMobile],
   );
 
   /* ========================================
@@ -433,7 +496,7 @@ export default function MarketGlobe({
     <div
       ref={containerRef}
       className={styles.globeCanvas}
-      onPointerDown={stopIdleMovement}
+      onPointerDown={isMobile ? undefined : stopIdleMovement}
     >
       {canRender && (
         <Globe
@@ -451,10 +514,11 @@ export default function MarketGlobe({
           polygonStrokeColor={getPolygonBorder}
           polygonSideColor={() => "rgba(185, 165, 140, 0.15)"}
           polygonAltitude={getPolygonAltitude}
-          polygonsTransitionDuration={250}
+          polygonsTransitionDuration={isMobile ? 0 : 250}
           polygonLabel={() => ""}
-          onPolygonHover={handleCountryHover}
-          onPolygonClick={handleCountryClick}
+          enablePointerInteraction={!isMobile}
+          onPolygonHover={isMobile ? undefined : handleCountryHover}
+          onPolygonClick={isMobile ? undefined : handleCountryClick}
           onGlobeReady={handleGlobeReady}
         />
       )}

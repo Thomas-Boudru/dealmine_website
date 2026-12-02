@@ -555,6 +555,28 @@
    MOBILE
 ======================================== */
 
+/* ========================================
+   MOBILE — STATIC GLOBE
+======================================== */
+
+@media (max-width: 768px) {
+  .globeCanvas {
+    pointer-events: none;
+    touch-action: pan-y;
+    cursor: default;
+  }
+
+  .globeCanvas canvas {
+    pointer-events: none;
+    touch-action: pan-y;
+    cursor: default;
+  }
+
+  .globeHint {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .section {
     width: 100%;
@@ -703,6 +725,15 @@
     left: 50%;
 
     transform: translateX(-50%);
+    pointer-events: none;
+    touch-action: pan-y;
+    cursor: default;
+  }
+
+  .globeCanvas canvas {
+    pointer-events: none;
+    touch-action: pan-y;
+    cursor: default;
   }
 
   .globeHint {
@@ -714,6 +745,7 @@
     padding: 9px 12px;
 
     font-size: 0.6rem;
+    display: none;
   }
 }
 
