@@ -14,9 +14,9 @@ function createGlowTexture() {
 
   const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
 
-  gradient.addColorStop(0, "rgba(255, 220, 170, 0.65)");
-  gradient.addColorStop(0.3, "rgba(255, 200, 130, 0.35)");
-  gradient.addColorStop(0.6, "rgba(223, 194, 155, 0.10)");
+  gradient.addColorStop(0, "rgba(248, 227, 195, 0.72)");
+  gradient.addColorStop(0.28, "rgba(248, 227, 195, 0.38)");
+  gradient.addColorStop(0.62, "rgba(223, 194, 155, 0.12)");
   gradient.addColorStop(1, "rgba(223, 194, 155, 0)");
 
   context.fillStyle = gradient;
@@ -44,17 +44,17 @@ export default function Sun({ paused = false }) {
     <group>
       <pointLight
         position={[0, 0, 0]}
-        color="#ffe5c5"
-        intensity={65}
+        color="#f8e3c3"
+        intensity={72}
         distance={30}
         decay={2}
       />
 
-      <sprite scale={[4.5, 4.5, 1]}>
+      <sprite scale={[4.2, 4.2, 1]}>
         <spriteMaterial
           map={glowTexture}
           transparent
-          opacity={0.65}
+          opacity={0.7}
           depthWrite={false}
           blending={THREE.AdditiveBlending}
           toneMapped={false}
@@ -64,7 +64,7 @@ export default function Sun({ paused = false }) {
       <mesh ref={sunRef}>
         <sphereGeometry args={[SUN.radius, 48, 32]} />
 
-        <meshBasicMaterial map={texture} color="#ffe2b7" toneMapped={false} />
+        <meshBasicMaterial map={texture} color="#f8e3c3" toneMapped={false} />
       </mesh>
     </group>
   );

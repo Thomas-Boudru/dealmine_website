@@ -24,9 +24,9 @@ export default function Orbit({ radius }) {
   return (
     <lineLoop geometry={geometry}>
       <lineBasicMaterial
-        color="#b5a084"
+        color="#dfc29b"
         transparent
-        opacity={0.22}
+        opacity={0.16}
         depthWrite={false}
       />
     </lineLoop>
