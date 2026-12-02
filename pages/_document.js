@@ -18,6 +18,15 @@ export default class DealMineDocument extends Document {
           <Main />
           <NextScript />
         </body>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+
+        <link
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href="/apple-touch-icon.png"
+        />
       </Html>
     );
   }

@@ -12,19 +12,6 @@
 }
 
 /* ========================================
-   FULL WIDTH DIVIDER
-======================================== */
-
-.fullWidthDivider {
-  position: relative;
-
-  width: 100%;
-  height: 1px;
-
-  background: var(--section-frame-border, #e1ddd6);
-}
-
-/* ========================================
    MARKET COVERAGE MOBILE FRAME
 ======================================== */
 

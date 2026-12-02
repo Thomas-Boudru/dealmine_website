@@ -59,11 +59,11 @@ export default function LandingPage() {
             <MarketCoverage />
           </SectionFrame>
 
-          <div className={styles.fullWidthDivider} aria-hidden="true" />
+          <SectionDivider />
 
-          <SectionFrame>
-            <DataSources />
-          </SectionFrame>
+          <DataSources />
+
+          <SectionDivider />
         </div>
 
         {/* Pricing */}

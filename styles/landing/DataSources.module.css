@@ -1,91 +1,288 @@
 .section {
   position: relative;
+  isolation: isolate;
 
   width: 100%;
+  margin: 0;
+  padding: 0;
 
-  background: #f8f7f5;
-  color: var(--color-text);
+  overflow: hidden;
+
+  background: #08090d;
+
+  scroll-margin-top: 100px;
 }
 
 .container {
   position: relative;
+  z-index: 2;
 
   box-sizing: border-box;
 
-  width: 100%;
-
-  margin: 0 auto;
-  padding: var(--section-spacing) var(--page-padding);
+  width: var(--landing-section-width);
+  max-width: var(--landing-section-max-width);
+  margin-inline: auto;
+  padding: 0;
 }
 
+.spaceBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background-image: url("/illustrations/data-sources/space-background.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  pointer-events: none;
+}
+
+.spaceContent {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========================================
+   HEADING
+======================================== */
+
 .heading {
-  max-width: 850px;
+  position: relative;
+  z-index: 3;
 
-  margin: 0 auto;
+  width: 100%;
+  max-width: 800px;
+  padding: 72px 32px 0;
 
+  box-sizing: border-box;
   text-align: center;
 }
 
 .eyebrow {
   display: inline-block;
 
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 
-  color: #8b7557;
+  color: #dfc29b;
 
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-
-  letter-spacing: 0.15em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .title {
   margin: 0;
 
+  color: #f5f5f5;
+
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3.4vw, 3.25rem);
-  font-weight: 600;
-
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.045em;
-
-  text-wrap: balance;
+  letter-spacing: -0.035em;
 }
 
 .description {
-  max-width: 680px;
-
+  max-width: 620px;
   margin: 20px auto 0;
 
-  color: var(--color-text-secondary);
+  color: rgba(235, 235, 240, 0.65);
 
   font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.8;
+}
 
-  text-wrap: balance;
+/* ========================================
+   SOLAR SYSTEM
+======================================== */
+
+.solarSystem {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+/* ========================================
+   DATA PROVIDERS
+======================================== */
+
+.providers {
+  position: relative;
+
+  width: 100%;
+  padding: 0 48px 48px;
+
+  box-sizing: border-box;
+}
+
+.providersHeading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  margin-bottom: 32px;
+}
+
+.providersLine {
+  flex: 1;
+  height: 1px;
+
+  background: rgba(223, 194, 155, 0.15);
+}
+
+.providersTitle {
+  flex-shrink: 0;
+
+  margin: 0;
+
+  color: rgba(235, 235, 240, 0.45);
+
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.providersViewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.providersTrack {
+  width: 100%;
+}
+
+.providersGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px 36px;
+}
+
+/* Disable duplicated group for now */
+
+.providersGroup[aria-hidden="true"] {
+  display: none;
+}
+
+.provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 32px;
+}
+
+.providerName {
+  color: rgba(225, 225, 230, 0.5);
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+  .heading {
+    padding-top: 56px;
+  }
+
+  .providers {
+    padding-right: 32px;
+    padding-bottom: 40px;
+    padding-left: 32px;
+  }
+
+  .providersGroup {
+    gap: 20px 28px;
+  }
 }
 
 @media (max-width: 768px) {
   .container {
-    padding: 64px var(--page-padding);
+    width: 100%;
+    max-width: none;
+  }
+
+  .heading {
+    padding: 40px 24px 0;
   }
 
   .eyebrow {
-    margin-bottom: 14px;
-
-    font-size: 0.65rem;
+    margin-bottom: 16px;
+    font-size: 10px;
   }
 
   .title {
-    font-size: clamp(1.9rem, 7vw, 2.5rem);
+    font-size: 32px;
   }
 
   .description {
     margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
 
-    font-size: 0.95rem;
+  .solarSystem {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+
+  .providers {
+    padding-right: 24px;
+    padding-bottom: 32px;
+    padding-left: 24px;
+  }
+
+  .providersHeading {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .providersTitle {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .providersGroup {
+    gap: 16px 24px;
+  }
+
+  .providerName {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .title {
+    font-size: 29px;
   }
 }
