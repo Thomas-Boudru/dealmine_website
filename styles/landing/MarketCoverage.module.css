@@ -1,0 +1,811 @@
+/* ========================================
+   SECTION
+======================================== */
+
+.section {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #f8f7f5;
+  color: var(--color-text);
+}
+
+.container {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 640px;
+
+  margin: 0;
+  padding: 80px var(--page-padding);
+}
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.content {
+  position: relative;
+  z-index: 3;
+
+  box-sizing: border-box;
+
+  width: 44%;
+  max-width: 540px;
+  min-width: 0;
+
+  padding-left: 24px;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 20px;
+
+  color: #8b7557;
+
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.description {
+  max-width: 430px;
+
+  margin: 22px 0 0;
+
+  color: var(--color-text-secondary);
+
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ========================================
+   MARKETS
+======================================== */
+
+.markets {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  width: 100%;
+  max-width: 360px;
+
+  margin-top: 32px;
+}
+
+.market {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-height: 56px;
+
+  padding: 12px 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1ddd6;
+  border-radius: 11px;
+
+  color: var(--color-text);
+
+  font-family: var(--font-body);
+  text-align: left;
+}
+
+.marketIdentity {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.flag {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 20px;
+
+  object-fit: cover;
+
+  border-radius: 2px;
+
+  box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.05);
+}
+
+.marketName {
+  color: var(--color-text);
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 650;
+
+  line-height: 1.4;
+}
+
+/* ========================================
+   MARKET STATUS
+======================================== */
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-shrink: 0;
+
+  gap: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.statusAvailable {
+  color: #967c58;
+}
+
+.statusDot {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 8px;
+  height: 8px;
+
+  background: #b69a76;
+
+  border-radius: 50%;
+}
+
+.statusUpcoming {
+  color: #928c84;
+}
+
+.statusLoader {
+  display: block;
+
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+
+  width: 12px;
+  height: 12px;
+
+  border: 1.5px solid #ded8ce;
+  border-top-color: #a89478;
+  border-right-color: #a89478;
+
+  border-radius: 50%;
+
+  animation: statusLoading 2.4s linear infinite;
+}
+
+@keyframes statusLoading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   VISUAL AREA
+======================================== */
+
+.visual {
+  position: absolute;
+  z-index: 1;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.visual::before {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 85% 85%,
+    rgba(223, 194, 155, 0.08),
+    transparent 55%
+  );
+
+  pointer-events: none;
+}
+
+/* ========================================
+   INTERACTIVE GLOBE
+
+   The globe is positioned from the top
+   instead of the bottom to prevent
+   unwanted cropping.
+======================================== */
+
+.globeCanvas {
+  --globe-size: clamp(740px, 70vw, 1000px);
+
+  position: absolute;
+  z-index: 1;
+
+  top: 24px;
+  right: -14%;
+
+  bottom: auto;
+  left: auto;
+
+  width: var(--globe-size);
+  height: var(--globe-size);
+
+  pointer-events: auto;
+
+  cursor: grab;
+
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.globeCanvas:active {
+  cursor: grabbing;
+}
+
+.globeCanvas canvas {
+  display: block;
+
+  outline: none;
+
+  cursor: inherit;
+}
+
+/* ========================================
+   PLACEHOLDER
+======================================== */
+
+.globePlaceholder {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.globePlaceholder::before {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 76%;
+  aspect-ratio: 1;
+
+  background: radial-gradient(circle at 35% 30%, #faf8f4, #f0ebe3 50%, #e7e0d5);
+
+  border: 1px solid rgba(182, 154, 118, 0.18);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+/* ========================================
+   INTERACTION HINT
+======================================== */
+
+.globeHint {
+  position: absolute;
+  z-index: 4;
+
+  right: 28px;
+  bottom: 28px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 11px 16px;
+
+  background: rgba(248, 247, 245, 0.94);
+
+  border: 1px solid rgba(182, 154, 118, 0.2);
+  border-radius: 999px;
+
+  color: #8b7557;
+
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  pointer-events: none;
+}
+
+.globeHint::before {
+  content: "↔";
+
+  color: #ad9676;
+
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ========================================
+   LARGE DESKTOP
+   1600px and above
+======================================== */
+
+@media (min-width: 1600px) {
+  .container {
+    min-height: 720px;
+
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  .content {
+    max-width: 570px;
+  }
+
+  .title {
+    font-size: 3.5rem;
+  }
+
+  .description {
+    font-size: 1.1rem;
+  }
+
+  .markets {
+    max-width: 360px;
+  }
+
+  .market {
+    min-height: 60px;
+  }
+
+  .globeCanvas {
+    --globe-size: 1000px;
+
+    top: 48px;
+    right: -10%;
+  }
+}
+
+/* ========================================
+   EXTRA LARGE DESKTOP
+   1920px and above
+======================================== */
+
+@media (min-width: 1920px) {
+  .globeCanvas {
+    --globe-size: 1040px;
+
+    top: 48px;
+    right: -9%;
+  }
+}
+
+/* ========================================
+   LAPTOP / MACBOOK
+   1201px to 1599px
+======================================== */
+
+@media (min-width: 1201px) and (max-width: 1599px) {
+  .container {
+    min-height: 640px;
+  }
+
+  .content {
+    width: 44%;
+  }
+
+  .globeCanvas {
+    --globe-size: clamp(880px, 76vw, 1080px);
+
+    top: 16px;
+    right: -20%;
+  }
+}
+
+/* ========================================
+   SMALL LAPTOP
+======================================== */
+
+@media (max-width: 1200px) {
+  .container {
+    min-height: 610px;
+
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .content {
+    width: 45%;
+
+    padding-left: 12px;
+  }
+
+  .markets {
+    max-width: 340px;
+  }
+
+  .globeCanvas {
+    --globe-size: 880px;
+
+    top: 30px;
+    right: -24%;
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+  .container {
+    min-height: 580px;
+
+    padding: 64px var(--page-padding);
+  }
+
+  .content {
+    width: 48%;
+
+    padding-left: 0;
+  }
+
+  .title {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+
+  .markets {
+    max-width: 320px;
+
+    margin-top: 28px;
+  }
+
+  .market {
+    min-height: 54px;
+
+    padding: 12px;
+  }
+
+  .marketIdentity {
+    gap: 10px;
+  }
+
+  .marketName {
+    font-size: 0.875rem;
+  }
+
+  .status {
+    font-size: 0.65rem;
+  }
+
+  .globeCanvas {
+    --globe-size: 760px;
+
+    top: 40px;
+    right: -28%;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+  .section {
+    width: 100%;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    min-height: 0;
+
+    padding: 56px 0 0;
+  }
+
+  /* CONTENT */
+
+  .content {
+    width: 100%;
+    max-width: none;
+
+    padding: 0 var(--page-padding);
+
+    text-align: center;
+  }
+
+  .eyebrow {
+    margin-bottom: 16px;
+
+    font-size: 0.65rem;
+  }
+
+  .title {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+  }
+
+  .description {
+    max-width: 400px;
+
+    margin: 18px auto 0;
+
+    font-size: 0.95rem;
+    line-height: 1.65;
+
+    text-wrap: balance;
+  }
+
+  /* COMPACT MARKET LIST */
+
+  .markets {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+
+    width: 100%;
+    max-width: 420px;
+
+    margin: 28px auto 0;
+  }
+
+  .market {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 48px;
+
+    padding: 12px 4px;
+
+    background: transparent;
+
+    border: none;
+    border-bottom: 1px solid #e1ddd6;
+    border-radius: 0;
+  }
+
+  .market:last-child {
+    border-bottom: none;
+  }
+
+  .marketIdentity {
+    gap: 12px;
+  }
+
+  .marketName {
+    font-size: 0.875rem;
+  }
+
+  .flag {
+    width: 24px;
+    height: 17px;
+  }
+
+  .status {
+    justify-content: flex-end;
+
+    gap: 7px;
+
+    font-size: 0.68rem;
+  }
+
+  .statusDot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .statusLoader {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* FULL WIDTH GLOBE */
+
+  .visual {
+    position: relative;
+
+    inset: auto;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    height: clamp(320px, 78vw, 460px);
+
+    margin: 20px 0 0;
+
+    overflow: hidden;
+  }
+
+  .visual::before {
+    background: radial-gradient(
+      ellipse at 50% 90%,
+      rgba(223, 194, 155, 0.08),
+      transparent 70%
+    );
+  }
+
+  .globeCanvas {
+    --globe-size: clamp(600px, 155vw, 950px);
+
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+
+    transform: translateX(-50%);
+  }
+
+  .globeHint {
+    right: 14px;
+    bottom: 16px;
+
+    gap: 8px;
+
+    padding: 9px 12px;
+
+    font-size: 0.6rem;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 420px) {
+  .container {
+    padding-top: 48px;
+  }
+
+  .content {
+    padding-inline: 20px;
+  }
+
+  .markets {
+    margin-top: 24px;
+  }
+
+  .market {
+    min-height: 46px;
+
+    padding: 11px 2px;
+  }
+
+  .marketIdentity {
+    gap: 10px;
+  }
+
+  .marketName {
+    font-size: 0.85rem;
+  }
+
+  .status {
+    font-size: 0.65rem;
+  }
+
+  .flag {
+    width: 22px;
+    height: 16px;
+  }
+
+  .visual {
+    height: 320px;
+
+    margin-top: 12px;
+  }
+
+  .globeCanvas {
+    --globe-size: 600px;
+
+    top: 0;
+  }
+}
+
+/* ========================================
+   VERY SMALL MOBILE
+======================================== */
+
+@media (max-width: 340px) {
+  .content {
+    padding-inline: 16px;
+  }
+
+  .marketIdentity {
+    gap: 8px;
+  }
+
+  .marketName {
+    font-size: 0.8rem;
+  }
+
+  .status {
+    font-size: 0.6rem;
+  }
+
+  .visual {
+    height: 290px;
+  }
+
+  .globeCanvas {
+    --globe-size: 550px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .statusLoader {
+    animation: none;
+  }
+}

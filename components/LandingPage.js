@@ -6,6 +6,8 @@ import Features from "./landing/Features";
 import SectionFrame from "./landing/SectionFrame";
 import SectionDivider from "./landing/SectionDivider";
 import UseCases from "./landing/UseCases";
+import MarketCoverage from "./landing/MarketCoverage";
+import DataSources from "./landing/DataSources";
 
 import styles from "../styles/landing/LandingPage.module.css";
 
@@ -52,7 +54,17 @@ export default function LandingPage() {
 
         <SectionDivider />
 
-        {/* Data sources */}
+        <div className={styles.intelligenceSection}>
+          <SectionFrame className={styles.marketCoverageFrame}>
+            <MarketCoverage />
+          </SectionFrame>
+
+          <div className={styles.fullWidthDivider} aria-hidden="true" />
+
+          <SectionFrame>
+            <DataSources />
+          </SectionFrame>
+        </div>
 
         {/* Pricing */}
 
