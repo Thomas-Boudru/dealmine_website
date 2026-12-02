@@ -214,6 +214,12 @@
   .groupTitle {
     margin-bottom: 16px;
   }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    padding-inline: 24px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -229,5 +235,13 @@
 
   .link {
     font-size: 13px;
+  }
+
+  .description {
+    max-width: 100%;
+  }
+
+  .container {
+    padding-inline: 20px;
   }
 }
