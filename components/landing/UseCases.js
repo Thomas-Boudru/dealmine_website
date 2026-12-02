@@ -1,10 +1,12 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 import styles from "../../styles/landing/UseCases.module.css";
+
+const MOBILE_BREAKPOINT = "(max-width: 768px)";
 
 const USE_CASES = [
   {
@@ -57,15 +59,21 @@ const USE_CASES = [
   },
 ];
 
-function UseCaseCard({ item, position, onSelect, isActive }) {
+/* ========================================
+   USE CASE CARD
+======================================== */
+
+function UseCaseCard({ item, position, onSelect, isActive, isMobile }) {
   const { t } = useTranslation();
+
   const [imageError, setImageError] = useState(false);
 
   return (
     <article
+      data-use-case-card
       className={`${styles.card} ${styles[position]}`}
-      aria-hidden={!isActive}
-      onClick={isActive ? undefined : onSelect}
+      aria-hidden={!isMobile && !isActive}
+      onClick={!isMobile && !isActive ? onSelect : undefined}
     >
       <div className={styles.cardImage}>
         {!imageError && (
@@ -108,50 +116,228 @@ function UseCaseCard({ item, position, onSelect, isActive }) {
   );
 }
 
+/* ========================================
+   USE CASES SECTION
+======================================== */
+
 export default function UseCases() {
   const { t } = useTranslation();
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const touchStart = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  const stageRef = useRef(null);
+  const activeIndexRef = useRef(0);
 
   const total = USE_CASES.length;
 
-  const navigate = (direction) => {
-    setActiveIndex((previous) => (previous + direction + total) % total);
-  };
+  /* ========================================
+     ACTIVE CARD
+  ======================================== */
 
-  const getPosition = (index) => {
+  function updateActiveIndex(index) {
+    activeIndexRef.current = index;
+    setActiveIndex(index);
+  }
+
+  /* ========================================
+     SCROLL TO MOBILE CARD
+  ======================================== */
+
+  function scrollToCard(index, behavior = "smooth") {
+    const stage = stageRef.current;
+
+    if (!stage) return;
+
+    const cards = stage.querySelectorAll("[data-use-case-card]");
+
+    const card = cards[index];
+
+    if (!card) return;
+
+    const stageRect = stage.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+
+    const left =
+      stage.scrollLeft +
+      cardRect.left -
+      stageRect.left -
+      (stage.clientWidth - cardRect.width) / 2;
+
+    stage.scrollTo({
+      left,
+      behavior,
+    });
+  }
+
+  /* ========================================
+     RESPONSIVE MODE
+  ======================================== */
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(MOBILE_BREAKPOINT);
+
+    let frameId = null;
+
+    function updateMode() {
+      const mobile = mediaQuery.matches;
+
+      setIsMobile(mobile);
+
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
+
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
+
+        const stage = stageRef.current;
+
+        if (!stage) return;
+
+        if (mobile) {
+          scrollToCard(activeIndexRef.current, "instant");
+        } else {
+          stage.scrollLeft = 0;
+        }
+      });
+    }
+
+    updateMode();
+
+    mediaQuery.addEventListener("change", updateMode);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateMode);
+
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
+    };
+  }, []);
+
+  /* ========================================
+     MOBILE SCROLL SYNCHRONIZATION
+  ======================================== */
+
+  useEffect(() => {
+    if (!isMobile) return;
+
+    const stage = stageRef.current;
+
+    if (!stage) return;
+
+    let frameId = null;
+
+    function updateVisibleCard() {
+      frameId = null;
+
+      const cards = Array.from(stage.querySelectorAll("[data-use-case-card]"));
+
+      const stageRect = stage.getBoundingClientRect();
+
+      const stageCenter = stageRect.left + stageRect.width / 2;
+
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+
+      cards.forEach((card, index) => {
+        const cardRect = card.getBoundingClientRect();
+
+        const cardCenter = cardRect.left + cardRect.width / 2;
+
+        const distance = Math.abs(cardCenter - stageCenter);
+
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      if (closestIndex !== activeIndexRef.current) {
+        updateActiveIndex(closestIndex);
+      }
+    }
+
+    function handleScroll() {
+      if (frameId !== null) return;
+
+      frameId = window.requestAnimationFrame(updateVisibleCard);
+    }
+
+    stage.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      stage.removeEventListener("scroll", handleScroll);
+
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
+    };
+  }, [isMobile]);
+
+  /* ========================================
+     NAVIGATION
+  ======================================== */
+
+  function goToCard(index) {
+    if (index < 0 || index >= total) return;
+
+    if (isMobile) {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      scrollToCard(index, reducedMotion ? "instant" : "smooth");
+
+      return;
+    }
+
+    updateActiveIndex(index);
+  }
+
+  function navigate(direction) {
+    const currentIndex = activeIndexRef.current;
+
+    if (isMobile) {
+      const nextIndex = Math.max(
+        0,
+        Math.min(total - 1, currentIndex + direction),
+      );
+
+      goToCard(nextIndex);
+
+      return;
+    }
+
+    const nextIndex = (currentIndex + direction + total) % total;
+
+    goToCard(nextIndex);
+  }
+
+  /* ========================================
+     DESKTOP CARD POSITION
+  ======================================== */
+
+  function getPosition(index) {
     const distance = (index - activeIndex + total) % total;
 
     if (distance === 0) return "active";
+
     if (distance === 1) return "next";
+
     if (distance === total - 1) return "previous";
 
     return "hidden";
-  };
+  }
 
-  const handleTouchStart = (event) => {
-    touchStart.current = {
-      x: event.touches[0].clientX,
-      y: event.touches[0].clientY,
-    };
-  };
+  /* ========================================
+     KEYBOARD NAVIGATION
+  ======================================== */
 
-  const handleTouchEnd = (event) => {
-    if (!touchStart.current) return;
-
-    const deltaX = touchStart.current.x - event.changedTouches[0].clientX;
-
-    const deltaY = touchStart.current.y - event.changedTouches[0].clientY;
-
-    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
-      navigate(deltaX > 0 ? 1 : -1);
-    }
-
-    touchStart.current = null;
-  };
-
-  const handleKeyDown = (event) => {
+  function handleKeyDown(event) {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       navigate(-1);
@@ -161,14 +347,26 @@ export default function UseCases() {
       event.preventDefault();
       navigate(1);
     }
-  };
+
+    if (event.key === "Home") {
+      event.preventDefault();
+      goToCard(0);
+    }
+
+    if (event.key === "End") {
+      event.preventDefault();
+      goToCard(total - 1);
+    }
+  }
+
+  /* ========================================
+     RENDER
+  ======================================== */
 
   return (
     <section id="use-cases" className={styles.section}>
       <div className={styles.container}>
         <div className={styles.heading}>
-          {/*<span className={styles.eyebrow}>{t("Use cases")}</span>*/}
-
           <h2 className={styles.title}>
             {t("Your expertise. Real opportunities.")}
           </h2>
@@ -187,24 +385,22 @@ export default function UseCases() {
           aria-label={t("Use cases")}
           onKeyDown={handleKeyDown}
         >
-          <div
-            className={styles.stage}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            onTouchCancel={() => {
-              touchStart.current = null;
-            }}
-          >
+          {/* CARDS */}
+
+          <div ref={stageRef} className={styles.stage}>
             {USE_CASES.map((item, index) => (
               <UseCaseCard
                 key={item.id}
                 item={item}
                 position={getPosition(index)}
                 isActive={index === activeIndex}
-                onSelect={() => setActiveIndex(index)}
+                isMobile={isMobile}
+                onSelect={() => goToCard(index)}
               />
             ))}
           </div>
+
+          {/* DESKTOP NAVIGATION */}
 
           <button
             type="button"
@@ -224,6 +420,8 @@ export default function UseCases() {
             <ChevronRight size={24} strokeWidth={1.8} />
           </button>
 
+          {/* PAGINATION */}
+
           <div className={styles.pagination}>
             {USE_CASES.map((item, index) => (
               <button
@@ -232,7 +430,7 @@ export default function UseCases() {
                 className={`${styles.dot} ${
                   activeIndex === index ? styles.dotActive : ""
                 }`}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => goToCard(index)}
                 aria-label={t(item.title)}
                 aria-current={activeIndex === index ? "true" : undefined}
               />
