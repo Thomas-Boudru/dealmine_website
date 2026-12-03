@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import dynamic from "next/dynamic";
 
 import { DATA_PROVIDERS } from "../../data/dataProviders";
+import MobileSolarSystem from "./solar-system/MobileSolarSystem";
 import styles from "../../styles/landing/DataSources.module.css";
 
 const SolarSystem = dynamic(() => import("./solar-system/SolarSystem"), {
@@ -133,6 +134,7 @@ export default function DataSources() {
 
           <div className={styles.solarSystem}>
             <SolarSystem />
+            <MobileSolarSystem />
           </div>
 
           {/* Data sources */}
