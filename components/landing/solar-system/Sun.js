@@ -1,5 +1,5 @@
-import { useMemo, useRef } from "react";
-import { useFrame, useLoader } from "@react-three/fiber";
+import { useEffect, useMemo } from "react";
+import { useLoader } from "@react-three/fiber";
 import * as THREE from "three";
 
 import { SUN } from "../../../data/solarSystem";
@@ -25,20 +25,16 @@ function createGlowTexture() {
   return new THREE.CanvasTexture(canvas);
 }
 
-export default function Sun({ paused = false }) {
-  const sunRef = useRef(null);
-
+export default function Sun({ meshRef }) {
   const texture = useLoader(THREE.TextureLoader, SUN.texture);
 
   texture.colorSpace = THREE.SRGBColorSpace;
 
   const glowTexture = useMemo(() => createGlowTexture(), []);
 
-  useFrame((_, delta) => {
-    if (paused || !sunRef.current) return;
-
-    sunRef.current.rotation.y += (delta * Math.PI * 2) / SUN.rotationDuration;
-  });
+  useEffect(() => {
+    return () => glowTexture.dispose();
+  }, [glowTexture]);
 
   return (
     <group>
@@ -61,7 +57,7 @@ export default function Sun({ paused = false }) {
         />
       </sprite>
 
-      <mesh ref={sunRef}>
+      <mesh ref={meshRef}>
         <sphereGeometry args={[SUN.radius, 48, 32]} />
 
         <meshBasicMaterial map={texture} color="#f8e3c3" toneMapped={false} />

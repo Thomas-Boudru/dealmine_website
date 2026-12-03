@@ -59,7 +59,7 @@ function DataSourcesHeading() {
 
   return (
     <div className={styles.heading}>
-      <span className={styles.eyebrow}>{t("Data sources")}</span>
+      {/*<span className={styles.eyebrow}>{t("Data sources")}</span>*/}
 
       <h2 className={styles.title}>
         {t("Connected data. Deeper intelligence.")}

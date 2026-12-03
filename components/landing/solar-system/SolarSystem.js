@@ -13,9 +13,9 @@ export default function SolarSystem() {
   const { t } = useTranslation();
   const containerRef = useRef(null);
   const labelRefs = useRef({});
-  const screenPositions = useRef({});
 
   const [isVisible, setIsVisible] = useState(false);
+  const [isPageVisible, setIsPageVisible] = useState(true);
   const [hasEntered, setHasEntered] = useState(false);
   const [hoveredPlanet, setHoveredPlanet] = useState(null);
   const [isMobile, setIsMobile] = useState(null);
@@ -41,6 +41,19 @@ export default function SolarSystem() {
   }, []);
 
   useEffect(() => {
+    const updatePageVisibility = () => {
+      setIsPageVisible(!document.hidden);
+    };
+
+    updatePageVisibility();
+    document.addEventListener("visibilitychange", updatePageVisibility);
+
+    return () => {
+      document.removeEventListener("visibilitychange", updatePageVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
     const container = containerRef.current;
 
     if (!container) return;
@@ -61,7 +74,8 @@ export default function SolarSystem() {
     return () => observer.disconnect();
   }, []);
 
-  const paused = !isVisible || hoveredPlanet !== null || reducedMotion;
+  const paused =
+    !isVisible || !isPageVisible || hoveredPlanet !== null || reducedMotion;
   const shouldRenderScene = isMobile === false && hasEntered;
 
   function handleLabelLeave(planetId) {
@@ -88,7 +102,7 @@ export default function SolarSystem() {
                 near: 0.1,
                 far: 100,
               }}
-              dpr={[1, 1.5]}
+              dpr={1}
               frameloop={paused ? "demand" : "always"}
               gl={{
                 alpha: true,
@@ -103,7 +117,6 @@ export default function SolarSystem() {
                   paused={paused}
                   onPlanetHover={setHoveredPlanet}
                   labelRefs={labelRefs}
-                  screenPositions={screenPositions}
                 />
               </Suspense>
             </Canvas>

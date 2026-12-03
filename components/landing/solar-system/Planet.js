@@ -1,5 +1,5 @@
-import { useMemo, useRef } from "react";
-import { useFrame, useLoader } from "@react-three/fiber";
+import { useLayoutEffect, useMemo, useRef } from "react";
+import { useLoader } from "@react-three/fiber";
 import * as THREE from "three";
 
 const PLANET_GEOMETRY = new THREE.SphereGeometry(1, 32, 24);
@@ -57,53 +57,26 @@ function PlanetRings({ rings }) {
 
 export default function Planet({
   planet,
-  paused = false,
   onHover,
-  screenPositions,
+  nodesRef,
 }) {
   const orbitRef = useRef(null);
   const planetRef = useRef(null);
-  const angleRef = useRef(planet.initialAngle);
-  const worldPosition = useRef(new THREE.Vector3());
 
   const texture = useLoader(THREE.TextureLoader, planet.texture);
 
   texture.colorSpace = THREE.SRGBColorSpace;
 
-  useFrame(({ camera, size }, delta) => {
-    const safeDelta = Math.min(delta, 0.05);
+  useLayoutEffect(() => {
+    nodesRef.current[planet.id] = {
+      orbit: orbitRef.current,
+      planet: planetRef.current,
+    };
 
-    if (!paused) {
-      angleRef.current += (safeDelta * Math.PI * 2) / planet.orbitDuration;
-
-      if (orbitRef.current) {
-        orbitRef.current.position.x =
-          Math.cos(angleRef.current) * planet.orbitRadius;
-        orbitRef.current.position.z =
-          Math.sin(angleRef.current) * planet.orbitRadius;
-      }
-
-      if (planetRef.current) {
-        planetRef.current.rotation.y +=
-          (safeDelta * Math.PI * 2) / planet.rotationDuration;
-      }
-    }
-
-    if (!orbitRef.current || !screenPositions?.current) return;
-
-    orbitRef.current.getWorldPosition(worldPosition.current);
-    worldPosition.current.project(camera);
-
-    const screenPosition =
-      screenPositions.current[planet.id] ||
-      (screenPositions.current[planet.id] = {});
-
-    screenPosition.x = (worldPosition.current.x * 0.5 + 0.5) * size.width;
-    screenPosition.y = (-worldPosition.current.y * 0.5 + 0.5) * size.height;
-    screenPosition.depth = worldPosition.current.z;
-    screenPosition.visible =
-      worldPosition.current.z >= -1 && worldPosition.current.z <= 1;
-  });
+    return () => {
+      delete nodesRef.current[planet.id];
+    };
+  }, [nodesRef, planet.id]);
 
   function handlePointerOver(event) {
     event.stopPropagation();
