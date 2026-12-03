@@ -50,7 +50,6 @@
     box-sizing: border-box;
     width: 86vw;
     max-width: 370px;
-    min-height: 420px;
     padding: 18px;
     overflow: hidden;
 
@@ -181,177 +180,6 @@
     white-space: pre;
   }
 
-  .planetStage {
-    position: relative;
-    z-index: 1;
-
-    flex: 1 0 108px;
-
-    min-height: 108px;
-    margin: 12px -18px -18px;
-    overflow: hidden;
-
-    background: linear-gradient(
-      to bottom,
-      rgba(18, 21, 27, 0),
-      rgba(8, 10, 14, 0.22)
-    );
-  }
-
-  .planetComposition {
-    position: absolute;
-    right: -24px;
-    bottom: -100px;
-
-    width: clamp(190px, 55vw, 220px);
-    aspect-ratio: 1;
-  }
-
-  .staticPlanet,
-  .planetCanvas {
-    position: absolute !important;
-    inset: 0;
-
-    width: 100% !important;
-    height: 100% !important;
-  }
-
-  .staticPlanet {
-    opacity: 1;
-
-    transition: opacity 180ms ease;
-  }
-
-  .staticPlanetHidden {
-    opacity: 0;
-  }
-
-  .planetCanvas {
-    opacity: 0;
-
-    transition: opacity 180ms ease;
-  }
-
-  .planetCanvasReady {
-    opacity: 1;
-  }
-
-  .planetBody {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-
-    display: block;
-
-    background-image:
-      radial-gradient(
-        circle at 30% 25%,
-        rgba(255, 255, 255, 0.14),
-        transparent 30%,
-        rgba(0, 0, 0, 0.08) 55%,
-        rgba(0, 0, 0, 0.68) 100%
-      ),
-      var(--planet-texture);
-    background-position: center, center;
-    background-repeat: no-repeat;
-    background-size: cover, auto 100%;
-
-    border-radius: 50%;
-
-    box-shadow:
-      inset -28px -22px 50px rgba(0, 0, 0, 0.42),
-      -8px -8px 30px rgba(223, 194, 155, 0.04);
-  }
-
-  .rings {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-
-    display: none;
-
-    width: 138%;
-    aspect-ratio: 4 / 1;
-
-    background-image: var(--ring-texture);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-
-    transform: translate(-50%, -50%) rotate(-12deg);
-    transform-origin: center;
-  }
-
-  .ringsBack {
-    z-index: 1;
-  }
-
-  .ringsFront {
-    z-index: 3;
-    clip-path: inset(50% 0 0);
-  }
-
-  .planetComposition[data-planet="mercury"] {
-    right: -18px;
-    bottom: -92px;
-    width: clamp(190px, 51vw, 200px);
-  }
-
-  .planetComposition[data-planet="venus"] {
-    right: -22px;
-    bottom: -96px;
-    width: clamp(195px, 53vw, 210px);
-  }
-
-  .planetComposition[data-planet="earth"] {
-    right: -24px;
-    bottom: -98px;
-    width: clamp(200px, 54vw, 215px);
-  }
-
-  .planetComposition[data-planet="mars"] {
-    right: -20px;
-    bottom: -94px;
-    width: clamp(190px, 52vw, 205px);
-  }
-
-  .planetComposition[data-planet="jupiter"] {
-    right: -28px;
-    bottom: -102px;
-    width: clamp(205px, 56vw, 220px);
-  }
-
-  .planetComposition[data-planet="saturn"] {
-    right: -34px;
-    bottom: -68px;
-    width: clamp(225px, 64vw, 250px);
-  }
-
-  .planetComposition[data-planet="saturn"] .planetBody {
-    inset: 50% auto auto 50%;
-
-    width: 68%;
-    aspect-ratio: 1;
-
-    transform: translate(-50%, -50%);
-  }
-
-  .planetComposition[data-planet="saturn"] .rings {
-    display: block;
-  }
-
-  .planetComposition[data-planet="uranus"] {
-    right: -22px;
-    bottom: -96px;
-    width: clamp(195px, 53vw, 210px);
-  }
-
-  .planetComposition[data-planet="neptune"] {
-    right: -24px;
-    bottom: -98px;
-    width: clamp(200px, 54vw, 215px);
-  }
-
   .controls {
     position: relative;
 
@@ -429,12 +257,6 @@
   }
 }
 
-@media (max-width: 375px) {
-  .card {
-    min-height: 440px;
-  }
-}
-
 @media (max-width: 340px) {
   .carousel {
     gap: 12px;
@@ -444,14 +266,7 @@
   .card {
     flex-basis: 88vw;
     width: 88vw;
-    min-height: 470px;
     padding: 18px;
-  }
-
-  .planetStage {
-    margin-right: -18px;
-    margin-bottom: -18px;
-    margin-left: -18px;
   }
 
   .controls {
@@ -469,11 +284,6 @@
   }
 
   .dot {
-    transition: none;
-  }
-
-  .staticPlanet,
-  .planetCanvas {
     transition: none;
   }
 }

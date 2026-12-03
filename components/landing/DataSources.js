@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import dynamic from "next/dynamic";
 
@@ -11,6 +11,23 @@ const SolarSystem = dynamic(() => import("./solar-system/SolarSystem"), {
 });
 
 const SCROLL_SPEED_PX_PER_SECOND = 10;
+const DESKTOP_MEDIA_QUERY = "(min-width: 769px)";
+
+function DesktopSolarSystem() {
+  const [shouldRender, setShouldRender] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+    const updateMode = () => setShouldRender(mediaQuery.matches);
+
+    updateMode();
+    mediaQuery.addEventListener("change", updateMode);
+
+    return () => mediaQuery.removeEventListener("change", updateMode);
+  }, []);
+
+  return shouldRender ? <SolarSystem /> : null;
+}
 
 /* ========================================
    SECTION HEADING
@@ -133,7 +150,7 @@ export default function DataSources() {
           {/* Interactive 3D solar system */}
 
           <div className={styles.solarSystem}>
-            <SolarSystem />
+            <DesktopSolarSystem />
             <MobileSolarSystem />
           </div>
 
