@@ -1,54 +1,15 @@
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import dynamic from "next/dynamic";
 
+import { DATA_PROVIDERS } from "../../data/dataProviders";
 import styles from "../../styles/landing/DataSources.module.css";
 
 const SolarSystem = dynamic(() => import("./solar-system/SolarSystem"), {
   ssr: false,
 });
 
-const DATA_PROVIDERS = [
-  {
-    id: "ted",
-    name: "TED",
-  },
-  {
-    id: "eprocurement",
-    name: "e-Procurement",
-  },
-  {
-    id: "linkedin",
-    name: "LinkedIn",
-  },
-  {
-    id: "trends",
-    name: "Trends-Tendances",
-  },
-  {
-    id: "bce",
-    name: "BCE / KBO",
-  },
-  {
-    id: "bnb",
-    name: "BNB / NBB",
-  },
-  {
-    id: "datanews",
-    name: "Data News",
-  },
-  {
-    id: "madein",
-    name: "Made in",
-  },
-  {
-    id: "retaildetail",
-    name: "RetailDetail",
-  },
-  {
-    id: "aktus",
-    name: "AKTus",
-  },
-];
+const SCROLL_SPEED_PX_PER_SECOND = 10;
 
 /* ========================================
    SECTION HEADING
@@ -80,6 +41,33 @@ function DataSourcesHeading() {
 
 function DataProviders() {
   const { t } = useTranslation();
+  const trackRef = useRef(null);
+  const groupRef = useRef(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const group = groupRef.current;
+
+    if (!track || !group) return;
+
+    function updateDuration() {
+      const distance = group.getBoundingClientRect().width;
+
+      if (distance > 0) {
+        track.style.setProperty(
+          "--providers-scroll-duration",
+          `${distance / SCROLL_SPEED_PX_PER_SECOND}s`,
+        );
+      }
+    }
+
+    updateDuration();
+
+    const observer = new ResizeObserver(updateDuration);
+    observer.observe(group);
+
+    return () => observer.disconnect();
+  }, [t]);
 
   return (
     <div className={styles.providers}>
@@ -93,20 +81,30 @@ function DataProviders() {
         <span className={styles.providersLine} aria-hidden="true" />
       </div>
 
-      <div className={styles.providersViewport}>
-        <div className={styles.providersTrack}>
+      <div
+        className={styles.providersViewport}
+        aria-label={t("A selection of our data sources")}
+      >
+        <div ref={trackRef} className={styles.providersTrack}>
           {[0, 1].map((group) => (
-            <div
+            <ul
               key={group}
+              ref={group === 0 ? groupRef : undefined}
               className={styles.providersGroup}
               aria-hidden={group === 1 ? true : undefined}
             >
               {DATA_PROVIDERS.map((provider) => (
-                <div key={provider.id} className={styles.provider}>
-                  <span className={styles.providerName}>{provider.name}</span>
-                </div>
+                <li key={provider.id} className={styles.provider}>
+                  <span
+                    className={`${styles.providerName} ${
+                      styles[provider.variant]
+                    }`}
+                  >
+                    {provider.translate ? t(provider.name) : provider.name}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           ))}
         </div>
       </div>

@@ -38,11 +38,11 @@ function getConnectorPoint(anchor, rect) {
 
 export default function PlanetInfoCard({
   planet,
-  planetIndex,
   containerRef,
   screenPositionsRef,
   onPointerEnter,
   onPointerLeave,
+  isClosing,
 }) {
   const { t, i18n } = useTranslation();
   const cardRef = useRef(null);
@@ -181,12 +181,6 @@ export default function PlanetInfoCard({
             y2={layout.connectorY}
           />
           <circle
-            className={styles.selectionHalo}
-            cx={layout.anchorX}
-            cy={layout.anchorY}
-            r={layout.anchorRadius + 4}
-          />
-          <circle
             className={styles.selectionRing}
             cx={layout.anchorX}
             cy={layout.anchorY}
@@ -200,7 +194,9 @@ export default function PlanetInfoCard({
         id={cardId}
         role="region"
         aria-labelledby={titleId}
-        className={`${styles.card} ${layout ? styles.cardPositioned : ""}`}
+        className={`${styles.card} ${layout ? styles.cardPositioned : ""} ${
+          isClosing ? styles.cardClosing : ""
+        }`}
         style={
           layout
             ? { left: `${layout.cardX}px`, top: `${layout.cardY}px` }
@@ -209,10 +205,6 @@ export default function PlanetInfoCard({
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
       >
-        <div className={styles.eyebrow}>
-          {t("Data intelligence")} / {String(planetIndex + 1).padStart(2, "0")}
-        </div>
-
         <h3 id={titleId} className={styles.title}>
           {t(planet.title)}
         </h3>
@@ -236,7 +228,7 @@ export default function PlanetInfoCard({
 
         <h4 className={styles.sourcesTitle}>{t("Data sources")}</h4>
 
-        <div className={styles.sources}>
+        <p className={styles.sources}>
           {planet.sources.map((source) => (
             <span
               key={source.name}
@@ -246,7 +238,7 @@ export default function PlanetInfoCard({
               {t(source.name)}
             </span>
           ))}
-        </div>
+        </p>
       </article>
     </div>
   );

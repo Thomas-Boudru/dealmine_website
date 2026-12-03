@@ -19,22 +19,15 @@
 }
 
 .connector {
-  stroke: rgba(223, 194, 155, 0.58);
+  stroke: rgba(223, 194, 155, 0.42);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
 .selectionRing {
   fill: none;
-  stroke: rgba(223, 194, 155, 0.76);
+  stroke: rgba(223, 194, 155, 0.58);
   stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.selectionHalo {
-  fill: rgba(223, 194, 155, 0.035);
-  stroke: rgba(223, 194, 155, 0.12);
-  stroke-width: 5;
   vector-effect: non-scaling-stroke;
 }
 
@@ -44,15 +37,15 @@
   left: 0;
 
   box-sizing: border-box;
-  width: min(316px, calc(100% - 32px));
+  width: min(340px, calc(100% - 32px));
   max-height: calc(100% - 32px);
-  padding: 20px;
+  padding: 24px;
   overflow-y: auto;
 
-  background: #14171e;
-  border: 1px solid rgba(223, 194, 155, 0.25);
+  background: #12151b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
 
   color: #f5f5f5;
   pointer-events: auto;
@@ -67,17 +60,8 @@
   animation: cardEntrance 180ms ease forwards;
 }
 
-.eyebrow {
-  margin-bottom: 10px;
-
-  color: #dfc29b;
-
-  font-family: var(--font-body);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  line-height: 1.4;
-  text-transform: uppercase;
+.cardClosing {
+  animation: cardExit 160ms ease forwards;
 }
 
 .title {
@@ -86,33 +70,33 @@
   color: #f5f5f5;
 
   font-family: var(--font-heading);
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 550;
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .description {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
 
   color: #b4b6bd;
 
   font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .separator {
   width: 100%;
   height: 1px;
-  margin: 15px 0;
+  margin: 17px 0;
 
-  background: rgba(223, 194, 155, 0.14);
+  background: rgba(255, 255, 255, 0.09);
 }
 
 .dataTypes {
   display: grid;
-  gap: 7px;
+  gap: 10px;
 
   margin: 0;
   padding: 0;
@@ -123,54 +107,69 @@
 .dataType {
   display: flex;
   align-items: baseline;
-  gap: 9px;
+  gap: 10px;
 
   color: #f5f5f5;
 
   font-family: var(--font-body);
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
 }
 
 .plus {
   flex: 0 0 auto;
 
   color: #dfc29b;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .sourcesTitle {
-  margin: 0 0 9px;
+  margin: 0 0 8px;
 
   color: #b4b6bd;
 
   font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
 }
 
 .sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  margin: 0;
+
+  color: #b4b6bd;
+
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .source {
-  padding: 5px 8px;
+  display: inline;
+}
 
-  border: 1px solid rgba(223, 194, 155, 0.2);
-  border-radius: 999px;
+.source + .source::before {
+  content: " · ";
 
-  color: #bfc1c7;
+  color: rgba(223, 194, 155, 0.7);
+  white-space: pre;
+}
 
-  font-family: var(--font-body);
-  font-size: 10px;
-  font-weight: 550;
-  line-height: 1.2;
+@keyframes cardExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }
 
 @keyframes cardEntrance {
@@ -187,8 +186,8 @@
 
 @media (max-width: 1200px) {
   .card {
-    width: min(300px, calc(100% - 32px));
-    padding: 18px;
+    width: min(320px, calc(100% - 32px));
+    padding: 20px;
   }
 
   .separator {
@@ -201,5 +200,10 @@
     animation: none;
     opacity: 1;
     transform: none;
+  }
+
+  .cardClosing {
+    animation: none;
+    opacity: 0;
   }
 }

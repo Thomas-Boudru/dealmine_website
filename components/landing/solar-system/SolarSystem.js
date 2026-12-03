@@ -1,6 +1,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useTranslation } from "react-i18next";
+import { Orbit as OrbitIcon } from "lucide-react";
 import * as THREE from "three";
 
 import SolarScene from "./SolarScene";
@@ -10,26 +11,40 @@ import PlanetTooltip from "./PlanetTooltip";
 import { PLANETS, SOLAR_SCENE } from "../../../data/solarSystem";
 import styles from "../../../styles/landing/SolarSystem.module.css";
 
+const CARD_EXIT_DURATION = 160;
+
 export default function SolarSystem() {
   const { t } = useTranslation();
   const containerRef = useRef(null);
   const labelRefs = useRef({});
   const screenPositionsRef = useRef({});
   const closeTimerRef = useRef(null);
+  const exitTimerRef = useRef(null);
 
   const [isVisible, setIsVisible] = useState(false);
   const [isPageVisible, setIsPageVisible] = useState(true);
   const [hasEntered, setHasEntered] = useState(false);
   const [hoveredPlanet, setHoveredPlanet] = useState(null);
+  const [isCardClosing, setIsCardClosing] = useState(false);
   const [isMobile, setIsMobile] = useState(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  const cancelClose = useCallback(() => {
+  const clearCloseTimers = useCallback(() => {
     if (closeTimerRef.current) {
       window.clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
+
+    if (exitTimerRef.current) {
+      window.clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
   }, []);
+
+  const cancelClose = useCallback(() => {
+    clearCloseTimers();
+    setIsCardClosing(false);
+  }, [clearCloseTimers]);
 
   const openPlanet = useCallback(
     (planetId) => {
@@ -47,19 +62,43 @@ export default function SolarSystem() {
 
       cancelClose();
       closeTimerRef.current = window.setTimeout(() => {
-        setHoveredPlanet((current) =>
-          current === planetId ? null : current,
-        );
         closeTimerRef.current = null;
+
+        if (reducedMotion) {
+          setHoveredPlanet((current) =>
+            current === planetId ? null : current,
+          );
+          return;
+        }
+
+        setIsCardClosing(true);
+        exitTimerRef.current = window.setTimeout(() => {
+          setHoveredPlanet((current) =>
+            current === planetId ? null : current,
+          );
+          setIsCardClosing(false);
+          exitTimerRef.current = null;
+        }, CARD_EXIT_DURATION);
       }, 225);
     },
-    [cancelClose],
+    [cancelClose, reducedMotion],
   );
 
   const closePlanet = useCallback(() => {
-    cancelClose();
-    setHoveredPlanet(null);
-  }, [cancelClose]);
+    clearCloseTimers();
+
+    if (reducedMotion) {
+      setHoveredPlanet(null);
+      return;
+    }
+
+    setIsCardClosing(true);
+    exitTimerRef.current = window.setTimeout(() => {
+      setHoveredPlanet(null);
+      setIsCardClosing(false);
+      exitTimerRef.current = null;
+    }, CARD_EXIT_DURATION);
+  }, [clearCloseTimers, reducedMotion]);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 768px)");
@@ -81,8 +120,8 @@ export default function SolarSystem() {
   }, []);
 
   useEffect(() => {
-    return () => cancelClose();
-  }, [cancelClose]);
+    return () => clearCloseTimers();
+  }, [clearCloseTimers]);
 
   useEffect(() => {
     if (!hoveredPlanet) return;
@@ -208,20 +247,23 @@ export default function SolarSystem() {
               <PlanetInfoCard
                 key={activePlanet.id}
                 planet={activePlanet}
-                planetIndex={activePlanetIndex}
                 containerRef={containerRef}
                 screenPositionsRef={screenPositionsRef}
                 onPointerEnter={cancelClose}
                 onPointerLeave={() => scheduleClose(activePlanet.id)}
+                isClosing={isCardClosing}
               />
             )}
           </>
         )}
-      </div>
 
-      {isMobile === false && (
-        <p className={styles.hint}>{t("Hover over a planet to explore")}</p>
-      )}
+        {isMobile === false && (
+          <div className={styles.hint}>
+            <OrbitIcon size={15} strokeWidth={1.5} aria-hidden="true" />
+            <span>{t("Hover to explore")}</span>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
