@@ -183,8 +183,8 @@
   .controls {
     position: relative;
 
-    min-height: 54px;
-    padding: 8px 20px 0;
+    min-height: 32px;
+    padding: 6px 20px 0;
   }
 
   .pagination {
@@ -231,30 +231,6 @@
     outline-offset: 4px;
   }
 
-  .hint {
-    position: absolute;
-    right: 20px;
-    bottom: 0;
-
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    color: rgba(190, 191, 197, 0.62);
-
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
-
-    pointer-events: none;
-  }
-
-  .hint svg {
-    flex: 0 0 auto;
-
-    color: rgba(223, 194, 155, 0.65);
-  }
 }
 
 @media (max-width: 340px) {
@@ -273,9 +249,6 @@
     padding-inline: 16px;
   }
 
-  .hint {
-    right: 16px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

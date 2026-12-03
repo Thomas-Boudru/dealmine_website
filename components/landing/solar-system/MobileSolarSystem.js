@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { MoveHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { PLANETS } from "../../../data/solarSystem";
@@ -179,10 +178,6 @@ export default function MobileSolarSystem() {
           ))}
         </div>
 
-        <div className={styles.hint}>
-          <MoveHorizontal size={15} strokeWidth={1.5} aria-hidden="true" />
-          <span>{t("Swipe to explore")}</span>
-        </div>
       </div>
     </div>
   );
