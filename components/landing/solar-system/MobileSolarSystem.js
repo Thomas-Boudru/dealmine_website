@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { MoveHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -6,8 +7,18 @@ import { PLANETS } from "../../../data/solarSystem";
 import styles from "../../../styles/landing/solar-system/MobileSolarSystem.module.css";
 
 const MOBILE_BREAKPOINT = 768;
+const MobileAnimatedPlanet = dynamic(() => import("./MobileAnimatedPlanet"), {
+  ssr: false,
+});
 
-function MobilePlanet({ planet }) {
+function MobilePlanet({ planet, canRenderWebGL, shouldAnimate }) {
+  const [isRendererReady, setIsRendererReady] = useState(false);
+  const handleReady = useCallback(() => setIsRendererReady(true), []);
+
+  useEffect(() => {
+    setIsRendererReady(false);
+  }, [planet.id]);
+
   return (
     <div
       className={styles.planetComposition}
@@ -20,19 +31,44 @@ function MobilePlanet({ planet }) {
       }}
       aria-hidden="true"
     >
-      {planet.rings && (
-        <>
-          <span className={`${styles.rings} ${styles.ringsBack}`} />
-          <span className={`${styles.rings} ${styles.ringsFront}`} />
-        </>
-      )}
+      <div
+        className={`${styles.staticPlanet} ${
+          isRendererReady ? styles.staticPlanetHidden : ""
+        }`}
+      >
+        {planet.rings && (
+          <>
+            <span className={`${styles.rings} ${styles.ringsBack}`} />
+            <span className={`${styles.rings} ${styles.ringsFront}`} />
+          </>
+        )}
 
-      <span className={styles.planetBody} />
+        <span className={styles.planetBody} />
+      </div>
+
+      {canRenderWebGL && (
+        <MobileAnimatedPlanet
+          key={planet.id}
+          planet={planet}
+          active={shouldAnimate}
+          className={`${styles.planetCanvas} ${
+            isRendererReady ? styles.planetCanvasReady : ""
+          }`}
+          onReady={handleReady}
+        />
+      )}
     </div>
   );
 }
 
-function MobilePlanetCard({ planet, index, cardRef }) {
+function MobilePlanetCard({
+  planet,
+  index,
+  cardRef,
+  isActive,
+  canRenderWebGL,
+  shouldAnimate,
+}) {
   const { t } = useTranslation();
   const titleId = `mobile-planet-title-${planet.id}`;
 
@@ -79,7 +115,11 @@ function MobilePlanetCard({ planet, index, cardRef }) {
       </p>
 
       <div className={styles.planetStage}>
-        <MobilePlanet planet={planet} />
+        <MobilePlanet
+          planet={planet}
+          canRenderWebGL={isActive && canRenderWebGL}
+          shouldAnimate={isActive && shouldAnimate}
+        />
       </div>
     </article>
   );
@@ -90,19 +130,77 @@ export default function MobileSolarSystem() {
   const carouselRef = useRef(null);
   const cardRefs = useRef([]);
   const activeIndexRef = useRef(0);
+  const scrollEndTimerRef = useRef(null);
+  const systemRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [canUseWebGL, setCanUseWebGL] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [isSectionVisible, setIsSectionVisible] = useState(false);
+  const [isPageVisible, setIsPageVisible] = useState(true);
+  const [isSwiping, setIsSwiping] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(
       `(max-width: ${MOBILE_BREAKPOINT}px)`,
     );
-    const updateMode = () => setIsMobile(mediaQuery.matches);
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMode = () => {
+      setIsMobile(mediaQuery.matches);
+      setReducedMotion(motionQuery.matches);
+    };
 
     updateMode();
     mediaQuery.addEventListener("change", updateMode);
+    motionQuery.addEventListener("change", updateMode);
 
-    return () => mediaQuery.removeEventListener("change", updateMode);
+    return () => {
+      mediaQuery.removeEventListener("change", updateMode);
+      motionQuery.removeEventListener("change", updateMode);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || reducedMotion) {
+      setCanUseWebGL(false);
+      return;
+    }
+
+    try {
+      const canvas = document.createElement("canvas");
+      const context =
+        canvas.getContext("webgl2") || canvas.getContext("webgl");
+
+      setCanUseWebGL(Boolean(context));
+      context?.getExtension("WEBGL_lose_context")?.loseContext();
+    } catch {
+      setCanUseWebGL(false);
+    }
+  }, [isMobile, reducedMotion]);
+
+  useEffect(() => {
+    const system = systemRef.current;
+
+    if (!isMobile || !system) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsSectionVisible(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+
+    observer.observe(system);
+
+    return () => observer.disconnect();
+  }, [isMobile]);
+
+  useEffect(() => {
+    const updatePageVisibility = () => setIsPageVisible(!document.hidden);
+
+    updatePageVisibility();
+    document.addEventListener("visibilitychange", updatePageVisibility);
+
+    return () =>
+      document.removeEventListener("visibilitychange", updatePageVisibility);
   }, []);
 
   useEffect(() => {
@@ -137,7 +235,30 @@ export default function MobileSolarSystem() {
       if (card) observer.observe(card);
     }
 
-    return () => observer.disconnect();
+    function handleScroll() {
+      setIsSwiping(true);
+
+      if (scrollEndTimerRef.current) {
+        window.clearTimeout(scrollEndTimerRef.current);
+      }
+
+      scrollEndTimerRef.current = window.setTimeout(() => {
+        setIsSwiping(false);
+        scrollEndTimerRef.current = null;
+      }, 120);
+    }
+
+    carousel.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      carousel.removeEventListener("scroll", handleScroll);
+
+      if (scrollEndTimerRef.current) {
+        window.clearTimeout(scrollEndTimerRef.current);
+        scrollEndTimerRef.current = null;
+      }
+    };
   }, [isMobile]);
 
   function goToCard(index) {
@@ -172,6 +293,7 @@ export default function MobileSolarSystem() {
 
   return (
     <div
+      ref={systemRef}
       className={styles.system}
       role="region"
       aria-roledescription="carousel"
@@ -184,6 +306,14 @@ export default function MobileSolarSystem() {
             key={planet.id}
             planet={planet}
             index={index}
+            isActive={index === activeIndex}
+            canRenderWebGL={canUseWebGL}
+            shouldAnimate={
+              canUseWebGL &&
+              isSectionVisible &&
+              isPageVisible &&
+              !isSwiping
+            }
             cardRef={(element) => {
               cardRefs.current[index] = element;
             }}
