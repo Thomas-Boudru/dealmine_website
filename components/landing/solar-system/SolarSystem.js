@@ -1,9 +1,10 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { useTranslation } from "react-i18next";
 import * as THREE from "three";
 
 import SolarScene from "./SolarScene";
+import PlanetInfoCard from "./PlanetInfoCard";
 import PlanetTooltip from "./PlanetTooltip";
 
 import { PLANETS, SOLAR_SCENE } from "../../../data/solarSystem";
@@ -13,6 +14,8 @@ export default function SolarSystem() {
   const { t } = useTranslation();
   const containerRef = useRef(null);
   const labelRefs = useRef({});
+  const screenPositionsRef = useRef({});
+  const closeTimerRef = useRef(null);
 
   const [isVisible, setIsVisible] = useState(false);
   const [isPageVisible, setIsPageVisible] = useState(true);
@@ -20,6 +23,43 @@ export default function SolarSystem() {
   const [hoveredPlanet, setHoveredPlanet] = useState(null);
   const [isMobile, setIsMobile] = useState(null);
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  const cancelClose = useCallback(() => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const openPlanet = useCallback(
+    (planetId) => {
+      cancelClose();
+      setHoveredPlanet((current) =>
+        current === planetId ? current : planetId,
+      );
+    },
+    [cancelClose],
+  );
+
+  const scheduleClose = useCallback(
+    (planetId) => {
+      if (!planetId) return;
+
+      cancelClose();
+      closeTimerRef.current = window.setTimeout(() => {
+        setHoveredPlanet((current) =>
+          current === planetId ? null : current,
+        );
+        closeTimerRef.current = null;
+      }, 225);
+    },
+    [cancelClose],
+  );
+
+  const closePlanet = useCallback(() => {
+    cancelClose();
+    setHoveredPlanet(null);
+  }, [cancelClose]);
 
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 768px)");
@@ -39,6 +79,24 @@ export default function SolarSystem() {
       motionQuery.removeEventListener("change", updatePreferences);
     };
   }, []);
+
+  useEffect(() => {
+    return () => cancelClose();
+  }, [cancelClose]);
+
+  useEffect(() => {
+    if (!hoveredPlanet) return;
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        closePlanet();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [closePlanet, hoveredPlanet]);
 
   useEffect(() => {
     const updatePageVisibility = () => {
@@ -77,10 +135,10 @@ export default function SolarSystem() {
   const paused =
     !isVisible || !isPageVisible || hoveredPlanet !== null || reducedMotion;
   const shouldRenderScene = isMobile === false && hasEntered;
-
-  function handleLabelLeave(planetId) {
-    setHoveredPlanet((current) => (current === planetId ? null : current));
-  }
+  const activePlanetIndex = PLANETS.findIndex(
+    (planet) => planet.id === hoveredPlanet,
+  );
+  const activePlanet = PLANETS[activePlanetIndex] || null;
 
   return (
     <div className={styles.system}>
@@ -89,7 +147,7 @@ export default function SolarSystem() {
         className={`${styles.container} ${
           hoveredPlanet ? styles.containerInteractive : ""
         }`}
-        onPointerLeave={() => setHoveredPlanet(null)}
+        onPointerLeave={() => scheduleClose(hoveredPlanet)}
       >
         {shouldRenderScene && (
           <>
@@ -115,8 +173,10 @@ export default function SolarSystem() {
               <Suspense fallback={null}>
                 <SolarScene
                   paused={paused}
-                  onPlanetHover={setHoveredPlanet}
+                  onPlanetHover={openPlanet}
+                  onPlanetLeave={scheduleClose}
                   labelRefs={labelRefs}
+                  screenPositionsRef={screenPositionsRef}
                 />
               </Suspense>
             </Canvas>
@@ -134,11 +194,27 @@ export default function SolarSystem() {
                       delete labelRefs.current[planet.id];
                     }
                   }}
-                  onPointerEnter={() => setHoveredPlanet(planet.id)}
-                  onPointerLeave={() => handleLabelLeave(planet.id)}
+                  onPointerEnter={() => openPlanet(planet.id)}
+                  onPointerLeave={() => scheduleClose(planet.id)}
+                  onFocus={() => openPlanet(planet.id)}
+                  onBlur={() => scheduleClose(planet.id)}
+                  isActive={hoveredPlanet === planet.id}
+                  cardId={`planet-info-${planet.id}`}
                 />
               ))}
             </div>
+
+            {activePlanet && (
+              <PlanetInfoCard
+                key={activePlanet.id}
+                planet={activePlanet}
+                planetIndex={activePlanetIndex}
+                containerRef={containerRef}
+                screenPositionsRef={screenPositionsRef}
+                onPointerEnter={cancelClose}
+                onPointerLeave={() => scheduleClose(activePlanet.id)}
+              />
+            )}
           </>
         )}
       </div>

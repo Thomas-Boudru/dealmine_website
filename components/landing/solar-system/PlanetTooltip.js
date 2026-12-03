@@ -6,16 +6,27 @@ export default function PlanetTooltip({
   label,
   onPointerEnter,
   onPointerLeave,
+  onFocus,
+  onBlur,
+  isActive,
+  cardId,
 }) {
   return (
-    <div
+    <button
+      type="button"
       ref={labelRef}
-      className={styles.planetLabel}
+      className={`${styles.planetLabel} ${
+        isActive ? styles.planetLabelActive : ""
+      }`}
       style={{ "--planet-label-width": `${planet.labelWidth}px` }}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      aria-expanded={isActive}
+      aria-controls={cardId}
     >
       {label}
-    </div>
+    </button>
   );
 }

@@ -57,7 +57,8 @@ function PlanetRings({ rings }) {
 
 export default function Planet({
   planet,
-  onHover,
+  onPointerEnter,
+  onPointerLeave,
   nodesRef,
 }) {
   const orbitRef = useRef(null);
@@ -80,12 +81,12 @@ export default function Planet({
 
   function handlePointerOver(event) {
     event.stopPropagation();
-    onHover?.(planet.id);
+    onPointerEnter?.(planet.id);
   }
 
   function handlePointerOut(event) {
     event.stopPropagation();
-    onHover?.((current) => (current === planet.id ? null : current));
+    onPointerLeave?.(planet.id);
   }
 
   return (

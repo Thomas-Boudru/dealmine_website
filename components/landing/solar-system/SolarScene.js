@@ -36,7 +36,9 @@ function FixedCamera() {
 export default function SolarScene({
   paused = false,
   onPlanetHover,
+  onPlanetLeave,
   labelRefs,
+  screenPositionsRef,
 }) {
   const nodesRef = useRef({});
   const sunRef = useRef(null);
@@ -53,6 +55,7 @@ export default function SolarScene({
       visible: false,
       renderedX: null,
       renderedY: null,
+      screenPosition: {},
     })),
   );
 
@@ -103,21 +106,28 @@ export default function SolarScene({
 
       state.width = Math.min(state.planet.labelWidth, size.width - 16);
       const halfWidth = state.width / 2;
+      const screenX = (state.worldPosition.x * 0.5 + 0.5) * size.width;
+      const screenY = (-state.worldPosition.y * 0.5 + 0.5) * size.height;
 
       state.x = clamp(
-        (state.worldPosition.x * 0.5 + 0.5) * size.width +
-          state.planet.labelOffset[0],
+        screenX + state.planet.labelOffset[0],
         halfWidth + VIEWPORT_PADDING,
         size.width - halfWidth - VIEWPORT_PADDING,
       );
       state.y = clamp(
-        (-state.worldPosition.y * 0.5 + 0.5) * size.height +
-          state.planet.labelOffset[1],
+        screenY + state.planet.labelOffset[1],
         LABEL_HEIGHT / 2 + VIEWPORT_PADDING,
         size.height - LABEL_HEIGHT / 2 - VIEWPORT_PADDING,
       );
       state.depth = state.worldPosition.z;
       state.visible = state.depth >= -1 && state.depth <= 1;
+
+      state.screenPosition.x = screenX;
+      state.screenPosition.y = screenY;
+      state.screenPosition.radius =
+        (state.planet.rings?.outerRadius || state.planet.radius) * camera.zoom;
+      state.screenPosition.visible = state.visible;
+      screenPositionsRef.current[state.planet.id] = state.screenPosition;
     }
 
     animationStates.sort((first, second) => first.y - second.y);
@@ -186,7 +196,8 @@ export default function SolarScene({
         <Planet
           key={planet.id}
           planet={planet}
-          onHover={onPlanetHover}
+          onPointerEnter={onPlanetHover}
+          onPointerLeave={onPlanetLeave}
           nodesRef={nodesRef}
         />
       ))}
