@@ -7,6 +7,7 @@ import { Globe } from "lucide-react";
 import FooterCTA from "../landing/FooterCTA";
 import styles from "../../styles/navigation/Footer.module.css";
 import FooterLanguageSelector from "../navigation/FooterLanguageSelector";
+import { requestUseCaseNavigation } from "../../lib/useCaseNavigation";
 
 const FOOTER_GROUPS = [
   {
@@ -31,19 +32,23 @@ const FOOTER_GROUPS = [
     links: [
       {
         label: "Software & ERP integrators",
-        href: "/#integrators",
+        href: "/#use-cases-integrators",
+        useCaseId: "integrators",
       },
       {
         label: "IT consulting & services",
-        href: "/#consulting",
+        href: "/#use-cases-consulting",
+        useCaseId: "consulting",
       },
       {
         label: "Cybersecurity & infrastructure",
-        href: "/#cybersecurity",
+        href: "/#use-cases-cybersecurity",
+        useCaseId: "cybersecurity",
       },
       {
         label: "Software vendors & digital agencies",
-        href: "/#software",
+        href: "/#use-cases-software",
+        useCaseId: "software",
       },
     ],
   },
@@ -51,12 +56,24 @@ const FOOTER_GROUPS = [
     title: "Resources",
     links: [
       {
+        label: "Interactive demo",
+        href: "/#interactive-demo",
+      },
+      {
+        label: "Market coverage",
+        href: "/#market-coverage",
+      },
+      {
         label: "Data sources",
         href: "/#data-sources",
       },
       {
         label: "Pricing",
         href: "/#pricing",
+      },
+      {
+        label: "FAQ",
+        href: "/#faq",
       },
     ],
   },
@@ -69,11 +86,11 @@ const FOOTER_GROUPS = [
       },
       {
         label: "Privacy policy",
-        href: "/privacy",
+        href: "/privacy-policy",
       },
       {
         label: "Terms of service",
-        href: "/terms",
+        href: "/terms-of-service",
       },
     ],
   },
@@ -135,7 +152,15 @@ export default function Footer({ onEarlyAccess }) {
                 <ul className={styles.links}>
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <Link href={link.href} className={styles.link}>
+                      <Link
+                        href={link.href}
+                        className={styles.link}
+                        onClick={() => {
+                          if (link.useCaseId) {
+                            requestUseCaseNavigation(link.useCaseId);
+                          }
+                        }}
+                      >
                         {t(link.label)}
                       </Link>
                     </li>

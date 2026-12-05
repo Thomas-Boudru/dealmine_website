@@ -76,7 +76,7 @@ export default function LandingPage() {
           <div className={styles.simpleDivider} aria-hidden="true" />
 
           <SectionFrame fadeBottom>
-            <FAQ onContact={handleEarlyAccess} />
+            <FAQ />
           </SectionFrame>
         </div>
       </main>

@@ -1,0 +1,165 @@
+import Head from "next/head";
+import { useTranslation } from "react-i18next";
+import {
+  ArrowUpRight,
+  CalendarDays,
+  Clock,
+  Mail,
+  MapPin,
+  ShieldCheck,
+  Video,
+} from "lucide-react";
+
+import SecondaryPageLayout from "./SecondaryPageLayout";
+
+import {
+  CONTACT_EMAIL,
+  PRIVACY_EMAIL,
+  BOOKING_URL,
+} from "../../lib/siteConfig";
+
+import styles from "../../styles/common/ContactPage.module.css";
+
+export default function ContactPage() {
+  const { t } = useTranslation();
+
+  return (
+    <SecondaryPageLayout>
+      <Head>
+        <title>{t("Contact")} | DealMine</title>
+
+        <meta
+          name="description"
+          content={t(
+            "Get in touch with DealMine or schedule a call to discover how we can help your business.",
+          )}
+        />
+      </Head>
+
+      <div className={styles.contactPage}>
+        <header className={styles.intro}>
+          <h1>{t("Let’s talk about your next opportunity.")}</h1>
+
+          <p className={styles.description}>
+            {t(
+              "Have a question about DealMine or want to explore how it could help your business? We'd love to hear from you.",
+            )}
+          </p>
+        </header>
+
+        <div className={styles.content}>
+          <div className={styles.contactDetails}>
+            <article className={styles.contactItem}>
+              <div className={styles.contactIcon}>
+                <Mail size={23} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+
+              <div className={styles.contactText}>
+                <h2>{t("Get in touch")}</h2>
+
+                <p>
+                  {t(
+                    "For product questions, partnerships or early access, send us an email.",
+                  )}
+                </p>
+
+                <a href={`mailto:${CONTACT_EMAIL}`} className={styles.textLink}>
+                  {CONTACT_EMAIL}
+
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+            </article>
+
+            <article className={styles.contactItem}>
+              <div className={styles.contactIcon}>
+                <ShieldCheck size={23} strokeWidth={1.5} aria-hidden="true" />
+              </div>
+
+              <div className={styles.contactText}>
+                <h2>{t("Privacy enquiries")}</h2>
+
+                <p>
+                  {t(
+                    "For questions about your data, privacy rights or requests to correct information.",
+                  )}
+                </p>
+
+                <a
+                  href={`mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent(
+                    t("Privacy request"),
+                  )}`}
+                  className={styles.textLink}
+                >
+                  {PRIVACY_EMAIL}
+
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <article className={styles.meetingCard}>
+            <CalendarDays
+              className={styles.meetingIcon}
+              size={30}
+              strokeWidth={1.4}
+              aria-hidden="true"
+            />
+
+            <h2>{t("Discover DealMine")}</h2>
+
+            <p className={styles.meetingDescription}>
+              {t(
+                "Let's explore your business needs and discuss how DealMine could support your commercial strategy.",
+              )}
+            </p>
+
+            <div className={styles.meetingDetails}>
+              <span>
+                <Clock size={16} strokeWidth={1.6} aria-hidden="true" />
+
+                {t("30 minutes")}
+              </span>
+
+              <span>
+                <Video size={17} strokeWidth={1.6} aria-hidden="true" />
+
+                {t("Online meeting")}
+              </span>
+            </div>
+
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.primaryAction}
+            >
+              {t("Schedule a call")}
+
+              <ArrowUpRight size={17} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+
+            <p className={styles.meetingNote}>
+              {t("Free of charge. No commitment.")}
+            </p>
+          </article>
+        </div>
+
+        <div className={styles.location}>
+          <MapPin size={17} strokeWidth={1.5} aria-hidden="true" />
+
+          <span>{t("Based in Liège, Belgium.")}</span>
+        </div>
+      </div>
+    </SecondaryPageLayout>
+  );
+}

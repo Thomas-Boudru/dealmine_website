@@ -9,6 +9,7 @@ import { ChevronDown, ArrowRight, Menu, X, Check, Globe } from "lucide-react";
 import HeaderDropdown from "./HeaderDropdown";
 
 import styles from "../../styles/navigation/Header.module.css";
+import { requestUseCaseNavigation } from "../../lib/useCaseNavigation";
 
 const PRODUCT_LINKS = [
   {
@@ -61,6 +62,7 @@ const USE_CASE_LINKS = [
 const NAVIGATION_LINKS = [
   { label: "Data sources", id: "data-sources" },
   { label: "Pricing", id: "pricing" },
+  { label: "FAQ", id: "faq" },
 ];
 
 const LANGUAGES = [
@@ -81,7 +83,11 @@ const LANGUAGES = [
   },
 ];
 
-export default function Header({ onEarlyAccess, onLogin }) {
+export default function Header({
+  onEarlyAccess,
+  onLogin,
+  variant = "default",
+}) {
   const { t } = useTranslation();
   const router = useRouter();
 
@@ -92,6 +98,8 @@ export default function Header({ onEarlyAccess, onLogin }) {
   const [scrolled, setScrolled] = useState(false);
 
   const currentLanguage = router.locale || "en";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+  const isDark = variant === "dark";
 
   const overlayVisible = Boolean(activeMenu) || mobileMenuOpen;
 
@@ -143,6 +151,8 @@ export default function Header({ onEarlyAccess, onLogin }) {
 
   // Detect scroll position
   useEffect(() => {
+    if (isDark) return undefined;
+
     function handleScroll() {
       setScrolled(window.scrollY > 24);
     }
@@ -156,7 +166,7 @@ export default function Header({ onEarlyAccess, onLogin }) {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [isDark]);
 
   // Close menus with Escape
   useEffect(() => {
@@ -221,7 +231,13 @@ export default function Header({ onEarlyAccess, onLogin }) {
 
   function handleEarlyAccess() {
     closeMenus();
-    onEarlyAccess?.();
+
+    if (onEarlyAccess) {
+      onEarlyAccess();
+      return;
+    }
+
+    router.push("/#early-access");
   }
 
   function handleLogin() {
@@ -229,8 +245,8 @@ export default function Header({ onEarlyAccess, onLogin }) {
 
     if (onLogin) {
       onLogin();
-    } else {
-      onEarlyAccess?.();
+    } else if (appUrl) {
+      window.location.assign(appUrl);
     }
   }
 
@@ -257,7 +273,8 @@ export default function Header({ onEarlyAccess, onLogin }) {
       <header
         className={[
           styles.header,
-          scrolled ? styles.headerScrolled : "",
+          scrolled || isDark ? styles.headerScrolled : "",
+          isDark ? styles.headerSecondary : "",
           showMobileEarlyAccess ? styles.headerCtaVisible : "",
         ]
           .filter(Boolean)
@@ -307,7 +324,10 @@ export default function Header({ onEarlyAccess, onLogin }) {
                 onOpen={() => setActiveMenu("use-cases")}
                 onClose={() => closeDropdown("use-cases")}
                 onToggle={() => toggleDropdown("use-cases")}
-                onNavigate={closeMenus}
+                onNavigate={(item) => {
+                  closeMenus();
+                  requestUseCaseNavigation(item.id);
+                }}
               />
 
               {NAVIGATION_LINKS.map((item) => (
@@ -402,6 +422,12 @@ export default function Header({ onEarlyAccess, onLogin }) {
               type="button"
               className={styles.login}
               onClick={handleLogin}
+              disabled={!onLogin && !appUrl}
+              title={
+                !onLogin && !appUrl
+                  ? t("Login will be available at launch.")
+                  : undefined
+              }
             >
               {t("Log in")}
             </button>
@@ -497,9 +523,12 @@ export default function Header({ onEarlyAccess, onLogin }) {
               {USE_CASE_LINKS.map((item) => (
                 <Link
                   key={item.id}
-                  href={`/#${item.id}`}
+                  href={`/#use-cases-${item.id}`}
                   className={styles.mobileLink}
-                  onClick={closeMenus}
+                  onClick={() => {
+                    closeMenus();
+                    requestUseCaseNavigation(item.id);
+                  }}
                 >
                   <Image
                     src={item.image}
@@ -564,6 +593,12 @@ export default function Header({ onEarlyAccess, onLogin }) {
                 type="button"
                 className={styles.mobileLogin}
                 onClick={handleLogin}
+                disabled={!onLogin && !appUrl}
+                title={
+                  !onLogin && !appUrl
+                    ? t("Login will be available at launch.")
+                    : undefined
+                }
               >
                 {t("Log in")}
               </button>

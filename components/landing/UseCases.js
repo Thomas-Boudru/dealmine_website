@@ -1,10 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
 
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 
 import styles from "../../styles/landing/UseCases.module.css";
+import { USE_CASE_NAVIGATION_EVENT } from "../../lib/useCaseNavigation";
 
 const MOBILE_BREAKPOINT = "(max-width: 768px)";
 
@@ -71,6 +73,7 @@ function UseCaseCard({ item, position, onSelect, isActive, isMobile }) {
   return (
     <article
       data-use-case-card
+      data-use-case-id={item.id}
       className={`${styles.card} ${styles[position]}`}
       aria-hidden={!isMobile && !isActive}
       onClick={!isMobile && !isActive ? onSelect : undefined}
@@ -122,12 +125,14 @@ function UseCaseCard({ item, position, onSelect, isActive, isMobile }) {
 
 export default function UseCases() {
   const { t } = useTranslation();
+  const router = useRouter();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
   const stageRef = useRef(null);
   const activeIndexRef = useRef(0);
+  const programmaticTargetRef = useRef(null);
 
   const total = USE_CASES.length;
 
@@ -155,6 +160,8 @@ export default function UseCases() {
 
     if (!card) return;
 
+    programmaticTargetRef.current = index;
+
     const stageRect = stage.getBoundingClientRect();
     const cardRect = card.getBoundingClientRect();
 
@@ -169,6 +176,61 @@ export default function UseCases() {
       behavior,
     });
   }
+
+  function activateUseCase(useCaseId) {
+    const index = USE_CASES.findIndex((item) => item.id === useCaseId);
+
+    if (index === -1) return;
+
+    updateActiveIndex(index);
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    window.requestAnimationFrame(() => {
+      document.getElementById("use-cases")?.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+
+      if (window.matchMedia(MOBILE_BREAKPOINT).matches) {
+        scrollToCard(index, reducedMotion ? "instant" : "smooth");
+      }
+    });
+  }
+
+  useEffect(() => {
+    if (!router.isReady) return undefined;
+
+    function activateHashUseCase() {
+      const hash = window.location.hash.slice(1);
+      const prefix = "use-cases-";
+
+      if (hash.startsWith(prefix)) {
+        activateUseCase(hash.slice(prefix.length));
+      }
+    }
+
+    function handleNavigationRequest(event) {
+      activateUseCase(event.detail?.useCaseId);
+    }
+
+    activateHashUseCase();
+    window.addEventListener("hashchange", activateHashUseCase);
+    window.addEventListener(
+      USE_CASE_NAVIGATION_EVENT,
+      handleNavigationRequest,
+    );
+
+    return () => {
+      window.removeEventListener("hashchange", activateHashUseCase);
+      window.removeEventListener(
+        USE_CASE_NAVIGATION_EVENT,
+        handleNavigationRequest,
+      );
+    };
+  }, [router.isReady]);
 
   /* ========================================
      RESPONSIVE MODE
@@ -255,7 +317,19 @@ export default function UseCases() {
       });
 
       if (closestIndex !== activeIndexRef.current) {
+        const programmaticTarget = programmaticTargetRef.current;
+
+        if (
+          programmaticTarget !== null &&
+          closestIndex !== programmaticTarget
+        ) {
+          return;
+        }
+
+        programmaticTargetRef.current = null;
         updateActiveIndex(closestIndex);
+      } else if (closestIndex === programmaticTargetRef.current) {
+        programmaticTargetRef.current = null;
       }
     }
 
@@ -285,11 +359,12 @@ export default function UseCases() {
   function goToCard(index) {
     if (index < 0 || index >= total) return;
 
-    if (isMobile) {
+    if (window.matchMedia(MOBILE_BREAKPOINT).matches) {
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
+      updateActiveIndex(index);
       scrollToCard(index, reducedMotion ? "instant" : "smooth");
 
       return;

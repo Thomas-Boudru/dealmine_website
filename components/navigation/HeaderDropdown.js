@@ -58,9 +58,9 @@ export default function HeaderDropdown({
           {items.map((item) => (
             <Link
               key={item.id}
-              href={`/#${item.id}`}
+              href={`/#${id === "use-cases" ? `use-cases-${item.id}` : item.id}`}
               className={styles.dropdownLink}
-              onClick={onNavigate}
+              onClick={() => onNavigate?.(item)}
             >
               <div className={styles.illustrationWrapper}>
                 <Image

@@ -44,8 +44,16 @@
 }
 
 @media (max-width: 768px) {
-  .frame {
+  .frame,
+  .fadeBottom {
     border-left: none;
     border-right: none;
+  }
+
+  .frame::before,
+  .frame::after,
+  .fadeBottom::before,
+  .fadeBottom::after {
+    display: none;
   }
 }

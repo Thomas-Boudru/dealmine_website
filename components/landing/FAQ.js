@@ -1,36 +1,20 @@
 import { useState } from "react";
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Plus, Minus, ArrowUpRight } from "lucide-react";
 
 import { FAQ_ITEMS } from "../../data/faq";
 
 import styles from "../../styles/landing/FAQ.module.css";
+import FAQOrbits from "./FAQOrbits";
 
-export default function FAQ({ onContact }) {
+export default function FAQ() {
   const { t } = useTranslation();
 
   const [openQuestion, setOpenQuestion] = useState(null);
 
   function toggleQuestion(questionId) {
     setOpenQuestion((current) => (current === questionId ? null : questionId));
-  }
-
-  function handleContact() {
-    if (onContact) {
-      onContact();
-      return;
-    }
-
-    const earlyAccessSection = document.getElementById("early-access");
-
-    if (earlyAccessSection) {
-      earlyAccessSection.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
-        block: "start",
-      });
-    }
   }
 
   return (
@@ -54,15 +38,11 @@ export default function FAQ({ onContact }) {
               {t("We're here to help.")}
             </p>
 
-            <button
-              type="button"
-              className={styles.contactLink}
-              onClick={handleContact}
-            >
+            <Link href="/contact" className={styles.contactLink}>
               {t("Get in touch")}
 
               <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
-            </button>
+            </Link>
           </div>
         </div>
 
