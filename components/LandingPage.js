@@ -8,6 +8,7 @@ import SectionDivider from "./landing/SectionDivider";
 import UseCases from "./landing/UseCases";
 import MarketCoverage from "./landing/MarketCoverage";
 import DataSources from "./landing/DataSources";
+import Pricing from "./landing/Pricing";
 
 import styles from "../styles/landing/LandingPage.module.css";
 
@@ -52,7 +53,7 @@ export default function LandingPage() {
           <UseCases />
         </SectionFrame>
 
-        <SectionDivider />
+        <SectionDivider variant="line" />
 
         <div className={styles.intelligenceSection}>
           <SectionFrame className={styles.marketCoverageFrame}>
@@ -66,9 +67,13 @@ export default function LandingPage() {
           <SectionDivider />
         </div>
 
-        {/* Pricing */}
+        <SectionFrame className={styles.pricingFrame}>
+          <Pricing onSelectPlan={handleEarlyAccess} />
+        </SectionFrame>
 
-        {/* Early access */}
+        <SectionDivider variant="line" />
+
+        {/* FAQ section will be added here */}
       </main>
 
       <Footer onEarlyAccess={handleEarlyAccess} />

@@ -11,6 +11,10 @@
   background: #f8f7f5;
 }
 
+.pricingFrame {
+  background: transparent;
+}
+
 /* ========================================
    MARKET COVERAGE MOBILE FRAME
 ======================================== */

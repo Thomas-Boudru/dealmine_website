@@ -1,0 +1,796 @@
+/* Section */
+
+.section {
+  width: 100%;
+  min-width: 0;
+  padding: 80px 0;
+  background: transparent;
+  color: var(--color-text, #141414);
+  scroll-margin-top: 100px;
+}
+
+.container {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--container-width, 1280px);
+  margin: 0 auto;
+  padding: 0 var(--page-padding, 32px);
+  box-sizing: border-box;
+}
+
+/* Section heading */
+
+.heading {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--color-text, #141414);
+}
+
+.description {
+  max-width: 600px;
+  margin: 14px auto 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+/* Billing control */
+
+.billingControl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  margin-bottom: 32px;
+}
+
+.billingSwitch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  background: #eeece8;
+  border: 1px solid #e8e5e0;
+  border-radius: 10px;
+}
+
+.billingOption {
+  min-width: 94px;
+  padding: 8px 18px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #777777;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.billingOption:hover {
+  color: #141414;
+}
+
+.billingOptionActive {
+  background: #ffffff;
+  border-color: #e6e3df;
+  color: #141414;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.billingSavings {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6b6257;
+}
+
+/* Pricing cards */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid #e3e3e3;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.cardRecommended {
+  border-color: var(--color-primary, #dfc29b);
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+/* Plan identity */
+
+.planHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 36px;
+}
+
+.planIdentity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.planIcon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  color: var(--color-text, #141414);
+}
+
+.planName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.recommendedLabel {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid #e9dfd2;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #61513e;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.planDescription {
+  min-height: 44px;
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.65;
+  color: #666666;
+}
+
+/* Plan prices */
+
+.priceBlock {
+  margin-top: 16px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.price {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 3.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pricePeriod {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: #777777;
+}
+
+.billingDetails {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #777777;
+}
+
+.userDetails {
+  margin: 5px 0 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333333;
+}
+
+/* Plan buttons */
+
+.planButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 24px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #141414;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.planButton:hover {
+  background: #f6f6f6;
+  border-color: #bdbdbd;
+}
+
+.planButtonRecommended {
+  background: var(--color-primary, #dfc29b);
+  border-color: var(--color-primary, #dfc29b);
+  color: #141414;
+}
+
+.planButtonRecommended:hover {
+  background: #d3b58e;
+  border-color: #d3b58e;
+}
+
+/* Main feature lists */
+
+.cardFeatures {
+  flex: 1;
+  padding: 24px 26px 30px;
+  border-top: 1px solid #eeeeee;
+}
+
+.featuresHeading {
+  margin: 0 0 17px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #252525;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #505050;
+}
+
+.featureCheck {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #555555;
+}
+
+/* Mobile slider indicators */
+
+.sliderIndicators {
+  display: none;
+}
+
+.sliderIndicator {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sliderIndicator::after {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #d3d0ca;
+  transition:
+    width 180ms ease,
+    background-color 180ms ease;
+}
+
+.sliderIndicatorActive::after {
+  width: 20px;
+  background: #b39b7d;
+}
+
+/* Comparison controls */
+
+.comparisonControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.comparisonToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #333333;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.comparisonToggle:hover {
+  background: rgba(0, 0, 0, 0.035);
+}
+
+.pricingNote {
+  margin: 5px 0 0;
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+  color: #777777;
+}
+
+/* Comparison table */
+
+.comparison {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+  margin-top: 36px;
+  background: transparent;
+}
+
+.comparisonScroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.comparisonTable {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.comparisonTable th,
+.comparisonTable td {
+  padding: 15px 20px;
+  border-bottom: 1px solid #eeeeee;
+  vertical-align: middle;
+  background-color: #ffffff;
+}
+
+.comparisonTable thead th {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  background: #ffffff;
+  text-align: center;
+  font-weight: 600;
+}
+
+.comparisonTable thead th:first-child {
+  width: 40%;
+  text-align: left;
+}
+
+.comparisonTable tbody th {
+  text-align: left;
+  font-weight: 400;
+  color: #505050;
+}
+
+.comparisonTable td {
+  text-align: center;
+  color: #252525;
+  font-weight: 500;
+}
+
+.comparisonPlanName {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.comparisonPrice {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.comparisonPrice small {
+  margin-left: 3px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  color: #777777;
+}
+
+.categoryRow th {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  background: #f7f7f7;
+  font-weight: 600 !important;
+  color: #252525 !important;
+}
+
+.comparisonCheck {
+  display: block;
+  margin: 0 auto;
+  color: #333333;
+}
+
+.comparisonUnavailable {
+  display: block;
+  margin: 0 auto;
+  color: #bdbdbd;
+}
+
+.comparisonTable tbody tr:last-child th,
+.comparisonTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Accessibility */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.billingOption:focus-visible,
+.planButton:focus-visible,
+.comparisonToggle:focus-visible,
+.comparisonScroll:focus-visible,
+.sliderIndicator:focus-visible {
+  outline: 2px solid #8b765c;
+  outline-offset: 3px;
+}
+
+.sliderIndicator:focus-visible {
+  border-radius: 4px;
+}
+
+/* Small desktop */
+
+@media (max-width: 1100px) {
+  .cardHeader {
+    padding: 22px 20px;
+  }
+
+  .cardFeatures {
+    padding: 22px 20px 26px;
+  }
+
+  .planIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .planIdentity {
+    gap: 8px;
+  }
+
+  .planHeading {
+    min-height: 60px;
+    align-content: center;
+  }
+
+  .planName {
+    font-size: 20px;
+  }
+
+  .planDescription {
+    min-height: 66px;
+  }
+
+  .featureItem {
+    font-size: 12px;
+  }
+}
+
+/* Tablet and mobile slider */
+
+@media (max-width: 900px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .cards {
+    --card-width: min(84%, 420px);
+    --slider-gap: 14px;
+
+    display: flex;
+    align-items: stretch;
+    gap: var(--slider-gap);
+
+    width: auto;
+    max-width: none;
+
+    margin-inline: calc(-1 * var(--page-padding, 24px));
+
+    padding-block: 4px 6px;
+    padding-inline: 0;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 var(--card-width);
+    max-width: 420px;
+    scroll-snap-align: center;
+  }
+
+  .card:first-child {
+    margin-inline-start: calc((100% - var(--card-width)) / 2);
+  }
+
+  .card:last-child {
+    margin-inline-end: calc((100% - var(--card-width)) / 2);
+  }
+
+  .cardHeader {
+    padding: 24px;
+  }
+
+  .cardFeatures {
+    padding: 24px 24px 28px;
+  }
+
+  .planHeading {
+    min-height: 36px;
+  }
+
+  .planDescription {
+    min-height: 44px;
+  }
+
+  .planName {
+    font-size: 22px;
+  }
+
+  .featureItem {
+    font-size: 13px;
+  }
+
+  .price {
+    font-size: 44px;
+  }
+
+  .sliderIndicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-top: 10px;
+  }
+
+  .comparisonControls {
+    margin-top: 18px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .description {
+    font-size: 14px;
+  }
+
+  .billingControl {
+    margin-top: 24px;
+    margin-bottom: 28px;
+  }
+
+  .comparisonTable {
+    min-width: 650px;
+    font-size: 12px;
+  }
+
+  .comparisonTable th,
+  .comparisonTable td {
+    padding: 13px 15px;
+  }
+
+  .comparisonTable thead th:first-child,
+  .comparisonTable tbody tr:not(.categoryRow) th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #ffffff;
+    border-right: 1px solid #eeeeee;
+  }
+
+  .comparisonTable thead th:first-child {
+    width: 34%;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .cards {
+    --card-width: 86%;
+    --slider-gap: 12px;
+  }
+
+  .cardHeader {
+    padding: 20px;
+  }
+
+  .cardFeatures {
+    padding: 20px 20px 24px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .description {
+    margin-top: 12px;
+  }
+
+  .planHeading {
+    min-height: 36px;
+  }
+
+  .planName {
+    font-size: 20px;
+  }
+
+  .planIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .planDescription {
+    min-height: 44px;
+  }
+
+  .priceBlock {
+    margin-top: 18px;
+  }
+
+  .planButton {
+    margin-top: 22px;
+  }
+
+  .featureList {
+    gap: 10px;
+  }
+
+  .comparisonControls {
+    margin-top: 14px;
+  }
+
+  .comparison {
+    margin-top: 24px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .billingOption,
+  .planButton,
+  .comparisonToggle,
+  .sliderIndicator::after {
+    transition: none;
+  }
+}

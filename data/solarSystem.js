@@ -43,8 +43,9 @@ export const PLANETS = [
   {
     id: "business-events",
     name: "Venus",
-    title: "Business events",
-    description: "Identify business changes that could generate new IT needs.",
+    title: "Business & market signals",
+    description:
+      "Identify business changes and market activity that could generate new IT opportunities.",
     texture: `${TEXTURES_PATH}/venus.webp`,
     radius: 0.25,
     interactionRadius: 0.34,
@@ -57,14 +58,17 @@ export const PLANETS = [
     labelOffset: [0, -30],
     dataTypes: [
       "Mergers & acquisitions",
-      "Business expansion",
-      "Funding & investments",
-      "New facilities",
+      "Business expansion & investments",
+      "Product & market launches",
+      "Advertising & marketing activity",
     ],
     sources: [
       { name: "Trends-Tendances", status: "integrated" },
       { name: "Made in", status: "integrated" },
       { name: "AKTus", status: "integrated" },
+      { name: "Meta Ad Library", status: "planned" },
+      { name: "Google Ads Transparency Center", status: "planned" },
+      { name: "LinkedIn Ad Library", status: "planned" },
     ],
   },
   {
@@ -153,7 +157,7 @@ export const PLANETS = [
     name: "Saturn",
     title: "Company & financial data",
     description:
-      "Understand company performance, growth and financial capacity.",
+      "Understand company performance, financial health and investment capacity.",
     texture: `${TEXTURES_PATH}/saturn.webp`,
     radius: 0.46,
     interactionRadius: 0.7,
@@ -172,12 +176,14 @@ export const PLANETS = [
     dataTypes: [
       "Official company records",
       "Financial statements",
-      "Revenue & growth",
-      "Company size",
+      "Revenue, growth & company size",
+      "Solvency & financial risk",
     ],
     sources: [
       { name: "BCE / KBO", status: "integrated" },
       { name: "BNB / NBB", status: "integrated" },
+      { name: "Moniteur belge", status: "planned" },
+      { name: "Public registers", status: "planned" },
     ],
   },
   {

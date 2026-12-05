@@ -1,0 +1,250 @@
+export const PRICING_PLANS = [
+  {
+    id: "essential",
+    name: "Essential",
+    illustration: "/illustrations/pricing/essential.webp",
+    description: "For independent professionals and small businesses.",
+    monthlyPrice: 79,
+    annualPrice: 65,
+    recommended: false,
+    limits: {
+      users: 1,
+      monitoredCompanies: 50,
+      contactEnrichments: 50,
+      deepResearchReports: 10,
+    },
+    highlightedFeatures: [
+      "opportunity-search",
+      "company-financial-intelligence",
+      "public-procurement",
+      "business-relationships",
+    ],
+  },
+  {
+    id: "professional",
+    name: "Professional",
+    illustration: "/illustrations/pricing/professional.webp",
+    description: "For growing sales teams looking for new opportunities.",
+    monthlyPrice: 149,
+    annualPrice: 119,
+    recommended: true,
+    includesPlan: "essential",
+    limits: {
+      users: 3,
+      monitoredCompanies: 250,
+      contactEnrichments: 200,
+      deepResearchReports: 40,
+    },
+    highlightedFeatures: [
+      "advanced-buying-signals",
+      "contract-renewals",
+      "competitor-intelligence",
+      "solvency-risk",
+    ],
+  },
+  {
+    id: "business",
+    name: "Business",
+    illustration: "/illustrations/pricing/business.webp",
+    description: "For teams that need intelligence at scale.",
+    monthlyPrice: 299,
+    annualPrice: 239,
+    recommended: false,
+    includesPlan: "professional",
+    limits: {
+      users: 10,
+      monitoredCompanies: 1000,
+      contactEnrichments: 600,
+      deepResearchReports: 100,
+    },
+    highlightedFeatures: [
+      "portfolio-monitoring",
+      "corporate-groups",
+      "shared-workspaces",
+      "integrations",
+    ],
+  },
+];
+
+const ALL_PLANS = ["essential", "professional", "business"];
+
+const ADVANCED_PLANS = ["professional", "business"];
+
+const BUSINESS_ONLY = ["business"];
+
+export const PRICING_FEATURE_GROUPS = [
+  {
+    id: "search",
+    title: "Search & discovery",
+    features: [
+      {
+        id: "opportunity-search",
+        label: "AI-powered opportunity search",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "relevance-score",
+        label: "Personalized relevance score",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "search-filters",
+        label: "Advanced search filters",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "advanced-buying-signals",
+        label: "Advanced buying signals",
+        plans: ADVANCED_PLANS,
+      },
+      {
+        id: "deep-research",
+        label: "Deep research reports per month",
+        limit: "deepResearchReports",
+      },
+    ],
+  },
+  {
+    id: "company",
+    title: "Company intelligence",
+    features: [
+      {
+        id: "company-financial-intelligence",
+        label: "Company & financial intelligence",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "company-profiles",
+        label: "Company profiles",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "financial-statements",
+        label: "Financial statements",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "technology-intelligence",
+        label: "Technology intelligence",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "corporate-groups",
+        label: "Corporate group intelligence",
+        plans: BUSINESS_ONLY,
+      },
+      {
+        id: "solvency-risk",
+        label: "Solvency & risk intelligence",
+        plans: ADVANCED_PLANS,
+      },
+    ],
+  },
+  {
+    id: "market",
+    title: "Market intelligence",
+    features: [
+      {
+        id: "public-procurement",
+        label: "Public procurement intelligence",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "historical-contracts",
+        label: "Historical contract awards",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "business-relationships",
+        label: "Business relationships",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "advertising-signals",
+        label: "Advertising & marketing signals",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "hiring-signals",
+        label: "Hiring intelligence",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "contract-renewals",
+        label: "Contract renewal intelligence",
+        plans: ADVANCED_PLANS,
+      },
+      {
+        id: "competitor-intelligence",
+        label: "Competitor intelligence",
+        plans: ADVANCED_PLANS,
+      },
+    ],
+  },
+  {
+    id: "monitoring",
+    title: "Contacts & monitoring",
+    features: [
+      {
+        id: "contact-enrichments",
+        label: "Contact enrichments per month",
+        limit: "contactEnrichments",
+      },
+      {
+        id: "monitored-companies",
+        label: "Monitored companies",
+        limit: "monitoredCompanies",
+      },
+      {
+        id: "personalized-alerts",
+        label: "Personalized alerts",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "portfolio-monitoring",
+        label: "Customer portfolio monitoring",
+        plans: BUSINESS_ONLY,
+      },
+    ],
+  },
+  {
+    id: "team",
+    title: "Team & integrations",
+    features: [
+      {
+        id: "included-users",
+        label: "Included users",
+        limit: "users",
+      },
+      {
+        id: "csv-exports",
+        label: "CSV exports",
+        plans: ALL_PLANS,
+      },
+      {
+        id: "shared-workspaces",
+        label: "Shared team workspaces",
+        plans: BUSINESS_ONLY,
+      },
+      {
+        id: "integrations",
+        label: "CRM, API & MCP access",
+        plans: BUSINESS_ONLY,
+      },
+    ],
+  },
+];
+
+export const PRICING_FEATURES = Object.fromEntries(
+  PRICING_FEATURE_GROUPS.flatMap((group) =>
+    group.features.map((feature) => [feature.id, feature]),
+  ),
+);
+
+export function getPricingFeatureValue(plan, feature) {
+  if (feature.limit) {
+    return plan.limits[feature.limit];
+  }
+
+  return feature.plans.includes(plan.id);
+}

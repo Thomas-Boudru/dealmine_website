@@ -20,6 +20,12 @@ export const DATA_PROVIDERS = [
   },
   { id: "lecho", name: "L'Echo", variant: "serif", translate: false },
   {
+    id: "meta-ad-library",
+    name: "Meta Ad Library",
+    variant: "medium",
+    translate: false,
+  },
+  {
     id: "data-news",
     name: "Data News",
     variant: "condensed",
@@ -45,6 +51,12 @@ export const DATA_PROVIDERS = [
     translate: true,
   },
   { id: "made-in", name: "Made in", variant: "standard", translate: false },
+  {
+    id: "google-ads",
+    name: "Google Ads Transparency Center",
+    variant: "standard",
+    translate: false,
+  },
   {
     id: "bnb-nbb",
     name: "BNB / NBB",
@@ -81,6 +93,12 @@ export const DATA_PROVIDERS = [
     name: "Case studies",
     variant: "standard",
     translate: true,
+  },
+  {
+    id: "linkedin-ad-library",
+    name: "LinkedIn Ad Library",
+    variant: "medium",
+    translate: false,
   },
   {
     id: "digital-wallonia",
