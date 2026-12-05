@@ -1,0 +1,2142 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "referenceDate": "2026-12-06",
+  "publicationReady": false,
+  "notes": [
+    "Research-enriched demonstration; scores are editorial relevance estimates, not purchase probabilities.",
+    "Source links were retrieved on 2026-12-06. Contract dates are secondary-source reports, not independently checked against TED notices.",
+    "Historical references do not establish current investment or supplier status.",
+    "Preserve local logo paths and styling from the current application when merging."
+  ],
+  "defaultScenarioId": "erp",
+  "scenarios": [
+    {
+      "id": "erp",
+      "query": "Find Belgian companies implementing or modernizing their ERP systems.",
+      "resultType": "company",
+      "results": [
+        {
+          "id": "ecofrost",
+          "companyName": "Ecofrost",
+          "location": "Péruwelz, Belgium",
+          "industry": "Food manufacturing",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 96,
+          "scoreType": "illustrative",
+          "matchExplanation": "A two-site ERP rollout coincides with substantial industrial expansion. Integration and adoption support may be relevant; supplier demand is not confirmed.",
+          "signals": [
+            {
+              "title": "ERP implementation recruitment",
+              "description": "The analyst will coordinate business requirements, module deployment and post-launch support.",
+              "source": {
+                "name": "Ecofrost careers",
+                "url": "https://www.ecofrost.be/fr/postes-vacants/analyste-implementation-erp",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            },
+            {
+              "title": "Industrial expansion",
+              "description": "The French plant investment is expected to create 150 jobs in 2026.",
+              "source": {
+                "name": "Nord France Invest",
+                "url": "https://www.nordfranceinvest.com/success-story/ecofrost-is-expanding-into-the-hauts-de-france-region-to-accelerate-its-growth/",
+                "date": "2026-08-18",
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "Microsoft Dynamics 365"
+          ],
+          "potentialOpportunities": [
+            "ERP integration",
+            "User training",
+            "Process standardization"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "ERP transformation",
+              "fields": [
+                {
+                  "label": "Project scope",
+                  "value": "Péruwelz and Péronne factories",
+                  "format": "text"
+                },
+                {
+                  "label": "Requested expertise",
+                  "value": "Dynamics 365 Finance & Supply Chain",
+                  "format": "text"
+                },
+                {
+                  "label": "Industrial investment",
+                  "value": "€240 million (Péronne plant, not IT budget)",
+                  "format": "text"
+                },
+                {
+                  "label": "Implementation approach",
+                  "value": "Phased module rollout",
+                  "format": "text"
+                },
+                {
+                  "label": "Implementation partner",
+                  "value": "Not named",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "Microsoft Dynamics 365"
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "ERP integration",
+                "User training",
+                "Process standardization"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "ERP implementation recruitment",
+                  "description": "The analyst will coordinate business requirements, module deployment and post-launch support.",
+                  "source": {
+                    "name": "Ecofrost careers",
+                    "url": "https://www.ecofrost.be/fr/postes-vacants/analyste-implementation-erp",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                },
+                {
+                  "title": "Industrial expansion",
+                  "description": "The French plant investment is expected to create 150 jobs in 2026.",
+                  "source": {
+                    "name": "Nord France Invest",
+                    "url": "https://www.nordfranceinvest.com/success-story/ecofrost-is-expanding-into-the-hauts-de-france-region-to-accelerate-its-growth/",
+                    "date": "2026-08-18",
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "moore",
+          "companyName": "Moore Belgium",
+          "location": "Antwerp, Belgium",
+          "industry": "Professional services",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 95,
+          "scoreType": "illustrative",
+          "matchExplanation": "A defined finance transformation has a target launch date and identified workstreams. Existing implementation partners limit the inference of an open ERP sale.",
+          "signals": [
+            {
+              "title": "Finance transformation recruitment",
+              "description": "The project manager will coordinate both implementation partners, budgets and delivery.",
+              "source": {
+                "name": "Moore careers",
+                "url": "https://jobs.moore.be/l/fr/o/project-manager-finance-erp-spend-management",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            },
+            {
+              "title": "Migration and adoption scope",
+              "description": "Testing, data migration, training and cutover are included in the programme.",
+              "source": {
+                "name": "Moore careers",
+                "url": "https://jobs.moore.be/l/fr/o/project-manager-finance-erp-spend-management",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "Dynamics 365 Business Central"
+          ],
+          "plannedGoLive": "2028-01-01",
+          "potentialOpportunities": [
+            "Data migration",
+            "Testing",
+            "Change management"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "ERP transformation",
+              "fields": [
+                {
+                  "label": "Target ERP",
+                  "value": "Dynamics 365 Business Central",
+                  "format": "text"
+                },
+                {
+                  "label": "Planned go-live",
+                  "value": "1 January 2028",
+                  "format": "text"
+                },
+                {
+                  "label": "Additional project",
+                  "value": "Spend management",
+                  "format": "text"
+                },
+                {
+                  "label": "Project owner",
+                  "value": "CFO",
+                  "format": "text"
+                },
+                {
+                  "label": "Project sponsor",
+                  "value": "COO",
+                  "format": "text"
+                },
+                {
+                  "label": "Implementation partners",
+                  "value": "Mentioned, not named",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "Dynamics 365 Business Central"
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Data migration",
+                "Testing",
+                "Change management"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Finance transformation recruitment",
+                  "description": "The project manager will coordinate both implementation partners, budgets and delivery.",
+                  "source": {
+                    "name": "Moore careers",
+                    "url": "https://jobs.moore.be/l/fr/o/project-manager-finance-erp-spend-management",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                },
+                {
+                  "title": "Migration and adoption scope",
+                  "description": "Testing, data migration, training and cutover are included in the programme.",
+                  "source": {
+                    "name": "Moore careers",
+                    "url": "https://jobs.moore.be/l/fr/o/project-manager-finance-erp-spend-management",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sortbat",
+          "companyName": "Sortbat",
+          "location": "Tienen, Belgium",
+          "industry": "Battery recycling",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 93,
+          "scoreType": "illustrative",
+          "matchExplanation": "A named ERP programme includes Belgian completion, international rollout and industrial systems integration.",
+          "signals": [
+            {
+              "title": "ERP rollout recruitment",
+              "description": "The role owns delivery across existing and future facilities.",
+              "source": {
+                "name": "Sortbat careers",
+                "url": "https://jobs.sortbat.be/en/erp-application-implementation-manager",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            },
+            {
+              "title": "Industrial integration scope",
+              "description": "The programme includes machine data, connected production systems and API governance.",
+              "source": {
+                "name": "Sortbat careers",
+                "url": "https://jobs.sortbat.be/en/erp-application-implementation-manager",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "QAD Adaptive ERP",
+            "SCADA",
+            "MES"
+          ],
+          "potentialOpportunities": [
+            "Industrial integration",
+            "API governance",
+            "Data migration"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "ERP transformation",
+              "fields": [
+                {
+                  "label": "ERP",
+                  "value": "QAD Adaptive ERP",
+                  "format": "text"
+                },
+                {
+                  "label": "Rollout",
+                  "value": "Belgium, then Norway",
+                  "format": "text"
+                },
+                {
+                  "label": "Group",
+                  "value": "Bebat",
+                  "format": "text"
+                },
+                {
+                  "label": "Integration scope",
+                  "value": "DMS, SCADA/MES and AI",
+                  "format": "text"
+                },
+                {
+                  "label": "External consultants",
+                  "value": "Management included in role",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "QAD Adaptive ERP",
+                "SCADA",
+                "MES"
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Industrial integration",
+                "API governance",
+                "Data migration"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "ERP rollout recruitment",
+                  "description": "The role owns delivery across existing and future facilities.",
+                  "source": {
+                    "name": "Sortbat careers",
+                    "url": "https://jobs.sortbat.be/en/erp-application-implementation-manager",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                },
+                {
+                  "title": "Industrial integration scope",
+                  "description": "The programme includes machine data, connected production systems and API governance.",
+                  "source": {
+                    "name": "Sortbat careers",
+                    "url": "https://jobs.sortbat.be/en/erp-application-implementation-manager",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dester",
+          "companyName": "deSter",
+          "location": "Hoogstraten, Belgium",
+          "industry": "Packaging manufacturing",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 90,
+          "scoreType": "illustrative",
+          "matchExplanation": "An international ERP roadmap includes further site migrations and oversight of an external implementation partner.",
+          "signals": [
+            {
+              "title": "ERP programme recruitment",
+              "description": "Project management covers finance, supply chain and operations workstreams.",
+              "source": {
+                "name": "deSter / LinkedIn Jobs",
+                "url": "https://be.linkedin.com/jobs/view/senior-project-manager-d65-f-o-erp-transformation-at-dester-4409274938",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            },
+            {
+              "title": "Future site migrations",
+              "description": "The vacancy describes planned transitions from SAP at two additional sites.",
+              "source": {
+                "name": "deSter / LinkedIn Jobs",
+                "url": "https://be.linkedin.com/jobs/view/senior-project-manager-d65-f-o-erp-transformation-at-dester-4409274938",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "SAP",
+            "Dynamics 365 F&O"
+          ],
+          "potentialOpportunities": [
+            "Migration support",
+            "Testing",
+            "ERP integration"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "ERP transformation",
+              "fields": [
+                {
+                  "label": "Programme",
+                  "value": "SuperNova",
+                  "format": "text"
+                },
+                {
+                  "label": "Target ERP",
+                  "value": "Dynamics 365 F&O",
+                  "format": "text"
+                },
+                {
+                  "label": "Future rollout sites",
+                  "value": "Barcelona and Frankfurt",
+                  "format": "text"
+                },
+                {
+                  "label": "Legacy ERP at future sites",
+                  "value": "SAP",
+                  "format": "text"
+                },
+                {
+                  "label": "External partner",
+                  "value": "Mentioned, not named",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "SAP",
+                "Dynamics 365 F&O"
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Migration support",
+                "Testing",
+                "ERP integration"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "ERP programme recruitment",
+                  "description": "Project management covers finance, supply chain and operations workstreams.",
+                  "source": {
+                    "name": "deSter / LinkedIn Jobs",
+                    "url": "https://be.linkedin.com/jobs/view/senior-project-manager-d65-f-o-erp-transformation-at-dester-4409274938",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                },
+                {
+                  "title": "Future site migrations",
+                  "description": "The vacancy describes planned transitions from SAP at two additional sites.",
+                  "source": {
+                    "name": "deSter / LinkedIn Jobs",
+                    "url": "https://be.linkedin.com/jobs/view/senior-project-manager-d65-f-o-erp-transformation-at-dester-4409274938",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ffp",
+          "companyName": "Flanders Food Productions",
+          "location": "Lommel, Belgium",
+          "industry": "Food manufacturing",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 87,
+          "scoreType": "illustrative",
+          "matchExplanation": "The vacancy explicitly describes ERP migration and software selection. Applications are closed and current project progress is unknown.",
+          "signals": [
+            {
+              "title": "ERP migration recruitment",
+              "description": "The role oversees the transition to Business Central and master data quality.",
+              "source": {
+                "name": "Fygi / LinkedIn Jobs",
+                "url": "https://be.linkedin.com/jobs/view/it-project-manager-erp-business-transformatie-at-fygi-4389569976",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            },
+            {
+              "title": "Software procurement scope",
+              "description": "The role includes software selection and external supplier coordination; no open RFP is verified.",
+              "source": {
+                "name": "Fygi / LinkedIn Jobs",
+                "url": "https://be.linkedin.com/jobs/view/it-project-manager-erp-business-transformatie-at-fygi-4389569976",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "Dynamics NAV",
+            "Dynamics 365 Business Central"
+          ],
+          "potentialOpportunities": [
+            "WMS integration",
+            "TMS integration",
+            "Data migration"
+          ],
+          "projectStatus": "Current status unknown; vacancy closed",
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "ERP transformation",
+              "fields": [
+                {
+                  "label": "Legacy ERP",
+                  "value": "Dynamics NAV",
+                  "format": "text"
+                },
+                {
+                  "label": "Target ERP",
+                  "value": "Dynamics 365 Business Central",
+                  "format": "text"
+                },
+                {
+                  "label": "Connected systems",
+                  "value": "WMS and TMS",
+                  "format": "text"
+                },
+                {
+                  "label": "Reporting line",
+                  "value": "Head of IT",
+                  "format": "text"
+                },
+                {
+                  "label": "Vacancy status",
+                  "value": "Closed",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "Dynamics NAV",
+                "Dynamics 365 Business Central"
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "WMS integration",
+                "TMS integration",
+                "Data migration"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "ERP migration recruitment",
+                  "description": "The role oversees the transition to Business Central and master data quality.",
+                  "source": {
+                    "name": "Fygi / LinkedIn Jobs",
+                    "url": "https://be.linkedin.com/jobs/view/it-project-manager-erp-business-transformatie-at-fygi-4389569976",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                },
+                {
+                  "title": "Software procurement scope",
+                  "description": "The role includes software selection and external supplier coordination; no open RFP is verified.",
+                  "source": {
+                    "name": "Fygi / LinkedIn Jobs",
+                    "url": "https://be.linkedin.com/jobs/view/it-project-manager-erp-business-transformatie-at-fygi-4389569976",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contracts",
+      "query": "Find Belgian public IT contracts expiring in the next 12 months.",
+      "resultType": "contract",
+      "results": [
+        {
+          "id": "maaseik",
+          "companyName": "City of Maaseik",
+          "location": "Belgium",
+          "industry": "Public procurement",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 88,
+          "scoreType": "illustrative",
+          "matchExplanation": "The reported expiry falls within the requested period. A replacement procurement is possible but not confirmed.",
+          "signals": [
+            {
+              "title": "Reported contract expiry",
+              "description": "2027-03-31 — reported end date.",
+              "source": {
+                "name": "AOEX / TED aggregation",
+                "url": "https://aoex.be/marches-publics/informatique",
+                "date": null,
+                "verificationStatus": "secondary_source_reviewed"
+              }
+            }
+          ],
+          "contract": {
+            "title": "Server migration to cloud",
+            "incumbentSuppliers": [
+              "SILTA"
+            ],
+            "reportedEndDate": "2027-03-31",
+            "officialNoticeId": null,
+            "amount": null,
+            "currency": "EUR",
+            "renewalStatus": "Not verified",
+            "dateBasis": "Reported end date"
+          },
+          "potentialOpportunities": [
+            "Monitor renewal notices"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Contract details",
+              "fields": [
+                {
+                  "label": "Contracting authority",
+                  "value": "City of Maaseik",
+                  "format": "text"
+                },
+                {
+                  "label": "Contract title",
+                  "value": "Server migration to cloud",
+                  "format": "text"
+                },
+                {
+                  "label": "Incumbent suppliers",
+                  "value": "SILTA",
+                  "format": "text"
+                },
+                {
+                  "label": "Reported end date",
+                  "value": "2027-03-31",
+                  "format": "text"
+                },
+                {
+                  "label": "Date basis",
+                  "value": "Reported end date",
+                  "format": "text"
+                },
+                {
+                  "label": "Renewal options",
+                  "value": "Not verified",
+                  "format": "text"
+                },
+                {
+                  "label": "Original TED notice",
+                  "value": "Not independently verified",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Monitor renewal notices"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Reported contract expiry",
+                  "description": "2027-03-31 — reported end date.",
+                  "source": {
+                    "name": "AOEX / TED aggregation",
+                    "url": "https://aoex.be/marches-publics/informatique",
+                    "date": null,
+                    "verificationStatus": "secondary_source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "azo",
+          "companyName": "Samenaankoop AZO",
+          "location": "Belgium",
+          "industry": "Public procurement",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 88,
+          "scoreType": "illustrative",
+          "matchExplanation": "The reported expiry falls within the requested period. A replacement procurement is possible but not confirmed.",
+          "signals": [
+            {
+              "title": "Reported contract expiry",
+              "description": "2027-05-01 — reported end date.",
+              "source": {
+                "name": "AOEX / TED aggregation",
+                "url": "https://aoex.be/marches-publics/informatique",
+                "date": null,
+                "verificationStatus": "secondary_source_reviewed"
+              }
+            }
+          ],
+          "contract": {
+            "title": "Network services",
+            "incumbentSuppliers": [
+              "AXI Digital",
+              "Prodata Systems",
+              "Uptime Group"
+            ],
+            "reportedEndDate": "2027-05-01",
+            "officialNoticeId": null,
+            "amount": null,
+            "currency": "EUR",
+            "renewalStatus": "Not verified",
+            "dateBasis": "Reported end date"
+          },
+          "potentialOpportunities": [
+            "Monitor renewal notices"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Contract details",
+              "fields": [
+                {
+                  "label": "Contracting authority",
+                  "value": "Samenaankoop AZO",
+                  "format": "text"
+                },
+                {
+                  "label": "Contract title",
+                  "value": "Network services",
+                  "format": "text"
+                },
+                {
+                  "label": "Incumbent suppliers",
+                  "value": "AXI Digital, Prodata Systems, Uptime Group",
+                  "format": "text"
+                },
+                {
+                  "label": "Reported end date",
+                  "value": "2027-05-01",
+                  "format": "text"
+                },
+                {
+                  "label": "Date basis",
+                  "value": "Reported end date",
+                  "format": "text"
+                },
+                {
+                  "label": "Renewal options",
+                  "value": "Not verified",
+                  "format": "text"
+                },
+                {
+                  "label": "Original TED notice",
+                  "value": "Not independently verified",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Monitor renewal notices"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Reported contract expiry",
+                  "description": "2027-05-01 — reported end date.",
+                  "source": {
+                    "name": "AOEX / TED aggregation",
+                    "url": "https://aoex.be/marches-publics/informatique",
+                    "date": null,
+                    "verificationStatus": "secondary_source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "infrabel",
+          "companyName": "Infrabel",
+          "location": "Belgium",
+          "industry": "Public procurement",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 83,
+          "scoreType": "illustrative",
+          "matchExplanation": "The reported expiry falls within the requested period. A replacement procurement is possible but not confirmed.",
+          "signals": [
+            {
+              "title": "Reported contract expiry",
+              "description": "2027-03-21 — calculated from published duration.",
+              "source": {
+                "name": "AOEX / TED aggregation",
+                "url": "https://aoex.be/marches-publics/informatique",
+                "date": null,
+                "verificationStatus": "secondary_source_reviewed"
+              }
+            }
+          ],
+          "contract": {
+            "title": "Process & Business Analyst",
+            "incumbentSuppliers": [
+              "Avertim"
+            ],
+            "reportedEndDate": "2027-03-21",
+            "officialNoticeId": null,
+            "amount": null,
+            "currency": "EUR",
+            "renewalStatus": "Not verified",
+            "dateBasis": "Calculated from published duration"
+          },
+          "potentialOpportunities": [
+            "Monitor renewal notices"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Contract details",
+              "fields": [
+                {
+                  "label": "Contracting authority",
+                  "value": "Infrabel",
+                  "format": "text"
+                },
+                {
+                  "label": "Contract title",
+                  "value": "Process & Business Analyst",
+                  "format": "text"
+                },
+                {
+                  "label": "Incumbent suppliers",
+                  "value": "Avertim",
+                  "format": "text"
+                },
+                {
+                  "label": "Reported end date",
+                  "value": "2027-03-21",
+                  "format": "text"
+                },
+                {
+                  "label": "Date basis",
+                  "value": "Calculated from published duration",
+                  "format": "text"
+                },
+                {
+                  "label": "Renewal options",
+                  "value": "Not verified",
+                  "format": "text"
+                },
+                {
+                  "label": "Original TED notice",
+                  "value": "Not independently verified",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Monitor renewal notices"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Reported contract expiry",
+                  "description": "2027-03-21 — calculated from published duration.",
+                  "source": {
+                    "name": "AOEX / TED aggregation",
+                    "url": "https://aoex.be/marches-publics/informatique",
+                    "date": null,
+                    "verificationStatus": "secondary_source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "meemoo",
+          "companyName": "Meemoo",
+          "location": "Belgium",
+          "industry": "Public procurement",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 83,
+          "scoreType": "illustrative",
+          "matchExplanation": "The reported expiry falls within the requested period. A replacement procurement is possible but not confirmed.",
+          "signals": [
+            {
+              "title": "Reported contract expiry",
+              "description": "2027-03-28 — calculated from published duration.",
+              "source": {
+                "name": "AOEX / TED aggregation",
+                "url": "https://aoex.be/marches-publics/informatique",
+                "date": null,
+                "verificationStatus": "secondary_source_reviewed"
+              }
+            }
+          ],
+          "contract": {
+            "title": "Development and maintenance of integration tools",
+            "incumbentSuppliers": [
+              "Info Support"
+            ],
+            "reportedEndDate": "2027-03-28",
+            "officialNoticeId": null,
+            "amount": null,
+            "currency": "EUR",
+            "renewalStatus": "Not verified",
+            "dateBasis": "Calculated from published duration"
+          },
+          "potentialOpportunities": [
+            "Monitor renewal notices"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Contract details",
+              "fields": [
+                {
+                  "label": "Contracting authority",
+                  "value": "Meemoo",
+                  "format": "text"
+                },
+                {
+                  "label": "Contract title",
+                  "value": "Development and maintenance of integration tools",
+                  "format": "text"
+                },
+                {
+                  "label": "Incumbent suppliers",
+                  "value": "Info Support",
+                  "format": "text"
+                },
+                {
+                  "label": "Reported end date",
+                  "value": "2027-03-28",
+                  "format": "text"
+                },
+                {
+                  "label": "Date basis",
+                  "value": "Calculated from published duration",
+                  "format": "text"
+                },
+                {
+                  "label": "Renewal options",
+                  "value": "Not verified",
+                  "format": "text"
+                },
+                {
+                  "label": "Original TED notice",
+                  "value": "Not independently verified",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Monitor renewal notices"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Reported contract expiry",
+                  "description": "2027-03-28 — calculated from published duration.",
+                  "source": {
+                    "name": "AOEX / TED aggregation",
+                    "url": "https://aoex.be/marches-publics/informatique",
+                    "date": null,
+                    "verificationStatus": "secondary_source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "artevelde",
+          "companyName": "Arteveldehogeschool",
+          "location": "Belgium",
+          "industry": "Public procurement",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 76,
+          "scoreType": "illustrative",
+          "matchExplanation": "The reported expiry falls within the requested period. A replacement procurement is possible but not confirmed.",
+          "signals": [
+            {
+              "title": "Reported contract expiry",
+              "description": "2027-04-01 — calculated from published duration.",
+              "source": {
+                "name": "AOEX / TED aggregation",
+                "url": "https://aoex.be/marches-publics/informatique",
+                "date": null,
+                "verificationStatus": "secondary_source_reviewed"
+              }
+            }
+          ],
+          "contract": {
+            "title": "Resource and portfolio management software",
+            "incumbentSuppliers": [
+              "ProSymmetry"
+            ],
+            "reportedEndDate": "2027-04-01",
+            "officialNoticeId": null,
+            "amount": null,
+            "currency": "EUR",
+            "renewalStatus": "7 possible extensions reported",
+            "dateBasis": "Calculated from published duration"
+          },
+          "potentialOpportunities": [
+            "Monitor renewal notices"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Contract details",
+              "fields": [
+                {
+                  "label": "Contracting authority",
+                  "value": "Arteveldehogeschool",
+                  "format": "text"
+                },
+                {
+                  "label": "Contract title",
+                  "value": "Resource and portfolio management software",
+                  "format": "text"
+                },
+                {
+                  "label": "Incumbent suppliers",
+                  "value": "ProSymmetry",
+                  "format": "text"
+                },
+                {
+                  "label": "Reported end date",
+                  "value": "2027-04-01",
+                  "format": "text"
+                },
+                {
+                  "label": "Date basis",
+                  "value": "Calculated from published duration",
+                  "format": "text"
+                },
+                {
+                  "label": "Renewal options",
+                  "value": "7 possible extensions reported",
+                  "format": "text"
+                },
+                {
+                  "label": "Original TED notice",
+                  "value": "Not independently verified",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Monitor renewal notices"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Reported contract expiry",
+                  "description": "2027-04-01 — calculated from published duration.",
+                  "source": {
+                    "name": "AOEX / TED aggregation",
+                    "url": "https://aoex.be/marches-publics/informatique",
+                    "date": null,
+                    "verificationStatus": "secondary_source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delaware",
+      "query": "Identify the customers of delaware in Belgium.",
+      "resultType": "relationship",
+      "results": [
+        {
+          "id": "deceuninck",
+          "companyName": "Deceuninck",
+          "location": "Belgium",
+          "industry": "Building materials",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 97,
+          "scoreType": "illustrative",
+          "matchExplanation": "A recent supplier case study identifies delaware as the CRM implementation partner.",
+          "signals": [
+            {
+              "title": "Documented customer relationship",
+              "description": "A recent supplier case study identifies delaware as the CRM implementation partner.",
+              "source": {
+                "name": "delaware / project reference",
+                "url": "https://www.delaware.pro/en-be/stories/deceuninck-microsoft-dynamics-365",
+                "date": "2026-10-07",
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "Dynamics 365 Sales",
+            "Customer Insights",
+            "SAP"
+          ],
+          "relationship": {
+            "supplier": "delaware",
+            "type": "customer",
+            "status": "historical_evidence_current_status_unknown"
+          },
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Documented relationship",
+              "fields": [
+                {
+                  "label": "Supplier",
+                  "value": "delaware",
+                  "format": "text"
+                },
+                {
+                  "label": "Customer",
+                  "value": "Deceuninck",
+                  "format": "text"
+                },
+                {
+                  "label": "Project",
+                  "value": "Global CRM rollout",
+                  "format": "text"
+                },
+                {
+                  "label": "Scope",
+                  "value": "Europe, Turkey and Americas",
+                  "format": "text"
+                },
+                {
+                  "label": "Selection method",
+                  "value": "Private RFP",
+                  "format": "text"
+                },
+                {
+                  "label": "Integration",
+                  "value": "SAP via middleware",
+                  "format": "text"
+                },
+                {
+                  "label": "Current contract status",
+                  "value": "Unknown",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "Dynamics 365 Sales",
+                "Customer Insights",
+                "SAP"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Documented customer relationship",
+                  "description": "A recent supplier case study identifies delaware as the CRM implementation partner.",
+                  "source": {
+                    "name": "delaware / project reference",
+                    "url": "https://www.delaware.pro/en-be/stories/deceuninck-microsoft-dynamics-365",
+                    "date": "2026-10-07",
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "colruyt",
+          "companyName": "Colruyt Group Fine Food",
+          "location": "Belgium",
+          "industry": "Food manufacturing",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 96,
+          "scoreType": "illustrative",
+          "matchExplanation": "delaware documents a phased manufacturing transformation spanning more than ten plants.",
+          "signals": [
+            {
+              "title": "Documented customer relationship",
+              "description": "delaware documents a phased manufacturing transformation spanning more than ten plants.",
+              "source": {
+                "name": "delaware / project reference",
+                "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward",
+                "date": "2026-05-12",
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "SAP S/4HANA",
+            "SAP IBP",
+            "SAP Digital Manufacturing"
+          ],
+          "relationship": {
+            "supplier": "delaware",
+            "type": "customer",
+            "status": "historical_evidence_current_status_unknown"
+          },
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Documented relationship",
+              "fields": [
+                {
+                  "label": "Supplier",
+                  "value": "delaware",
+                  "format": "text"
+                },
+                {
+                  "label": "Customer",
+                  "value": "Colruyt Group Fine Food",
+                  "format": "text"
+                },
+                {
+                  "label": "Programme",
+                  "value": "FFOX",
+                  "format": "text"
+                },
+                {
+                  "label": "Scope",
+                  "value": "10+ plants",
+                  "format": "text"
+                },
+                {
+                  "label": "Delivery",
+                  "value": "Phased rollout",
+                  "format": "text"
+                },
+                {
+                  "label": "Initial rollout",
+                  "value": "Cheese division",
+                  "format": "text"
+                },
+                {
+                  "label": "Current contract status",
+                  "value": "Unknown",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "SAP S/4HANA",
+                "SAP IBP",
+                "SAP Digital Manufacturing"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Documented customer relationship",
+                  "description": "delaware documents a phased manufacturing transformation spanning more than ten plants.",
+                  "source": {
+                    "name": "delaware / project reference",
+                    "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward",
+                    "date": "2026-05-12",
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "joris",
+          "companyName": "Joris Ide",
+          "location": "Belgium",
+          "industry": "Steel manufacturing",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 85,
+          "scoreType": "illustrative",
+          "matchExplanation": "A supplier reference documents a customer experience project; the present relationship is unknown.",
+          "signals": [
+            {
+              "title": "Documented customer relationship",
+              "description": "A supplier reference documents a customer experience project; the present relationship is unknown.",
+              "source": {
+                "name": "delaware / project reference",
+                "url": "https://www.delaware.co.uk/en-be/stories/joris-ide-digital-customer-experience",
+                "date": "2023-09-21",
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "SAP"
+          ],
+          "relationship": {
+            "supplier": "delaware",
+            "type": "customer",
+            "status": "historical_evidence_current_status_unknown"
+          },
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Documented relationship",
+              "fields": [
+                {
+                  "label": "Supplier",
+                  "value": "delaware",
+                  "format": "text"
+                },
+                {
+                  "label": "Customer",
+                  "value": "Joris Ide",
+                  "format": "text"
+                },
+                {
+                  "label": "Project",
+                  "value": "Digital customer experience",
+                  "format": "text"
+                },
+                {
+                  "label": "Reported outcome",
+                  "value": "50% fewer customer service calls",
+                  "format": "text"
+                },
+                {
+                  "label": "Reported marketing savings",
+                  "value": "1,000 hours per year",
+                  "format": "text"
+                },
+                {
+                  "label": "Current contract status",
+                  "value": "Unknown",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "SAP"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Documented customer relationship",
+                  "description": "A supplier reference documents a customer experience project; the present relationship is unknown.",
+                  "source": {
+                    "name": "delaware / project reference",
+                    "url": "https://www.delaware.co.uk/en-be/stories/joris-ide-digital-customer-experience",
+                    "date": "2023-09-21",
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cosucra",
+          "companyName": "Cosucra",
+          "location": "Belgium",
+          "industry": "Food ingredients",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 85,
+          "scoreType": "illustrative",
+          "matchExplanation": "A supplier reference identifies delaware Belux as the ERP migration partner.",
+          "signals": [
+            {
+              "title": "Documented customer relationship",
+              "description": "A supplier reference identifies delaware Belux as the ERP migration partner.",
+              "source": {
+                "name": "delaware / project reference",
+                "url": "https://www.delaware.co.uk/fr-be/blogs/50-customers-moved-sap-s4hana",
+                "date": "2023",
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "SAP ECC",
+            "SAP S/4HANA"
+          ],
+          "relationship": {
+            "supplier": "delaware",
+            "type": "customer",
+            "status": "historical_evidence_current_status_unknown"
+          },
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Documented relationship",
+              "fields": [
+                {
+                  "label": "Supplier",
+                  "value": "delaware",
+                  "format": "text"
+                },
+                {
+                  "label": "Customer",
+                  "value": "Cosucra",
+                  "format": "text"
+                },
+                {
+                  "label": "Legacy ERP",
+                  "value": "SAP ECC (2011)",
+                  "format": "text"
+                },
+                {
+                  "label": "Target ERP",
+                  "value": "SAP S/4HANA",
+                  "format": "text"
+                },
+                {
+                  "label": "Project",
+                  "value": "ERP modernization",
+                  "format": "text"
+                },
+                {
+                  "label": "Current contract status",
+                  "value": "Unknown",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "SAP ECC",
+                "SAP S/4HANA"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Documented customer relationship",
+                  "description": "A supplier reference identifies delaware Belux as the ERP migration partner.",
+                  "source": {
+                    "name": "delaware / project reference",
+                    "url": "https://www.delaware.co.uk/fr-be/blogs/50-customers-moved-sap-s4hana",
+                    "date": "2023",
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nipro",
+          "companyName": "Nipro Medical Europe",
+          "location": "Belgium",
+          "industry": "Medical technology",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 85,
+          "scoreType": "illustrative",
+          "matchExplanation": "A supplier reference documents delaware and SNP involvement in the Mercury programme.",
+          "signals": [
+            {
+              "title": "Documented customer relationship",
+              "description": "A supplier reference documents delaware and SNP involvement in the Mercury programme.",
+              "source": {
+                "name": "delaware / project reference",
+                "url": "https://www.delaware.co.uk/fr-be/blogs/50-customers-moved-sap-s4hana",
+                "date": "2023",
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "SAP S/4HANA Private Cloud",
+            "RISE with SAP"
+          ],
+          "relationship": {
+            "supplier": "delaware",
+            "type": "customer",
+            "status": "historical_evidence_current_status_unknown"
+          },
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Documented relationship",
+              "fields": [
+                {
+                  "label": "Supplier",
+                  "value": "delaware",
+                  "format": "text"
+                },
+                {
+                  "label": "Customer",
+                  "value": "Nipro Medical Europe",
+                  "format": "text"
+                },
+                {
+                  "label": "Programme",
+                  "value": "Mercury",
+                  "format": "text"
+                },
+                {
+                  "label": "Additional partner",
+                  "value": "SNP",
+                  "format": "text"
+                },
+                {
+                  "label": "Scope",
+                  "value": "Finance and logistics restructuring",
+                  "format": "text"
+                },
+                {
+                  "label": "Migration approach",
+                  "value": "Bluefield",
+                  "format": "text"
+                },
+                {
+                  "label": "Current contract status",
+                  "value": "Unknown",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "SAP S/4HANA Private Cloud",
+                "RISE with SAP"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Documented customer relationship",
+                  "description": "A supplier reference documents delaware and SNP involvement in the Mercury programme.",
+                  "source": {
+                    "name": "delaware / project reference",
+                    "url": "https://www.delaware.co.uk/fr-be/blogs/50-customers-moved-sap-s4hana",
+                    "date": "2023",
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "query": "Find Belgian companies investing in cloud infrastructure.",
+      "resultType": "company",
+      "results": [
+        {
+          "id": "cegeka-keyes",
+          "companyName": "Cegeka & Keyes",
+          "location": "Belgium",
+          "industry": "IT infrastructure",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 89,
+          "scoreType": "illustrative",
+          "matchExplanation": "A recent strategic partnership targets sovereign cloud infrastructure; new procurement is not confirmed.",
+          "signals": [
+            {
+              "title": "Cloud project reference",
+              "description": "A recent strategic partnership targets sovereign cloud infrastructure; new procurement is not confirmed.",
+              "source": {
+                "name": "KEYES",
+                "url": "https://www.keyes.eu/fr/news/keyes-et-cegeka-group-concluent-une-alliance-strategique-pour-renforcer-les-infrastructures-critiques-de-la-belgique",
+                "date": "2026-05-27",
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [],
+          "projectStatus": "Current investment status not verified",
+          "potentialOpportunities": [
+            "Cloud security",
+            "Infrastructure services"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Cloud infrastructure",
+              "fields": [
+                {
+                  "label": "Programme",
+                  "value": "Belgian Critical Cloud",
+                  "format": "text"
+                },
+                {
+                  "label": "Partners",
+                  "value": "Cegeka and KEYES",
+                  "format": "text"
+                },
+                {
+                  "label": "Target sectors",
+                  "value": "Government, defence and critical infrastructure",
+                  "format": "text"
+                },
+                {
+                  "label": "Hosting location",
+                  "value": "Belgium",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Cloud security",
+                "Infrastructure services"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Cloud project reference",
+                  "description": "A recent strategic partnership targets sovereign cloud infrastructure; new procurement is not confirmed.",
+                  "source": {
+                    "name": "KEYES",
+                    "url": "https://www.keyes.eu/fr/news/keyes-et-cegeka-group-concluent-une-alliance-strategique-pour-renforcer-les-infrastructures-critiques-de-la-belgique",
+                    "date": "2026-05-27",
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "medi-market",
+          "companyName": "Medi-Market",
+          "location": "Belgium",
+          "industry": "Pharmacy retail",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 79,
+          "scoreType": "illustrative",
+          "matchExplanation": "A recently updated case study describes scalable hosting for international expansion. The update date is not the project start date.",
+          "signals": [
+            {
+              "title": "Cloud project reference",
+              "description": "A recently updated case study describes scalable hosting for international expansion. The update date is not the project start date.",
+              "source": {
+                "name": "ACA Group",
+                "url": "https://acagroup.be/en/cases/flexible-hosting-for-medi-market",
+                "date": "2026-07-16",
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "AWS",
+            "Kubernetes",
+            "Docker",
+            "Datadog",
+            "Kafka",
+            "Elasticsearch"
+          ],
+          "projectStatus": "Current investment status not verified",
+          "potentialOpportunities": [
+            "Cloud operations",
+            "Observability"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Cloud infrastructure",
+              "fields": [
+                {
+                  "label": "Partner",
+                  "value": "ACA Group",
+                  "format": "text"
+                },
+                {
+                  "label": "Infrastructure",
+                  "value": "Around 60 containers",
+                  "format": "text"
+                },
+                {
+                  "label": "Evidence date type",
+                  "value": "Case study last updated",
+                  "format": "text"
+                },
+                {
+                  "label": "Project status",
+                  "value": "Current investment not verified",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "AWS",
+                "Kubernetes",
+                "Docker",
+                "Datadog",
+                "Kafka",
+                "Elasticsearch"
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Cloud operations",
+                "Observability"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Cloud project reference",
+                  "description": "A recently updated case study describes scalable hosting for international expansion. The update date is not the project start date.",
+                  "source": {
+                    "name": "ACA Group",
+                    "url": "https://acagroup.be/en/cases/flexible-hosting-for-medi-market",
+                    "date": "2026-07-16",
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "carrefour",
+          "companyName": "Carrefour Belgium",
+          "location": "Belgium",
+          "industry": "Retail",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 70,
+          "scoreType": "illustrative",
+          "matchExplanation": "A documented cloud modernization establishes technical fit, but the case study does not establish a current investment.",
+          "signals": [
+            {
+              "title": "Cloud project reference",
+              "description": "A documented cloud modernization establishes technical fit, but the case study does not establish a current investment.",
+              "source": {
+                "name": "Kyndryl",
+                "url": "https://www.kyndryl.com/us/en/industries/retail/unified-enterprise",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "Google Cloud Platform",
+            "Red Hat Ansible"
+          ],
+          "projectStatus": "Current investment status not verified",
+          "potentialOpportunities": [
+            "Cloud automation",
+            "Application modernization"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Cloud infrastructure",
+              "fields": [
+                {
+                  "label": "Partner",
+                  "value": "Kyndryl",
+                  "format": "text"
+                },
+                {
+                  "label": "Central servers migrated",
+                  "value": "400",
+                  "format": "text"
+                },
+                {
+                  "label": "Store servers migrated",
+                  "value": "700+",
+                  "format": "text"
+                },
+                {
+                  "label": "Project status",
+                  "value": "Historical reference; current status unknown",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "Google Cloud Platform",
+                "Red Hat Ansible"
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Cloud automation",
+                "Application modernization"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Cloud project reference",
+                  "description": "A documented cloud modernization establishes technical fit, but the case study does not establish a current investment.",
+                  "source": {
+                    "name": "Kyndryl",
+                    "url": "https://www.kyndryl.com/us/en/industries/retail/unified-enterprise",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "liantis",
+          "companyName": "Liantis",
+          "location": "Belgium",
+          "industry": "HR services",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 67,
+          "scoreType": "illustrative",
+          "matchExplanation": "A supplier reference documents an Atlassian cloud migration, without evidence of a new investment.",
+          "signals": [
+            {
+              "title": "Cloud project reference",
+              "description": "A supplier reference documents an Atlassian cloud migration, without evidence of a new investment.",
+              "source": {
+                "name": "ACA Group",
+                "url": "https://acagroup.be/en/services/cloud/cases",
+                "date": null,
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "AWS",
+            "Kubernetes",
+            "Atlassian"
+          ],
+          "projectStatus": "Current investment status not verified",
+          "potentialOpportunities": [
+            "Cloud operations"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Cloud infrastructure",
+              "fields": [
+                {
+                  "label": "Partner",
+                  "value": "ACA Group",
+                  "format": "text"
+                },
+                {
+                  "label": "Scope",
+                  "value": "Atlassian tools",
+                  "format": "text"
+                },
+                {
+                  "label": "Reported availability",
+                  "value": "Over 99.9%",
+                  "format": "text"
+                },
+                {
+                  "label": "Project status",
+                  "value": "Current investment not verified",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "AWS",
+                "Kubernetes",
+                "Atlassian"
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Cloud operations"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Cloud project reference",
+                  "description": "A supplier reference documents an Atlassian cloud migration, without evidence of a new investment.",
+                  "source": {
+                    "name": "ACA Group",
+                    "url": "https://acagroup.be/en/services/cloud/cases",
+                    "date": null,
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xerius",
+          "companyName": "Xerius",
+          "location": "Belgium",
+          "industry": "Business services",
+          "logo": null,
+          "website": null,
+          "employeeRange": null,
+          "enterpriseNumber": null,
+          "relevanceScore": 60,
+          "scoreType": "illustrative",
+          "matchExplanation": "A 2023 reference describes a multi-year Azure migration. Current investment status is unknown.",
+          "signals": [
+            {
+              "title": "Cloud project reference",
+              "description": "A 2023 reference describes a multi-year Azure migration. Current investment status is unknown.",
+              "source": {
+                "name": "Insight",
+                "url": "https://be.insight.com/en_BE/content-and-resources/2023/case-studies/2023-01-Xerius-case-study.html",
+                "date": "2023-01-17",
+                "verificationStatus": "source_reviewed"
+              }
+            }
+          ],
+          "technology": [
+            "Microsoft Azure"
+          ],
+          "projectStatus": "Current investment status not verified",
+          "potentialOpportunities": [
+            "Cloud governance",
+            "Cloud security"
+          ],
+          "sections": [
+            {
+              "type": "keyValueGrid",
+              "title": "Cloud infrastructure",
+              "fields": [
+                {
+                  "label": "Partner",
+                  "value": "Insight",
+                  "format": "text"
+                },
+                {
+                  "label": "Data migrated",
+                  "value": "17 TB",
+                  "format": "text"
+                },
+                {
+                  "label": "Initial migration duration",
+                  "value": "Nearly three months",
+                  "format": "text"
+                },
+                {
+                  "label": "Project status",
+                  "value": "Historical reference",
+                  "format": "text"
+                }
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Technologies",
+              "items": [
+                "Microsoft Azure"
+              ]
+            },
+            {
+              "type": "tags",
+              "title": "Potential commercial opportunities",
+              "items": [
+                "Cloud governance",
+                "Cloud security"
+              ]
+            },
+            {
+              "type": "signals",
+              "title": "Detected signals",
+              "items": [
+                {
+                  "title": "Cloud project reference",
+                  "description": "A 2023 reference describes a multi-year Azure migration. Current investment status is unknown.",
+                  "source": {
+                    "name": "Insight",
+                    "url": "https://be.insight.com/en_BE/content-and-resources/2023/case-studies/2023-01-Xerius-case-study.html",
+                    "date": "2023-01-17",
+                    "verificationStatus": "source_reviewed"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
