@@ -263,5 +263,41 @@
   "CSV exports": "CSV-exports",
   "Planned features and launch pricing. Subject to change.": "Geplande functies en introductieprijzen. Onder voorbehoud van wijzigingen.",
   "Pricing plans": "Abonnementen",
-  "View {{plan}} plan": "Bekijk het {{plan}}-abonnement"
+  "View {{plan}} plan": "Bekijk het {{plan}}-abonnement",
+  "FAQ": "FAQ",
+  "Frequently asked questions.": "Veelgestelde vragen.",
+  "Everything you need to know about DealMine.": "Alles wat u moet weten over DealMine.",
+  "Still have questions?": "Heeft u nog vragen?",
+  "We're here to help.": "Wij helpen u graag.",
+  "Get in touch": "Neem contact op",
+
+  "What is DealMine?": "Wat is DealMine?",
+  "DealMine is a business intelligence platform designed to help IT companies discover new business opportunities, understand their market and anticipate customer needs. It combines information from multiple data sources to turn fragmented data into actionable commercial intelligence.": "DealMine is een business intelligence-platform dat IT-bedrijven helpt nieuwe zakelijke kansen te ontdekken, hun markt te begrijpen en te anticiperen op klantbehoeften. Het combineert informatie uit verschillende databronnen om versnipperde gegevens om te zetten in bruikbare commerciële inzichten.",
+
+  "Who is DealMine designed for?": "Voor wie is DealMine bedoeld?",
+  "DealMine is designed for IT consulting firms, software vendors, ERP integrators, cybersecurity providers, digital agencies and other technology service companies looking to identify relevant prospects and grow their business.": "DealMine is bedoeld voor IT-consultancybedrijven, softwareleveranciers, ERP-integratoren, cybersecuritybedrijven, digitale bureaus en andere technologische dienstverleners die relevante prospects willen identificeren en hun activiteiten willen uitbreiden.",
+
+  "How is DealMine different from traditional prospecting tools?": "Waarin verschilt DealMine van traditionele prospectietools?",
+  "Traditional prospecting tools mainly help you find companies based on static criteria such as industry, location or company size. DealMine goes further by connecting business events, technology intelligence, public contracts and commercial relationships to help you understand which companies may need your services, and why.": "Traditionele prospectietools helpen u voornamelijk bedrijven te vinden op basis van statische criteria zoals sector, locatie of bedrijfsgrootte. DealMine gaat verder door bedrijfsgebeurtenissen, technologische inzichten, overheidsopdrachten en commerciële relaties te combineren, zodat u begrijpt welke bedrijven mogelijk uw diensten nodig hebben en waarom.",
+
+  "Where does DealMine get its data?": "Waar haalt DealMine zijn gegevens vandaan?",
+  "DealMine is designed to combine information from public procurement platforms, official company registers, financial statements, business news, job postings, company websites and other business intelligence sources. Data coverage will expand as new sources are integrated.": "DealMine is ontworpen om informatie uit aanbestedingsplatformen, officiële ondernemingsregisters, jaarrekeningen, zakelijk nieuws, vacatures, bedrijfswebsites en andere business intelligence-bronnen te combineren. De datadekking wordt uitgebreid naarmate nieuwe bronnen worden geïntegreerd.",
+
+  "How are opportunities identified and scored?": "Hoe worden zakelijke kansen geïdentificeerd en beoordeeld?",
+  "DealMine analyzes available business signals and company information to assess their relevance to your search. Opportunities are ranked using a personalized relevance score, supported by explanations and source references. This score reflects relevance rather than a guaranteed probability of purchase.": "DealMine analyseert beschikbare commerciële signalen en bedrijfsinformatie om de relevantie voor uw zoekopdracht te beoordelen. Kansen worden gerangschikt op basis van een gepersonaliseerde relevantiescore, ondersteund door uitleg en bronverwijzingen. Deze score geeft de relevantie weer en is geen gegarandeerde aankoopkans.",
+
+  "Can I find decision-makers and contact details?": "Kan ik besluitvormers en contactgegevens vinden?",
+  "DealMine plans to provide professional contact information and help identify relevant decision-makers within companies. The availability of contact details will depend on the company, available data sources and applicable privacy regulations.": "DealMine is van plan professionele contactgegevens aan te bieden en relevante besluitvormers binnen bedrijven te helpen identificeren. De beschikbaarheid van contactgegevens hangt af van het bedrijf, de beschikbare databronnen en de toepasselijke privacywetgeving.",
+
+  "How often is the data updated?": "Hoe vaak worden de gegevens bijgewerkt?",
+  "DealMine is designed to continuously monitor business information and detect new opportunities. Update frequency depends on the data source, with time-sensitive signals such as public tenders, recruitment and business announcements prioritized.": "DealMine is ontworpen om bedrijfsinformatie voortdurend te monitoren en nieuwe kansen te detecteren. De updatefrequentie hangt af van de databron, waarbij tijdgevoelige signalen zoals aanbestedingen, vacatures en bedrijfsaankondigingen voorrang krijgen.",
+
+  "Which countries does DealMine cover?": "Welke landen dekt DealMine?",
+  "DealMine initially focuses on Belgium and Luxembourg. Additional European markets, including France and the Netherlands, are planned as the platform expands its data coverage.": "DealMine richt zich in eerste instantie op België en Luxemburg. Andere Europese markten, waaronder Frankrijk en Nederland, zijn gepland naarmate het platform zijn datadekking uitbreidt.",
+
+  "Can I try DealMine before subscribing?": "Kan ik DealMine uitproberen voordat ik een abonnement neem?",
+  "You can join our early access programme to discover DealMine and receive updates about the platform. Trial options and access conditions will be communicated before the commercial launch.": "U kunt deelnemen aan ons early access-programma om DealMine te ontdekken en updates over het platform te ontvangen. Proefmogelijkheden en toegangsvoorwaarden worden vóór de commerciële lancering meegedeeld.",
+
+  "Can I change or cancel my subscription?": "Kan ik mijn abonnement wijzigen of opzeggen?",
+  "DealMine plans to offer monthly and annual subscriptions to suit different business needs. Upgrade, downgrade and cancellation conditions will be confirmed before the commercial launch.": "DealMine is van plan maandelijkse en jaarlijkse abonnementen aan te bieden die aansluiten bij verschillende zakelijke behoeften. De voorwaarden voor het wijzigen en opzeggen van abonnementen worden vóór de commerciële lancering bevestigd."
 }

@@ -11,6 +11,38 @@
   border-right: 1px solid var(--landing-section-border);
 }
 
+.fadeBottom {
+  position: relative;
+  border-left: none;
+  border-right: none;
+}
+
+.fadeBottom::before,
+.fadeBottom::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+
+  background: linear-gradient(
+    to bottom,
+    var(--color-border, #e7e3dd) 0%,
+    var(--color-border, #e7e3dd) calc(100% - 120px),
+    transparent 100%
+  );
+
+  pointer-events: none;
+}
+
+.fadeBottom::before {
+  left: 0;
+}
+
+.fadeBottom::after {
+  right: 0;
+}
+
 @media (max-width: 768px) {
   .frame {
     border-left: none;

@@ -262,5 +262,41 @@
   "CSV exports": "Exports CSV",
   "Planned features and launch pricing. Subject to change.": "Fonctionnalités prévues et tarifs de lancement susceptibles d'évoluer.",
   "Pricing plans": "Offres tarifaires",
-  "View {{plan}} plan": "Voir l’offre {{plan}}"
+  "View {{plan}} plan": "Voir l’offre {{plan}}",
+  "FAQ": "FAQ",
+  "Frequently asked questions.": "Questions fréquentes.",
+  "Everything you need to know about DealMine.": "Tout ce que vous devez savoir sur DealMine.",
+  "Still have questions?": "Vous avez encore des questions ?",
+  "We're here to help.": "Nous sommes là pour vous aider.",
+  "Get in touch": "Contactez-nous",
+
+  "What is DealMine?": "Qu'est-ce que DealMine ?",
+  "DealMine is a business intelligence platform designed to help IT companies discover new business opportunities, understand their market and anticipate customer needs. It combines information from multiple data sources to turn fragmented data into actionable commercial intelligence.": "DealMine est une plateforme d'intelligence commerciale conçue pour aider les entreprises IT à découvrir de nouvelles opportunités, comprendre leur marché et anticiper les besoins de leurs clients. Elle croise les informations issues de multiples sources pour transformer des données fragmentées en informations commerciales exploitables.",
+
+  "Who is DealMine designed for?": "À qui s'adresse DealMine ?",
+  "DealMine is designed for IT consulting firms, software vendors, ERP integrators, cybersecurity providers, digital agencies and other technology service companies looking to identify relevant prospects and grow their business.": "DealMine s'adresse aux sociétés de conseil IT, éditeurs de logiciels, intégrateurs ERP, spécialistes de la cybersécurité, agences digitales et autres prestataires technologiques souhaitant identifier des prospects pertinents et développer leur activité.",
+
+  "How is DealMine different from traditional prospecting tools?": "En quoi DealMine se distingue-t-il des outils de prospection traditionnels ?",
+  "Traditional prospecting tools mainly help you find companies based on static criteria such as industry, location or company size. DealMine goes further by connecting business events, technology intelligence, public contracts and commercial relationships to help you understand which companies may need your services, and why.": "Les outils de prospection traditionnels permettent principalement de trouver des entreprises selon des critères statiques comme le secteur, la localisation ou la taille. DealMine va plus loin en croisant les événements économiques, les informations technologiques, les marchés publics et les relations commerciales pour vous aider à comprendre quelles entreprises pourraient avoir besoin de vos services, et pourquoi.",
+
+  "Where does DealMine get its data?": "D'où proviennent les données de DealMine ?",
+  "DealMine is designed to combine information from public procurement platforms, official company registers, financial statements, business news, job postings, company websites and other business intelligence sources. Data coverage will expand as new sources are integrated.": "DealMine est conçu pour croiser les informations provenant des plateformes de marchés publics, des registres officiels d'entreprises, des comptes annuels, de l'actualité économique, des offres d'emploi, des sites d'entreprises et d'autres sources d'intelligence commerciale. La couverture des données s'élargira à mesure que de nouvelles sources seront intégrées.",
+
+  "How are opportunities identified and scored?": "Comment les opportunités sont-elles identifiées et évaluées ?",
+  "DealMine analyzes available business signals and company information to assess their relevance to your search. Opportunities are ranked using a personalized relevance score, supported by explanations and source references. This score reflects relevance rather than a guaranteed probability of purchase.": "DealMine analyse les signaux commerciaux et les informations disponibles sur les entreprises afin d'évaluer leur pertinence par rapport à votre recherche. Les opportunités sont classées selon un score de pertinence personnalisé, accompagné d'explications et de références aux sources. Ce score reflète la pertinence et non une probabilité d'achat garantie.",
+
+  "Can I find decision-makers and contact details?": "Puis-je trouver des décideurs et leurs coordonnées ?",
+  "DealMine plans to provide professional contact information and help identify relevant decision-makers within companies. The availability of contact details will depend on the company, available data sources and applicable privacy regulations.": "DealMine prévoit de fournir des coordonnées professionnelles et de faciliter l'identification des décideurs pertinents au sein des entreprises. La disponibilité des coordonnées dépendra de l'entreprise, des sources disponibles et des réglementations applicables en matière de confidentialité.",
+
+  "How often is the data updated?": "À quelle fréquence les données sont-elles actualisées ?",
+  "DealMine is designed to continuously monitor business information and detect new opportunities. Update frequency depends on the data source, with time-sensitive signals such as public tenders, recruitment and business announcements prioritized.": "DealMine est conçu pour surveiller continuellement les informations économiques et détecter de nouvelles opportunités. La fréquence d'actualisation dépend de la source, avec une priorité accordée aux signaux sensibles au temps, comme les appels d'offres, les recrutements et les annonces d'entreprises.",
+
+  "Which countries does DealMine cover?": "Quels pays DealMine couvre-t-il ?",
+  "DealMine initially focuses on Belgium and Luxembourg. Additional European markets, including France and the Netherlands, are planned as the platform expands its data coverage.": "DealMine se concentre initialement sur la Belgique et le Luxembourg. D'autres marchés européens, notamment la France et les Pays-Bas, sont prévus à mesure que la plateforme élargira sa couverture.",
+
+  "Can I try DealMine before subscribing?": "Puis-je essayer DealMine avant de m'abonner ?",
+  "You can join our early access programme to discover DealMine and receive updates about the platform. Trial options and access conditions will be communicated before the commercial launch.": "Vous pouvez rejoindre notre programme d'accès anticipé pour découvrir DealMine et recevoir des informations sur la plateforme. Les possibilités d'essai et les conditions d'accès seront communiquées avant le lancement commercial.",
+
+  "Can I change or cancel my subscription?": "Puis-je modifier ou résilier mon abonnement ?",
+  "DealMine plans to offer monthly and annual subscriptions to suit different business needs. Upgrade, downgrade and cancellation conditions will be confirmed before the commercial launch.": "DealMine prévoit de proposer des abonnements mensuels et annuels adaptés aux différents besoins des entreprises. Les conditions de modification et de résiliation seront confirmées avant le lancement commercial."
 }

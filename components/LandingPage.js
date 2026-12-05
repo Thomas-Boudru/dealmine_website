@@ -9,6 +9,7 @@ import UseCases from "./landing/UseCases";
 import MarketCoverage from "./landing/MarketCoverage";
 import DataSources from "./landing/DataSources";
 import Pricing from "./landing/Pricing";
+import FAQ from "./landing/FAQ";
 
 import styles from "../styles/landing/LandingPage.module.css";
 
@@ -18,7 +19,9 @@ export default function LandingPage() {
 
     if (section) {
       section.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
         block: "start",
       });
     }
@@ -53,7 +56,7 @@ export default function LandingPage() {
           <UseCases />
         </SectionFrame>
 
-        <SectionDivider variant="line" />
+        <div className={styles.simpleDivider} aria-hidden="true" />
 
         <div className={styles.intelligenceSection}>
           <SectionFrame className={styles.marketCoverageFrame}>
@@ -65,15 +68,17 @@ export default function LandingPage() {
           <DataSources />
 
           <SectionDivider />
+
+          <SectionFrame>
+            <Pricing />
+          </SectionFrame>
+
+          <div className={styles.simpleDivider} aria-hidden="true" />
+
+          <SectionFrame fadeBottom>
+            <FAQ onContact={handleEarlyAccess} />
+          </SectionFrame>
         </div>
-
-        <SectionFrame className={styles.pricingFrame}>
-          <Pricing onSelectPlan={handleEarlyAccess} />
-        </SectionFrame>
-
-        <SectionDivider variant="line" />
-
-        {/* FAQ section will be added here */}
       </main>
 
       <Footer onEarlyAccess={handleEarlyAccess} />

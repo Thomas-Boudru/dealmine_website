@@ -263,5 +263,41 @@
   "CSV exports": "CSV exports",
   "Planned features and launch pricing. Subject to change.": "Planned features and launch pricing. Subject to change.",
   "Pricing plans": "Pricing plans",
-  "View {{plan}} plan": "View {{plan}} plan"
+  "View {{plan}} plan": "View {{plan}} plan",
+  "FAQ": "FAQ",
+  "Frequently asked questions.": "Frequently asked questions.",
+  "Everything you need to know about DealMine.": "Everything you need to know about DealMine.",
+  "Still have questions?": "Still have questions?",
+  "We're here to help.": "We're here to help.",
+  "Get in touch": "Get in touch",
+
+  "What is DealMine?": "What is DealMine?",
+  "DealMine is a business intelligence platform designed to help IT companies discover new business opportunities, understand their market and anticipate customer needs. It combines information from multiple data sources to turn fragmented data into actionable commercial intelligence.": "DealMine is a business intelligence platform designed to help IT companies discover new business opportunities, understand their market and anticipate customer needs. It combines information from multiple data sources to turn fragmented data into actionable commercial intelligence.",
+
+  "Who is DealMine designed for?": "Who is DealMine designed for?",
+  "DealMine is designed for IT consulting firms, software vendors, ERP integrators, cybersecurity providers, digital agencies and other technology service companies looking to identify relevant prospects and grow their business.": "DealMine is designed for IT consulting firms, software vendors, ERP integrators, cybersecurity providers, digital agencies and other technology service companies looking to identify relevant prospects and grow their business.",
+
+  "How is DealMine different from traditional prospecting tools?": "How is DealMine different from traditional prospecting tools?",
+  "Traditional prospecting tools mainly help you find companies based on static criteria such as industry, location or company size. DealMine goes further by connecting business events, technology intelligence, public contracts and commercial relationships to help you understand which companies may need your services, and why.": "Traditional prospecting tools mainly help you find companies based on static criteria such as industry, location or company size. DealMine goes further by connecting business events, technology intelligence, public contracts and commercial relationships to help you understand which companies may need your services, and why.",
+
+  "Where does DealMine get its data?": "Where does DealMine get its data?",
+  "DealMine is designed to combine information from public procurement platforms, official company registers, financial statements, business news, job postings, company websites and other business intelligence sources. Data coverage will expand as new sources are integrated.": "DealMine is designed to combine information from public procurement platforms, official company registers, financial statements, business news, job postings, company websites and other business intelligence sources. Data coverage will expand as new sources are integrated.",
+
+  "How are opportunities identified and scored?": "How are opportunities identified and scored?",
+  "DealMine analyzes available business signals and company information to assess their relevance to your search. Opportunities are ranked using a personalized relevance score, supported by explanations and source references. This score reflects relevance rather than a guaranteed probability of purchase.": "DealMine analyzes available business signals and company information to assess their relevance to your search. Opportunities are ranked using a personalized relevance score, supported by explanations and source references. This score reflects relevance rather than a guaranteed probability of purchase.",
+
+  "Can I find decision-makers and contact details?": "Can I find decision-makers and contact details?",
+  "DealMine plans to provide professional contact information and help identify relevant decision-makers within companies. The availability of contact details will depend on the company, available data sources and applicable privacy regulations.": "DealMine plans to provide professional contact information and help identify relevant decision-makers within companies. The availability of contact details will depend on the company, available data sources and applicable privacy regulations.",
+
+  "How often is the data updated?": "How often is the data updated?",
+  "DealMine is designed to continuously monitor business information and detect new opportunities. Update frequency depends on the data source, with time-sensitive signals such as public tenders, recruitment and business announcements prioritized.": "DealMine is designed to continuously monitor business information and detect new opportunities. Update frequency depends on the data source, with time-sensitive signals such as public tenders, recruitment and business announcements prioritized.",
+
+  "Which countries does DealMine cover?": "Which countries does DealMine cover?",
+  "DealMine initially focuses on Belgium and Luxembourg. Additional European markets, including France and the Netherlands, are planned as the platform expands its data coverage.": "DealMine initially focuses on Belgium and Luxembourg. Additional European markets, including France and the Netherlands, are planned as the platform expands its data coverage.",
+
+  "Can I try DealMine before subscribing?": "Can I try DealMine before subscribing?",
+  "You can join our early access programme to discover DealMine and receive updates about the platform. Trial options and access conditions will be communicated before the commercial launch.": "You can join our early access programme to discover DealMine and receive updates about the platform. Trial options and access conditions will be communicated before the commercial launch.",
+
+  "Can I change or cancel my subscription?": "Can I change or cancel my subscription?",
+  "DealMine plans to offer monthly and annual subscriptions to suit different business needs. Upgrade, downgrade and cancellation conditions will be confirmed before the commercial launch.": "DealMine plans to offer monthly and annual subscriptions to suit different business needs. Upgrade, downgrade and cancellation conditions will be confirmed before the commercial launch."
 }
