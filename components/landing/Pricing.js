@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, ArrowLeftRight } from "lucide-react";
 
 import PricingCard from "./PricingCard";
 import PricingComparison from "./PricingComparison";
@@ -263,6 +263,15 @@ export default function Pricing({ onSelectPlan }) {
         <div id="pricing-comparison" hidden={!showComparison}>
           {showComparison && (
             <div className={styles.comparison}>
+              <div className={styles.comparisonSwipeHint}>
+                <ArrowLeftRight
+                  size={14}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+
+                <span>{t("Swipe to compare plans")}</span>
+              </div>
               <PricingComparison billing={billing} />
 
               <button
