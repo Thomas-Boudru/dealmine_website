@@ -1,0 +1,63 @@
+.metadataLink {
+  padding: 0;
+  color: #292929;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: #bdbdbd;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.timeline {
+  margin-top: 18px;
+  padding: 0 4px;
+}
+
+.timeline > strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #555555;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.timelineTrack {
+  position: relative;
+  height: 3px;
+  background: #e7e7e7;
+  border-radius: 999px;
+}
+
+.timelineTrack span {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: inherit;
+}
+
+.timelineTrack i {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: #555555;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.timelineDates {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: #777777;
+  font-size: 9px;
+}
+.relatedSignalButton {
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+}
+

@@ -12,68 +12,6 @@
   background: #ffffff;
 }
 
-/* Search context */
-
-.searchHeader {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex: 0 0 auto;
-
-  padding: 18px 26px;
-  border-bottom: 1px solid #e8e8e8;
-}
-
-.searchBack {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-
-  width: 34px;
-  height: 34px;
-  padding: 0;
-
-  color: #303030;
-  background: transparent;
-  border: 0;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.searchBack:hover {
-  background: #f3f3f3;
-}
-
-.queryField {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex: 1;
-  min-width: 0;
-
-  padding: 12px 16px;
-
-  border: 1px solid #dedede;
-  border-radius: 9px;
-  color: #232323;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.45;
-}
-
-.queryField svg {
-  flex: 0 0 auto;
-  color: #4f4f4f;
-}
-
-.queryField span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 /* Two-panel workspace */
 
 .resultsBody {
@@ -193,7 +131,27 @@
   height: 56px;
 }
 
+.companyLogoCompact {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.companyLogoPanel {
+  width: 64px;
+  height: 64px;
+  border-radius: 11px;
+  font-size: 21px;
+}
+
 .companyLogoDetail {
+  width: 80px;
+  height: 80px;
+  font-size: 30px;
+}
+
+.companyLogoProfile {
   width: 80px;
   height: 80px;
   font-size: 30px;
@@ -634,21 +592,6 @@
     min-height: 460px;
   }
 
-  .searchHeader {
-    gap: 8px;
-    padding: 12px;
-  }
-
-  .searchBack {
-    width: 32px;
-    height: 32px;
-  }
-
-  .queryField {
-    padding: 10px 12px;
-    font-size: 11px;
-  }
-
   .resultsBody {
     display: block;
     overflow: hidden;
@@ -690,6 +633,11 @@
 
   .resultChevron {
     display: block;
+  }
+
+  .companyLogoProfile {
+    width: 64px;
+    height: 64px;
   }
 
   .detailFooter {

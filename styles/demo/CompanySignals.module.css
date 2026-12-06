@@ -1,0 +1,259 @@
+.signalList {
+  padding-top: 13px;
+}
+
+.signalRow {
+  grid-template-columns: 44px minmax(0, 1fr) minmax(125px, 23%) 18px;
+  min-height: 64px;
+}
+
+.signalIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #555555;
+  background: #f3f3f3;
+  border-radius: 9px;
+}
+
+.signalIconLarge {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+}
+
+.signalMeta {
+  display: block;
+  min-width: 0;
+  color: #666666;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.signalMeta time,
+.signalMeta span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signalMeta span {
+  margin-top: 2px;
+  color: #777777;
+}
+
+.periodFilter {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 120px;
+}
+
+.periodTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  width: 100%;
+  height: 36px;
+  padding: 0 9px;
+  color: #333333;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.periodTrigger:hover,
+.periodTrigger[aria-expanded="true"] {
+  background: #fafafa;
+  border-color: #cfcfcf;
+}
+
+.periodTrigger > span {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.periodTrigger svg {
+  flex: 0 0 auto;
+  color: #666666;
+}
+
+.periodTrigger > svg:last-child {
+  transition: transform 150ms ease;
+}
+
+.periodTrigger .periodChevronOpen {
+  transform: rotate(180deg);
+}
+
+.periodMenu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 5px);
+  right: 0;
+  width: max-content;
+  min-width: 100%;
+  padding: 4px;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+}
+
+.periodMenu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 31px;
+  padding: 6px 8px;
+  color: #3d3d3d;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font-size: 10px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.periodMenu button:hover {
+  background: #f5f5f5;
+}
+
+.periodMenu .periodOptionSelected,
+.periodMenu .periodOptionSelected:hover {
+  color: #342b22;
+  background: #f7ecdd;
+  font-weight: 650;
+}
+
+.detailHeader {
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.implications p {
+  color: #444444;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.interpretationNote {
+  display: flex;
+  gap: 7px;
+  margin-top: 7px;
+  color: #777777;
+  font-size: 9.5px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.interpretationNote svg {
+  flex: 0 0 auto;
+}
+
+.relatedEntity {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 4px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #eeeeee;
+  text-align: left;
+  cursor: pointer;
+}
+
+.relatedEntity:hover {
+  background: #f8f8f8;
+}
+
+.relatedEntity > span:nth-child(2) {
+  min-width: 0;
+}
+
+.relatedEntity strong,
+.relatedEntity small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.relatedEntity strong {
+  color: #282828;
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.relatedEntity small {
+  margin-top: 2px;
+  color: #777777;
+  font-size: 9.5px;
+}
+
+.projectIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #5f5f5f;
+  background: #f3f3f3;
+  border-radius: 8px;
+}
+
+.sourceLink {
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+}
+
+.sourceLink time {
+  align-self: center;
+  color: #777777;
+  font-size: 9px;
+}
+
+@media (max-width: 1100px) {
+  .periodFilter {
+    min-width: 112px;
+  }
+}
+
+@media (max-width: 768px) {
+  .signalRow {
+    grid-template-columns: 44px minmax(0, 1fr) minmax(110px, 25%) 18px;
+  }
+}
+
+@media (max-width: 440px) {
+  .signalRow {
+    grid-template-columns: 44px minmax(0, 1fr) 18px;
+  }
+
+  .signalMeta {
+    grid-column: 2;
+  }
+
+  .signalMeta span {
+    display: none;
+  }
+
+  .sourceLink {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+
+  .sourceLink time {
+    grid-column: 2;
+  }
+}

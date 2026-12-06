@@ -7,7 +7,7 @@ import {
 import SearchHome from "./SearchHome";
 import SearchResults from "./SearchResults";
 
-export default function SearchDemo({ onViewCompany }) {
+export default function SearchDemo({ onViewCompany, availableCompanyIds = [] }) {
   const defaultScenario =
     SEARCH_SCENARIOS.find((item) => item.id === DEFAULT_SEARCH_SCENARIO_ID) ||
     SEARCH_SCENARIOS[0];
@@ -68,7 +68,11 @@ export default function SearchDemo({ onViewCompany }) {
       onBackToSearch={handleBackToSearch}
       onBackToResults={() => setMobileDetails(false)}
       onSelectResult={handleSelectResult}
-      onViewCompany={onViewCompany}
+      onViewCompany={
+        availableCompanyIds.includes(selectedResult.id)
+          ? onViewCompany
+          : undefined
+      }
     />
   );
 }

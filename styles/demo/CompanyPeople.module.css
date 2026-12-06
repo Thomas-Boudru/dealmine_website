@@ -1,0 +1,291 @@
+.peopleList {
+  padding-top: 13px;
+}
+
+.personRow {
+  grid-template-columns: 44px minmax(0, 1fr) minmax(105px, 20%) 18px;
+  min-height: 61px;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  color: #4a4a4a;
+  background: #f0f0f0;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.avatarLarge {
+  width: 58px;
+  height: 58px;
+  font-size: 20px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.department {
+  overflow: hidden;
+  color: #555555;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detailHeader {
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 15px;
+}
+
+.detailHeader .role {
+  margin-top: 3px;
+  color: #333333;
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.detailHeader small {
+  display: inline-block;
+  margin-top: 4px;
+  color: #777777;
+  font-size: 9px;
+  font-style: italic;
+}
+
+.freshnessRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 7px 0;
+  background: transparent;
+}
+
+.freshnessLabel,
+.freshnessRow button,
+.contactRow button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.freshnessLabel {
+  min-width: 0;
+  gap: 7px;
+  color: #555555;
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.freshnessLabel > svg {
+  flex: 0 0 auto;
+}
+
+.infoTooltip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: #777777;
+  border-radius: 50%;
+  cursor: help;
+}
+
+.freshnessRow button,
+.contactRow button {
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 5px 10px;
+  color: #3f3f3f;
+  background: #f0f0f0;
+  border: 0;
+  border-radius: 7px;
+  font-size: 9.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.freshnessRow button:hover,
+.contactRow button:hover {
+  background: #e8e8e8;
+}
+
+.freshnessRow button svg,
+.contactRow button svg {
+  flex: 0 0 auto;
+}
+
+.contactRow button {
+  width: auto;
+  min-width: 96px;
+}
+
+.demoFeedback {
+  margin-top: 7px;
+  padding: 6px 8px;
+  color: #666666;
+  background: #fafafa;
+  border-radius: 6px;
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+
+.detailSection {
+  margin-top: 17px;
+}
+
+.detailSection h4 {
+  margin-bottom: 7px;
+  color: #202020;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.contactRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 7px 4px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.contactRow > svg {
+  color: #555555;
+}
+
+.contactCopy {
+  min-width: 0;
+}
+
+.contactCopy strong,
+.contactCopy span {
+  display: block;
+}
+
+.contactCopy strong {
+  color: #303030;
+  font-size: 10.5px;
+  font-weight: 550;
+}
+
+.contactCopy span {
+  margin-top: 2px;
+  color: #777777;
+  font-size: 9.5px;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.profileLink,
+.sourceLink {
+  display: grid;
+  align-items: center;
+  gap: 9px;
+  color: #333333;
+  border-bottom: 1px solid #eeeeee;
+  text-decoration: none;
+}
+
+.profileLink {
+  grid-template-columns: 22px minmax(0, 1fr) 18px;
+  padding: 8px 4px;
+}
+
+.linkedinMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #ffffff;
+  background: #176ea2;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.profileLink span {
+  font-size: 10.5px;
+}
+
+.sourceLink {
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  padding: 8px 4px;
+}
+
+.sourceLink strong,
+.sourceLink small {
+  display: block;
+}
+
+.sourceLink strong {
+  font-size: 10.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sourceLink small,
+.sourceLink time {
+  color: #777777;
+  font-size: 9px;
+}
+
+.sourceLink small {
+  margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .personRow {
+    grid-template-columns: 44px minmax(0, 1fr) minmax(90px, 24%) 18px;
+  }
+}
+
+@media (max-width: 440px) {
+  .personRow {
+    grid-template-columns: 44px minmax(0, 1fr) 18px;
+  }
+
+  .department {
+    display: none;
+  }
+
+  .freshnessRow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .freshnessRow button {
+    width: 100%;
+  }
+
+  .contactRow {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .contactRow button {
+    grid-column: 2;
+    width: 100%;
+  }
+
+  .sourceLink {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+
+  .sourceLink time {
+    grid-column: 2;
+  }
+}

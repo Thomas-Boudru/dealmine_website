@@ -1,6 +1,6 @@
-import { ArrowLeft, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import DemoSearchToolbar from "../common/DemoSearchToolbar";
 import SearchResultItem from "./SearchResultItem";
 import SearchResultDetails from "./SearchResultDetails";
 
@@ -19,21 +19,11 @@ export default function SearchResults({
 
   return (
     <div className={styles.results}>
-      <header className={styles.searchHeader}>
-        <button
-          type="button"
-          className={styles.searchBack}
-          onClick={onBackToSearch}
-          aria-label={t("Back to search")}
-        >
-          <ArrowLeft size={20} />
-        </button>
-
-        <div className={styles.queryField}>
-          <Search size={19} strokeWidth={1.6} aria-hidden="true" />
-          <span>{t(scenario.query)}</span>
-        </div>
-      </header>
+      <DemoSearchToolbar
+        text={t(scenario.query)}
+        onBack={onBackToSearch}
+        backLabel={t("Back to search")}
+      />
 
       <div className={styles.resultsBody}>
         <section

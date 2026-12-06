@@ -1,0 +1,1966 @@
+{
+  "schemaVersion": 1,
+  "defaultCompanyId": "colruyt-group",
+  "profiles": [
+    {
+      "id": "colruyt-group",
+      "searchResultIds": ["colruyt"],
+      "identity": {
+        "name": "Colruyt Group",
+        "initials": "CG",
+        "logo": "/logos/companies/colruyt-group-fine-food.svg",
+        "logoBackground": "#ffffff",
+        "logoScale": 0.86,
+        "website": "https://www.colruytgroup.com/",
+        "websiteLabel": "colruytgroup.com",
+        "industry": "Retail & distribution",
+        "headquarters": {
+          "locality": "Halle",
+          "country": "Belgium",
+          "street": "Edingensesteenweg 196",
+          "postalCode": "1500"
+        },
+        "description": "Belgian retail group active in food retail, wholesale, foodservice, health and non-food, with operations in Belgium, Luxembourg and France.",
+        "sourceIds": ["overview", "legal"],
+        "translations": {
+          "fr": {
+            "description": "Groupe belge actif dans la distribution alimentaire, le commerce de gros, la restauration, la santé et le non-alimentaire, en Belgique, au Luxembourg et en France.",
+            "industry": "Commerce et distribution"
+          },
+          "nl": {
+            "description": "Belgische groep actief in voedingsretail, groothandel, foodservice, gezondheid en non-food, in België, Luxemburg en Frankrijk.",
+            "industry": "Retail en distributie"
+          }
+        }
+      },
+      "administrativeInformation": {
+        "legalName": {
+          "value": "Colruyt Group NV",
+          "dataStatus": "verified",
+          "sourceIds": ["legal"]
+        },
+        "enterpriseNumber": {
+          "value": "0400.378.485",
+          "dataStatus": "verified",
+          "sourceIds": ["legal"]
+        },
+        "foundedYear": {
+          "value": 1928,
+          "dataStatus": "verified",
+          "sourceIds": ["toshiba"],
+          "note": "Historical origin, not legal incorporation date"
+        },
+        "ownership": {
+          "value": "Family-controlled, publicly listed",
+          "dataStatus": "verified",
+          "sourceIds": ["toshiba"],
+          "translations": {
+            "fr": {
+              "value": "Sous contrôle familial, coté en bourse"
+            },
+            "nl": {
+              "value": "Familiaal gecontroleerd, beursgenoteerd"
+            }
+          }
+        }
+      },
+      "financials": {
+        "revenue": {
+          "amount": 10568000000,
+          "currency": "EUR",
+          "dataStatus": "verified",
+          "sourceIds": ["annual"],
+          "period": "2025/26",
+          "periodType": "fiscal-year",
+          "periodStart": "2025-04-01",
+          "periodEnd": "2026-03-31",
+          "scope": "consolidated-group",
+          "yearOverYearChange": 0.031,
+          "comparisonScope": "continuing operations",
+          "priorComparableAmount": 10248000000
+        },
+        "employees": {
+          "value": 31266,
+          "dataStatus": "verified",
+          "sourceIds": ["figures"],
+          "period": "2025/26",
+          "periodType": "fiscal-year",
+          "periodStart": "2025-04-01",
+          "periodEnd": "2026-03-31",
+          "scope": "consolidated-group",
+          "measurement": "headcount",
+          "asOf": "2026-03-31"
+        },
+        "netProfit": {
+          "amount": 304000000,
+          "currency": "EUR",
+          "dataStatus": "verified",
+          "sourceIds": ["annual"],
+          "period": "2025/26",
+          "periodType": "fiscal-year",
+          "periodStart": "2025-04-01",
+          "periodEnd": "2026-03-31",
+          "scope": "consolidated-group",
+          "yearOverYearChange": -0.099
+        },
+        "health": {
+          "score": 72,
+          "label": "Moderate",
+          "dataStatus": "calculated",
+          "methodologyVersion": "1.0-preliminary",
+          "coverage": 0.85,
+          "components": [
+            {
+              "id": "solvency",
+              "weight": 30,
+              "value": 0.5023029406780967,
+              "score": 100,
+              "thresholds": {
+                "score0": 0,
+                "score50": 0.25,
+                "score100": 0.5
+              },
+              "sourceIds": ["balance"]
+            },
+            {
+              "id": "liquidity",
+              "weight": 25,
+              "value": 0.8716249792943515,
+              "score": 43.581248964717574,
+              "thresholds": {
+                "score0": 0,
+                "score50": 1,
+                "score100": 2
+              },
+              "sourceIds": ["balance"]
+            },
+            {
+              "id": "profitability",
+              "weight": 20,
+              "value": 0.044000757002271004,
+              "score": 72.0003785011355,
+              "thresholds": {
+                "score0": -0.05,
+                "score50": 0,
+                "score100": 0.1
+              },
+              "sourceIds": ["annual"]
+            },
+            {
+              "id": "debtRepaymentCapacity",
+              "weight": 15,
+              "value": null,
+              "score": null,
+              "thresholds": {
+                "score0": 6,
+                "score50": 3,
+                "score100": 0
+              },
+              "sourceIds": []
+            },
+            {
+              "id": "financialEvolution",
+              "weight": 10,
+              "value": 0.031,
+              "score": 57.75,
+              "thresholds": {
+                "score0": -0.2,
+                "score50": 0,
+                "score100": 0.2
+              },
+              "sourceIds": ["annual"]
+            }
+          ],
+          "period": "2025/26",
+          "scope": "consolidated-group",
+          "sourceIds": ["annual", "balance"],
+          "note": "Uncalibrated internal score; available weights normalized to 100%. Net financial debt unavailable. Not a credit rating.",
+          "translations": {
+            "fr": {
+              "label": "Modérée",
+              "note": "Score interne non calibré ; pondérations disponibles normalisées à 100 %. Dette financière nette indisponible. Ne constitue pas une notation de crédit."
+            },
+            "nl": {
+              "label": "Matig",
+              "note": "Niet-gekalibreerde interne score; beschikbare gewichten genormaliseerd tot 100%. Netto financiële schuld niet beschikbaar. Geen kredietrating."
+            }
+          }
+        },
+        "history": [
+          {
+            "period": "2021/22",
+            "revenue": 10049000000,
+            "ebitda": 741000000,
+            "currency": "EUR",
+            "scope": "as-reported-group",
+            "comparabilityNote": "Historical perimeter differs; 2024/25 comparable continuing revenue is EUR 10.248bn.",
+            "dataStatus": "verified",
+            "sourceIds": ["history"],
+            "netProfit": 288000000,
+            "employees": 32996,
+            "ebit": 375000000,
+            "equity": 2462000000
+          },
+          {
+            "period": "2022/23",
+            "revenue": 10820000000,
+            "ebitda": 685000000,
+            "currency": "EUR",
+            "scope": "as-reported-group",
+            "comparabilityNote": "Historical perimeter differs; 2024/25 comparable continuing revenue is EUR 10.248bn.",
+            "dataStatus": "verified",
+            "sourceIds": ["history"],
+            "netProfit": 201000000,
+            "employees": 33273,
+            "ebit": 279000000,
+            "equity": 2510000000
+          },
+          {
+            "period": "2023/24",
+            "revenue": 10845000000,
+            "ebitda": 893000000,
+            "currency": "EUR",
+            "scope": "as-reported-group",
+            "comparabilityNote": "Historical perimeter differs; 2024/25 comparable continuing revenue is EUR 10.248bn.",
+            "dataStatus": "verified",
+            "sourceIds": ["history"],
+            "netProfit": 1051000000,
+            "employees": 33575,
+            "ebit": 470000000,
+            "equity": 3173000000
+          },
+          {
+            "period": "2024/25",
+            "revenue": 10963000000,
+            "ebitda": 859000000,
+            "currency": "EUR",
+            "scope": "as-reported-group",
+            "comparabilityNote": "Historical perimeter differs; 2024/25 comparable continuing revenue is EUR 10.248bn.",
+            "dataStatus": "verified",
+            "sourceIds": ["history"],
+            "netProfit": 337000000,
+            "employees": 33852,
+            "ebit": 446000000,
+            "equity": 3172000000
+          },
+          {
+            "period": "2025/26",
+            "revenue": 10568000000,
+            "ebitda": 879000000,
+            "currency": "EUR",
+            "scope": "as-reported-group",
+            "comparabilityNote": "Historical perimeter differs; 2024/25 comparable continuing revenue is EUR 10.248bn.",
+            "dataStatus": "verified",
+            "sourceIds": ["history", "annual", "figures"],
+            "netProfit": 304000000,
+            "employees": 31266,
+            "ebit": 465000000,
+            "equity": 3261000000
+          }
+        ],
+        "balanceSheet": [
+          {
+            "date": "2026-03-31",
+            "currency": "EUR",
+            "scope": "consolidated-group",
+            "assets": 6491700000,
+            "equity": 3260800000,
+            "currentAssets": 2104800000,
+            "currentLiabilities": 2414800000,
+            "cash": 586200000,
+            "inventory": 731800000,
+            "dataStatus": "verified",
+            "sourceIds": ["balance"]
+          },
+          {
+            "date": "2025-03-31",
+            "currency": "EUR",
+            "scope": "consolidated-group",
+            "assets": 6464700000,
+            "equity": 3171900000,
+            "currentAssets": 2116800000,
+            "currentLiabilities": 2359000000,
+            "cash": 626800000,
+            "inventory": 776000000,
+            "dataStatus": "verified",
+            "sourceIds": ["balance"]
+          }
+        ],
+        "ratios": [
+          {
+            "id": "equityRatio",
+            "value": 0.5023,
+            "date": "2026-03-31",
+            "dataStatus": "calculated",
+            "sourceIds": ["balance"]
+          },
+          {
+            "id": "currentRatio",
+            "value": 0.8716,
+            "date": "2026-03-31",
+            "dataStatus": "calculated",
+            "sourceIds": ["balance"]
+          },
+          {
+            "id": "quickRatio",
+            "value": 0.5686,
+            "date": "2026-03-31",
+            "dataStatus": "calculated",
+            "sourceIds": ["balance"]
+          },
+          {
+            "id": "netMargin",
+            "value": 0.0288,
+            "date": "2026-03-31",
+            "dataStatus": "calculated",
+            "sourceIds": ["annual"]
+          },
+          {
+            "id": "operatingMargin",
+            "value": 0.044,
+            "date": "2026-03-31",
+            "dataStatus": "calculated",
+            "sourceIds": ["annual"]
+          }
+        ],
+        "additionalMetrics": {
+          "ebit": {
+            "amount": 465000000,
+            "currency": "EUR",
+            "dataStatus": "verified",
+            "sourceIds": ["annual"],
+            "period": "2025/26",
+            "periodType": "fiscal-year",
+            "periodStart": "2025-04-01",
+            "periodEnd": "2026-03-31",
+            "scope": "consolidated-group"
+          },
+          "ebitda": {
+            "amount": 879000000,
+            "currency": "EUR",
+            "dataStatus": "verified",
+            "sourceIds": ["annual"],
+            "period": "2025/26",
+            "periodType": "fiscal-year",
+            "periodStart": "2025-04-01",
+            "periodEnd": "2026-03-31",
+            "scope": "consolidated-group"
+          },
+          "continuingNetProfit": {
+            "amount": 337000000,
+            "currency": "EUR",
+            "dataStatus": "verified",
+            "sourceIds": ["annual"],
+            "period": "2025/26",
+            "periodType": "fiscal-year",
+            "periodStart": "2025-04-01",
+            "periodEnd": "2026-03-31",
+            "scope": "consolidated-group"
+          },
+          "investments": {
+            "amount": 472000000,
+            "currency": "EUR",
+            "dataStatus": "verified",
+            "sourceIds": ["figures"],
+            "period": "2025/26",
+            "periodType": "fiscal-year",
+            "periodStart": "2025-04-01",
+            "periodEnd": "2026-03-31",
+            "scope": "consolidated-group"
+          }
+        }
+      },
+      "enrichment": {
+        "status": "enriched",
+        "dataStatus": "verified",
+        "updatedAt": "2026-12-06"
+      },
+      "signals": [
+        {
+          "id": "stibo-signal",
+          "type": "data-management",
+          "title": "Product information management",
+          "description": "Vendor case study describes a central STEP product information platform; implementation date is not disclosed.",
+          "date": "2026-12-03",
+          "dateType": "publication",
+          "scope": "group",
+          "buyingIntent": "not-confirmed",
+          "dataStatus": "verified",
+          "sourceIds": ["stibo"],
+          "evidence": {
+            "sourceIds": ["stibo"],
+            "url": "https://www.stibosystems.com/success-stories/colruyt-group"
+          },
+          "eventDate": null,
+          "detectedAt": "2026-12-06",
+          "commercialImplications": [],
+          "structuredData": {},
+          "discoveryMethod": "deep-research",
+          "translations": {
+            "fr": {
+              "title": "Gestion des informations produits",
+              "description": "Une étude de cas du fournisseur décrit une plateforme STEP centralisée ; la date de mise en œuvre n’est pas publiée."
+            },
+            "nl": {
+              "title": "Productinformatiebeheer",
+              "description": "Een leverancierscase beschrijft een centraal STEP-platform; de implementatiedatum is niet bekend."
+            }
+          }
+        },
+        {
+          "id": "toshiba-signal",
+          "type": "retail-infrastructure",
+          "title": "Self-checkout rollout",
+          "description": "Toshiba reports 454 systems across 150 stores, with further rollout planned in 2027.",
+          "date": "2026-10-08",
+          "dateType": "publication",
+          "scope": "Okay, Spar, Bio-Planet",
+          "buyingIntent": "not-confirmed",
+          "dataStatus": "verified",
+          "sourceIds": ["toshiba"],
+          "evidence": {
+            "sourceIds": ["toshiba"],
+            "url": "https://news.toshiba.com/press-releases/press-release-details/2026/Colruyt-Group-Crosses-the-150-Store-Milestone-With-Rollout-of-Toshiba-ELERA-Self-Service-Store-Deployments/default.aspx"
+          },
+          "eventDate": null,
+          "detectedAt": "2026-12-06",
+          "commercialImplications": [],
+          "structuredData": {},
+          "discoveryMethod": "deep-research",
+          "translations": {
+            "fr": {
+              "title": "Déploiement des caisses automatiques",
+              "description": "Toshiba annonce 454 systèmes dans 150 magasins et une poursuite du déploiement en 2027."
+            },
+            "nl": {
+              "title": "Uitrol van zelfscankassa’s",
+              "description": "Toshiba meldt 454 systemen in 150 winkels, met verdere uitrol gepland in 2027."
+            }
+          }
+        },
+        {
+          "id": "delaware-signal",
+          "type": "erp-modernization",
+          "title": "ERP modernization",
+          "description": "FFOX introduces a common SAP architecture across more than ten factories, with phased deployment.",
+          "date": "2026-05-12",
+          "dateType": "publication",
+          "scope": "Fine Food",
+          "buyingIntent": "not-confirmed",
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          },
+          "eventDate": null,
+          "detectedAt": "2026-12-06",
+          "commercialImplications": [],
+          "structuredData": {},
+          "discoveryMethod": "deep-research",
+          "translations": {
+            "fr": {
+              "title": "Modernisation ERP",
+              "description": "FFOX introduit une architecture SAP commune dans plus de dix usines, avec un déploiement progressif."
+            },
+            "nl": {
+              "title": "ERP-modernisering",
+              "description": "FFOX introduceert een gemeenschappelijke SAP-architectuur in meer dan tien fabrieken, met gefaseerde uitrol."
+            }
+          }
+        },
+        {
+          "id": "cart-signal",
+          "type": "retail-innovation",
+          "title": "Smart Cart expansion",
+          "description": "Expansion from Halle to Kessel-Lo and planned rollout in Waterloo.",
+          "date": "2026-03-17",
+          "dateType": "publication",
+          "scope": "Colruyt retail",
+          "buyingIntent": "not-confirmed",
+          "dataStatus": "verified",
+          "sourceIds": ["cart"],
+          "evidence": {
+            "sourceIds": ["cart"],
+            "url": "https://press.colruytgroup.com/colruyt-deploie-son-caddie-intelligent-dans-deux-magasins-supplementaires"
+          },
+          "eventDate": null,
+          "detectedAt": "2026-12-06",
+          "commercialImplications": [],
+          "structuredData": {},
+          "discoveryMethod": "deep-research",
+          "translations": {
+            "fr": {
+              "title": "Extension du Smart Cart",
+              "description": "Extension de Halle à Kessel-Lo et déploiement prévu à Waterloo."
+            },
+            "nl": {
+              "title": "Uitbreiding van Smart Cart",
+              "description": "Uitbreiding van Halle naar Kessel-Lo en geplande uitrol in Waterloo."
+            }
+          }
+        },
+        {
+          "id": "figures-signal",
+          "type": "investment",
+          "title": "Annual investment programme",
+          "description": "EUR 472 million in group investments for FY 2025/26; not an IT budget.",
+          "date": "2026-03-31",
+          "dateType": "reporting-period-end",
+          "scope": "group",
+          "buyingIntent": "not-confirmed",
+          "dataStatus": "verified",
+          "sourceIds": ["figures"],
+          "evidence": {
+            "sourceIds": ["figures"],
+            "url": "https://www.colruytgroup.com/fr/investor-relations/chiffres-cles"
+          },
+          "eventDate": null,
+          "detectedAt": "2026-12-06",
+          "commercialImplications": [],
+          "structuredData": {},
+          "discoveryMethod": "deep-research",
+          "translations": {
+            "fr": {
+              "title": "Programme annuel d’investissement",
+              "description": "472 millions d’euros investis par le groupe en 2025/26 ; il ne s’agit pas d’un budget IT."
+            },
+            "nl": {
+              "title": "Jaarlijks investeringsprogramma",
+              "description": "472 miljoen euro aan groepsinvesteringen in 2025/26; dit is geen IT-budget."
+            }
+          }
+        },
+        {
+          "id": "sopra-signal",
+          "type": "data-modernization",
+          "title": "Data science modernization",
+          "description": "Migration of legacy SAS code to Python and integration of models into a business interface.",
+          "date": "2024-07-10",
+          "dateType": "publication",
+          "scope": "group",
+          "buyingIntent": "not-confirmed",
+          "dataStatus": "verified",
+          "sourceIds": ["sopra"],
+          "evidence": {
+            "sourceIds": ["sopra"],
+            "url": "https://www.soprasteria.be/newsroom/success-stories/details/helping-colruyt-group-bring-machine-learning-solutions-to-business"
+          },
+          "eventDate": null,
+          "detectedAt": "2026-12-06",
+          "commercialImplications": [],
+          "structuredData": {},
+          "discoveryMethod": "deep-research",
+          "translations": {
+            "fr": {
+              "title": "Modernisation de la data science",
+              "description": "Migration du code SAS historique vers Python et intégration des modèles dans une interface métier."
+            },
+            "nl": {
+              "title": "Modernisering van data science",
+              "description": "Migratie van bestaande SAS-code naar Python en integratie van modellen in een bedrijfsinterface."
+            }
+          }
+        },
+        {
+          "id": "hiring-business-architect",
+          "type": "hiring",
+          "title": "Business Architect recruitment",
+          "description": "Colruyt advertises a role in Halle focused on aligning business processes and IT architecture.",
+          "date": "2026-12-06",
+          "dateType": "detection",
+          "scope": "IT & Digital",
+          "buyingIntent": "not-confirmed",
+          "dataStatus": "verified",
+          "sourceIds": ["job-business-architect"],
+          "evidence": {
+            "sourceIds": ["job-business-architect"],
+            "url": "https://jobs.colruytgroup.com/nl/vacatures/business-architect-1"
+          },
+          "eventDate": null,
+          "detectedAt": "2026-12-06",
+          "commercialImplications": [
+            "IT architecture and process consulting may be relevant; external demand is unconfirmed."
+          ],
+          "structuredData": {
+            "jobTitle": "Business Architect",
+            "department": "IT & Digital",
+            "location": "Halle, Belgium",
+            "publishedAt": null,
+            "employmentType": null,
+            "vacancyCount": null,
+            "jobPostingUrl": "https://jobs.colruytgroup.com/nl/vacatures/business-architect-1",
+            "postingStatus": "not-confirmed"
+          },
+          "discoveryMethod": "deep-research",
+          "translations": {
+            "fr": {
+              "title": "Recrutement d’un Business Architect",
+              "description": "Colruyt publie une offre à Hal axée sur l’alignement des processus métier et de l’architecture IT.",
+              "commercialImplications": [
+                "Le conseil en architecture IT et processus pourrait être pertinent ; aucun besoin externe confirmé."
+              ]
+            },
+            "nl": {
+              "title": "Aanwerving Business Architect",
+              "description": "Colruyt publiceert een vacature in Halle gericht op de afstemming van bedrijfsprocessen en IT-architectuur.",
+              "commercialImplications": [
+                "Advies over IT-architectuur en processen kan relevant zijn; externe vraag is niet bevestigd."
+              ]
+            }
+          }
+        },
+        {
+          "id": "hiring-bi-engineer",
+          "type": "hiring",
+          "title": "BI Engineer recruitment",
+          "description": "Colruyt advertises a role in Halle supporting analytical data products and enterprise data warehouse development.",
+          "date": "2026-12-06",
+          "dateType": "detection",
+          "scope": "Data & Analytics",
+          "buyingIntent": "not-confirmed",
+          "dataStatus": "verified",
+          "sourceIds": ["job-bi-engineer"],
+          "evidence": {
+            "sourceIds": ["job-bi-engineer"],
+            "url": "https://jobs.colruytgroup.com/nl/vacatures/bi-engineer-0"
+          },
+          "eventDate": null,
+          "detectedAt": "2026-12-06",
+          "commercialImplications": [
+            "BI and data engineering services may be relevant; external demand is unconfirmed."
+          ],
+          "structuredData": {
+            "jobTitle": "BI Engineer",
+            "department": "Data & Analytics",
+            "location": "Halle, Belgium",
+            "publishedAt": null,
+            "employmentType": null,
+            "vacancyCount": null,
+            "jobPostingUrl": "https://jobs.colruytgroup.com/nl/vacatures/bi-engineer-0",
+            "postingStatus": "not-confirmed"
+          },
+          "discoveryMethod": "deep-research",
+          "translations": {
+            "fr": {
+              "title": "Recrutement d’un BI Engineer",
+              "description": "Colruyt publie une offre à Hal pour les produits de données analytiques et le développement du data warehouse.",
+              "commercialImplications": [
+                "Les services BI et data engineering pourraient être pertinents ; aucun besoin externe confirmé."
+              ]
+            },
+            "nl": {
+              "title": "Aanwerving BI Engineer",
+              "description": "Colruyt publiceert een vacature in Halle voor analytische dataproducten en de ontwikkeling van het datawarehouse.",
+              "commercialImplications": [
+                "BI- en data-engineeringdiensten kunnen relevant zijn; externe vraag is niet bevestigd."
+              ]
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "id": "annual",
+          "url": "https://live.euronext.com/sites/default/files/esg_document_files/2026-10/001881_Rapport%20Annuel%20Colruyt%20Group%202026_27_1_2026-10-15_15%3A06.pdf#page=22",
+          "retrievedAt": "2026-12-06",
+          "type": "company-report",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "history",
+          "url": "https://www.vfb.be/Media/Default/pdf/_content_dam_colruytgroup_investeren_jaarverslag-met-duurzaamheidsrapportering_pdf_nl_jaarverslag-2526_nl.pdf#page=33",
+          "retrievedAt": "2026-12-06",
+          "type": "company-report",
+          "title": "Kerncijfers over 5 jaar",
+          "publisher": "Colruyt Group",
+          "language": "nl",
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "overview",
+          "url": "https://www.colruytgroup.com/fr/investor-relations/apercu-du-rapport-annuel",
+          "retrievedAt": "2026-12-06",
+          "type": "company-report",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "figures",
+          "url": "https://www.colruytgroup.com/fr/investor-relations/chiffres-cles",
+          "retrievedAt": "2026-12-06",
+          "type": "company-report",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "legal",
+          "url": "https://docs.publicnow.com/viewDoc?filename=39132%5CEXT%5C98DA1BEC0B12D7D8A94AB5E9542C8F4EC12D2280_78768DA39312F2A543CEBDE12F55224B7FF5A2E6.PDF#page=1",
+          "retrievedAt": "2026-12-06",
+          "type": "company-report",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "balance",
+          "url": "https://cdn.financialreports.eu/financialreports/media/filings/3934/2026/ER/3934_er_2026-06-16_defccf0e-fd6a-4729-ad6b-6f436bab9aa7.pdf#page=14",
+          "retrievedAt": "2026-12-06",
+          "type": "company-report",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "delaware",
+          "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward",
+          "retrievedAt": "2026-12-06",
+          "type": "vendor-case-study",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "ibm",
+          "url": "https://www.ibm.com/fr-fr/case-studies/colruyt",
+          "retrievedAt": "2026-12-06",
+          "type": "vendor-case-study",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "sopra",
+          "url": "https://www.soprasteria.be/newsroom/success-stories/details/helping-colruyt-group-bring-machine-learning-solutions-to-business",
+          "retrievedAt": "2026-12-06",
+          "type": "vendor-case-study",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "i8c",
+          "url": "https://i8c.be/cases/integration-api-journey/",
+          "retrievedAt": "2026-12-06",
+          "type": "vendor-case-study",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "toshiba",
+          "url": "https://news.toshiba.com/press-releases/press-release-details/2026/Colruyt-Group-Crosses-the-150-Store-Milestone-With-Rollout-of-Toshiba-ELERA-Self-Service-Store-Deployments/default.aspx",
+          "retrievedAt": "2026-12-06",
+          "type": "vendor-case-study",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "cart",
+          "url": "https://press.colruytgroup.com/colruyt-deploie-son-caddie-intelligent-dans-deux-magasins-supplementaires",
+          "retrievedAt": "2026-12-06",
+          "type": "company-publication",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "cfo",
+          "url": "https://press.colruytgroup.com/stefaan-vandamme-transmet-la-responsabilite-de-cfo-colruyt-group-a-michael-hamelryck",
+          "retrievedAt": "2026-12-06",
+          "type": "company-publication",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "tcs",
+          "url": "https://www.tcs.com/what-we-do/industries/retail/case-study/algorithmic-pricing-solution-boosting-colruyt-group-competitiveness",
+          "retrievedAt": "2026-12-06",
+          "type": "vendor-case-study",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "tealium",
+          "url": "https://tealium.com/resource/case-study/raising-the-bar-for-data-management-across-multi-brand-retail/",
+          "retrievedAt": "2026-12-06",
+          "type": "vendor-case-study",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "infoblox",
+          "url": "https://www.infoblox.com/resources/case-studies/colruyt-group/",
+          "retrievedAt": "2026-12-06",
+          "type": "vendor-case-study",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "stibo",
+          "url": "https://www.stibosystems.com/success-stories/colruyt-group",
+          "retrievedAt": "2026-12-06",
+          "type": "vendor-case-study",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "jobs",
+          "url": "https://jobs.colruytgroup.com/nl/vakgebieden/it-digital",
+          "retrievedAt": "2026-12-06",
+          "type": "company-publication",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "it",
+          "url": "https://www.colruytgroup.com/fr/a-propos/nos-activites-dappui/it/nos-activites/continuite-chez-it-du-software-au-hardware",
+          "retrievedAt": "2026-12-06",
+          "type": "company-publication",
+          "title": null,
+          "publisher": null,
+          "language": null,
+          "publishedAt": null,
+          "summary": null
+        },
+        {
+          "id": "job-business-architect",
+          "url": "https://jobs.colruytgroup.com/nl/vacatures/business-architect-1",
+          "retrievedAt": "2026-12-06",
+          "type": "company-publication",
+          "title": "Business Architect",
+          "publisher": "Colruyt Group",
+          "language": "nl",
+          "publishedAt": null,
+          "summary": "Colruyt advertises a role in Halle focused on aligning business processes and IT architecture."
+        },
+        {
+          "id": "job-bi-engineer",
+          "url": "https://jobs.colruytgroup.com/nl/vacatures/bi-engineer-0",
+          "retrievedAt": "2026-12-06",
+          "type": "company-publication",
+          "title": "BI Engineer",
+          "publisher": "Colruyt Group",
+          "language": "nl",
+          "publishedAt": null,
+          "summary": "Colruyt advertises a role in Halle supporting analytical data products and enterprise data warehouse development."
+        }
+      ],
+      "technologies": [
+        {
+          "id": "sap-s-4hana",
+          "name": "SAP S/4HANA",
+          "category": "ERP & manufacturing",
+          "scope": "Fine Food",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          }
+        },
+        {
+          "id": "sap-ibp",
+          "name": "SAP IBP",
+          "category": "ERP & manufacturing",
+          "scope": "Fine Food",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          }
+        },
+        {
+          "id": "sap-ewm",
+          "name": "SAP EWM",
+          "category": "ERP & manufacturing",
+          "scope": "Fine Food",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          }
+        },
+        {
+          "id": "sap-vim",
+          "name": "SAP VIM",
+          "category": "ERP & manufacturing",
+          "scope": "Fine Food",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          }
+        },
+        {
+          "id": "sap-digital-manufacturing",
+          "name": "SAP Digital Manufacturing",
+          "category": "ERP & manufacturing",
+          "scope": "Fine Food",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          }
+        },
+        {
+          "id": "ibm-z",
+          "name": "IBM Z",
+          "category": "Infrastructure",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["ibm"],
+          "evidence": {
+            "sourceIds": ["ibm"],
+            "url": "https://www.ibm.com/fr-fr/case-studies/colruyt"
+          }
+        },
+        {
+          "id": "ibm-ds8950f",
+          "name": "IBM DS8950F",
+          "category": "Infrastructure",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["ibm"],
+          "evidence": {
+            "sourceIds": ["ibm"],
+            "url": "https://www.ibm.com/fr-fr/case-studies/colruyt"
+          }
+        },
+        {
+          "id": "ibm-db2",
+          "name": "IBM Db2",
+          "category": "Infrastructure",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["ibm"],
+          "evidence": {
+            "sourceIds": ["ibm"],
+            "url": "https://www.ibm.com/fr-fr/case-studies/colruyt"
+          }
+        },
+        {
+          "id": "ibm-cics",
+          "name": "IBM CICS",
+          "category": "Infrastructure",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["ibm"],
+          "evidence": {
+            "sourceIds": ["ibm"],
+            "url": "https://www.ibm.com/fr-fr/case-studies/colruyt"
+          }
+        },
+        {
+          "id": "ibm-mq",
+          "name": "IBM MQ",
+          "category": "Infrastructure",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["ibm"],
+          "evidence": {
+            "sourceIds": ["ibm"],
+            "url": "https://www.ibm.com/fr-fr/case-studies/colruyt"
+          }
+        },
+        {
+          "id": "ibm-z-intellimagic-vision-for-z-os",
+          "name": "IBM Z IntelliMagic Vision for z/OS",
+          "category": "Infrastructure",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["ibm"],
+          "evidence": {
+            "sourceIds": ["ibm"],
+            "url": "https://www.ibm.com/fr-fr/case-studies/colruyt"
+          }
+        },
+        {
+          "id": "python",
+          "name": "Python",
+          "category": "Data & analytics",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["sopra"],
+          "evidence": {
+            "sourceIds": ["sopra"],
+            "url": "https://www.soprasteria.be/newsroom/success-stories/details/helping-colruyt-group-bring-machine-learning-solutions-to-business"
+          }
+        },
+        {
+          "id": "software-ag-webmethods-api-gateway",
+          "name": "Software AG webMethods API Gateway",
+          "category": "Integration",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["i8c"],
+          "evidence": {
+            "sourceIds": ["i8c"],
+            "url": "https://i8c.be/cases/integration-api-journey/"
+          }
+        },
+        {
+          "id": "toshiba-elera-self-service",
+          "name": "Toshiba ELERA Self Service",
+          "category": "Retail technology",
+          "scope": "Okay, Spar, Bio-Planet",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["toshiba"],
+          "evidence": {
+            "sourceIds": ["toshiba"],
+            "url": "https://news.toshiba.com/press-releases/press-release-details/2026/Colruyt-Group-Crosses-the-150-Store-Milestone-With-Rollout-of-Toshiba-ELERA-Self-Service-Store-Deployments/default.aspx"
+          }
+        },
+        {
+          "id": "tealium-iq",
+          "name": "Tealium iQ",
+          "category": "Digital analytics",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["tealium"],
+          "evidence": {
+            "sourceIds": ["tealium"],
+            "url": "https://tealium.com/resource/case-study/raising-the-bar-for-data-management-across-multi-brand-retail/"
+          }
+        },
+        {
+          "id": "infoblox-nios-ddi",
+          "name": "Infoblox NIOS DDI",
+          "category": "Network infrastructure",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["infoblox"],
+          "evidence": {
+            "sourceIds": ["infoblox"],
+            "url": "https://www.infoblox.com/resources/case-studies/colruyt-group/"
+          }
+        },
+        {
+          "id": "infoblox-netmri",
+          "name": "Infoblox NetMRI",
+          "category": "Network infrastructure",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["infoblox"],
+          "evidence": {
+            "sourceIds": ["infoblox"],
+            "url": "https://www.infoblox.com/resources/case-studies/colruyt-group/"
+          }
+        },
+        {
+          "id": "stibo-step",
+          "name": "Stibo STEP",
+          "category": "Master data management",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["stibo"],
+          "evidence": {
+            "sourceIds": ["stibo"],
+            "url": "https://www.stibosystems.com/success-stories/colruyt-group"
+          }
+        },
+        {
+          "id": "java",
+          "name": "Java",
+          "category": "Software engineering",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["jobs"],
+          "evidence": {
+            "sourceIds": ["jobs"],
+            "url": "https://jobs.colruytgroup.com/nl/vakgebieden/it-digital"
+          }
+        },
+        {
+          "id": "sql",
+          "name": "SQL",
+          "category": "Software engineering",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["jobs"],
+          "evidence": {
+            "sourceIds": ["jobs"],
+            "url": "https://jobs.colruytgroup.com/nl/vakgebieden/it-digital"
+          }
+        },
+        {
+          "id": "linux",
+          "name": "Linux",
+          "category": "Software engineering",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["jobs"],
+          "evidence": {
+            "sourceIds": ["jobs"],
+            "url": "https://jobs.colruytgroup.com/nl/vakgebieden/it-digital"
+          }
+        },
+        {
+          "id": "git",
+          "name": "Git",
+          "category": "Software engineering",
+          "scope": "group",
+          "status": "documented-use",
+          "currentUseConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["jobs"],
+          "evidence": {
+            "sourceIds": ["jobs"],
+            "url": "https://jobs.colruytgroup.com/nl/vakgebieden/it-digital"
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "id": "delaware",
+          "companyName": "delaware",
+          "type": "implementation-partner",
+          "service": "SAP FFOX transformation",
+          "scope": "Fine Food",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          },
+          "translations": {
+            "fr": {
+              "service": "Transformation SAP FFOX"
+            },
+            "nl": {
+              "service": "SAP FFOX-transformatie"
+            }
+          }
+        },
+        {
+          "id": "ibm",
+          "companyName": "IBM",
+          "type": "technology-vendor",
+          "service": "Mainframe and performance monitoring",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["ibm"],
+          "evidence": {
+            "sourceIds": ["ibm"],
+            "url": "https://www.ibm.com/fr-fr/case-studies/colruyt"
+          },
+          "translations": {
+            "fr": {
+              "service": "Mainframe et suivi des performances"
+            },
+            "nl": {
+              "service": "Mainframe en prestatiemonitoring"
+            }
+          }
+        },
+        {
+          "id": "sopra-steria",
+          "companyName": "Sopra Steria",
+          "type": "service-provider",
+          "service": "Data science migration",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["sopra"],
+          "evidence": {
+            "sourceIds": ["sopra"],
+            "url": "https://www.soprasteria.be/newsroom/success-stories/details/helping-colruyt-group-bring-machine-learning-solutions-to-business"
+          },
+          "translations": {
+            "fr": {
+              "service": "Migration data science"
+            },
+            "nl": {
+              "service": "Data science-migratie"
+            }
+          }
+        },
+        {
+          "id": "i8c",
+          "companyName": "i8c",
+          "type": "implementation-partner",
+          "service": "API gateway rollout",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["i8c"],
+          "evidence": {
+            "sourceIds": ["i8c"],
+            "url": "https://i8c.be/cases/integration-api-journey/"
+          },
+          "translations": {
+            "fr": {
+              "service": "Déploiement de la passerelle API"
+            },
+            "nl": {
+              "service": "Uitrol van API-gateway"
+            }
+          }
+        },
+        {
+          "id": "archers",
+          "companyName": "Archers",
+          "type": "implementation-partner",
+          "service": "API adoption and maturity model",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["i8c"],
+          "evidence": {
+            "sourceIds": ["i8c"],
+            "url": "https://i8c.be/cases/integration-api-journey/"
+          },
+          "translations": {
+            "fr": {
+              "service": "Adoption des API et modèle de maturité"
+            },
+            "nl": {
+              "service": "API-adoptie en maturiteitsmodel"
+            }
+          }
+        },
+        {
+          "id": "toshiba-global-commerce-solutions",
+          "companyName": "Toshiba Global Commerce Solutions",
+          "type": "technology-vendor",
+          "service": "Self-checkout rollout",
+          "scope": "Okay, Spar, Bio-Planet",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["toshiba"],
+          "evidence": {
+            "sourceIds": ["toshiba"],
+            "url": "https://news.toshiba.com/press-releases/press-release-details/2026/Colruyt-Group-Crosses-the-150-Store-Milestone-With-Rollout-of-Toshiba-ELERA-Self-Service-Store-Deployments/default.aspx"
+          },
+          "translations": {
+            "fr": {
+              "service": "Déploiement des caisses automatiques"
+            },
+            "nl": {
+              "service": "Uitrol van zelfscankassa’s"
+            }
+          }
+        },
+        {
+          "id": "expresso",
+          "companyName": "EXPRESSO",
+          "type": "innovation-partner",
+          "service": "Smart Cart mechatronics",
+          "scope": "Colruyt retail",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["cart"],
+          "evidence": {
+            "sourceIds": ["cart"],
+            "url": "https://press.colruytgroup.com/colruyt-deploie-son-caddie-intelligent-dans-deux-magasins-supplementaires"
+          },
+          "translations": {
+            "fr": {
+              "service": "Mécatronique Smart Cart"
+            },
+            "nl": {
+              "service": "Smart Cart-mechatronica"
+            }
+          }
+        },
+        {
+          "id": "superellipse",
+          "companyName": "Superellipse",
+          "type": "innovation-partner",
+          "service": "Smart Cart hardware and UX design",
+          "scope": "Colruyt retail",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["cart"],
+          "evidence": {
+            "sourceIds": ["cart"],
+            "url": "https://press.colruytgroup.com/colruyt-deploie-son-caddie-intelligent-dans-deux-magasins-supplementaires"
+          },
+          "translations": {
+            "fr": {
+              "service": "Conception matérielle et UX Smart Cart"
+            },
+            "nl": {
+              "service": "Smart Cart-hardware- en UX-ontwerp"
+            }
+          }
+        },
+        {
+          "id": "vlaio",
+          "companyName": "VLAIO",
+          "type": "public-support-organization",
+          "service": "Innovation support",
+          "scope": "Colruyt retail",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["cart"],
+          "evidence": {
+            "sourceIds": ["cart"],
+            "url": "https://press.colruytgroup.com/colruyt-deploie-son-caddie-intelligent-dans-deux-magasins-supplementaires"
+          },
+          "translations": {
+            "fr": {
+              "service": "Soutien à l’innovation"
+            },
+            "nl": {
+              "service": "Innovatiesteun"
+            }
+          }
+        },
+        {
+          "id": "tata-consultancy-services",
+          "companyName": "Tata Consultancy Services",
+          "type": "service-provider",
+          "service": "Pricing engine and warehouse management",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["tcs"],
+          "evidence": {
+            "sourceIds": ["tcs"],
+            "url": "https://www.tcs.com/what-we-do/industries/retail/case-study/algorithmic-pricing-solution-boosting-colruyt-group-competitiveness"
+          },
+          "translations": {
+            "fr": {
+              "service": "Moteur de tarification et gestion des entrepôts"
+            },
+            "nl": {
+              "service": "Prijsengine en magazijnbeheer"
+            }
+          }
+        },
+        {
+          "id": "multiminds",
+          "companyName": "MultiMinds",
+          "type": "implementation-partner",
+          "service": "Tag management",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["tealium"],
+          "evidence": {
+            "sourceIds": ["tealium"],
+            "url": "https://tealium.com/resource/case-study/raising-the-bar-for-data-management-across-multi-brand-retail/"
+          },
+          "translations": {
+            "fr": {
+              "service": "Gestion des balises"
+            },
+            "nl": {
+              "service": "Tagbeheer"
+            }
+          }
+        },
+        {
+          "id": "tealium",
+          "companyName": "Tealium",
+          "type": "technology-vendor",
+          "service": "Tealium iQ",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["tealium"],
+          "evidence": {
+            "sourceIds": ["tealium"],
+            "url": "https://tealium.com/resource/case-study/raising-the-bar-for-data-management-across-multi-brand-retail/"
+          },
+          "translations": {
+            "fr": {
+              "service": "Tealium iQ"
+            },
+            "nl": {
+              "service": "Tealium iQ"
+            }
+          }
+        },
+        {
+          "id": "infoblox",
+          "companyName": "Infoblox",
+          "type": "technology-vendor",
+          "service": "Network management",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["infoblox"],
+          "evidence": {
+            "sourceIds": ["infoblox"],
+            "url": "https://www.infoblox.com/resources/case-studies/colruyt-group/"
+          },
+          "translations": {
+            "fr": {
+              "service": "Gestion réseau"
+            },
+            "nl": {
+              "service": "Netwerkbeheer"
+            }
+          }
+        },
+        {
+          "id": "securelink",
+          "companyName": "SecureLink",
+          "type": "implementation-partner",
+          "service": "Historical network implementation support",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["infoblox"],
+          "evidence": {
+            "sourceIds": ["infoblox"],
+            "url": "https://www.infoblox.com/resources/case-studies/colruyt-group/"
+          },
+          "translations": {
+            "fr": {
+              "service": "Accompagnement historique de l’implémentation réseau"
+            },
+            "nl": {
+              "service": "Historische ondersteuning bij netwerkimplementatie"
+            }
+          }
+        },
+        {
+          "id": "stibo-systems",
+          "companyName": "Stibo Systems",
+          "type": "technology-vendor",
+          "service": "Product information management",
+          "scope": "group",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["stibo"],
+          "evidence": {
+            "sourceIds": ["stibo"],
+            "url": "https://www.stibosystems.com/success-stories/colruyt-group"
+          },
+          "translations": {
+            "fr": {
+              "service": "Gestion des informations produits"
+            },
+            "nl": {
+              "service": "Productinformatiebeheer"
+            }
+          }
+        },
+        {
+          "id": "sap",
+          "companyName": "SAP",
+          "type": "technology-vendor",
+          "service": "ERP and manufacturing software",
+          "scope": "Fine Food",
+          "status": "documented-relationship",
+          "activeContractConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          },
+          "translations": {
+            "fr": {
+              "service": "Logiciels ERP et de production"
+            },
+            "nl": {
+              "service": "ERP- en productiesoftware"
+            }
+          }
+        }
+      ],
+      "contracts": [
+        {
+          "id": "delaware-engagement",
+          "supplierName": "delaware",
+          "title": "FFOX SAP implementation",
+          "recordType": "documented-engagement",
+          "contractVerified": false,
+          "amount": null,
+          "currency": null,
+          "startDate": null,
+          "endDate": null,
+          "renewalDate": null,
+          "status": "unknown",
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          },
+          "translations": {
+            "fr": {
+              "title": "Implémentation SAP FFOX"
+            },
+            "nl": {
+              "title": "SAP FFOX-implementatie"
+            }
+          }
+        },
+        {
+          "id": "toshiba-engagement",
+          "supplierName": "Toshiba Global Commerce Solutions",
+          "title": "ELERA self-checkout rollout",
+          "recordType": "documented-engagement",
+          "contractVerified": false,
+          "amount": null,
+          "currency": null,
+          "startDate": null,
+          "endDate": null,
+          "renewalDate": null,
+          "status": "unknown",
+          "dataStatus": "verified",
+          "sourceIds": ["toshiba"],
+          "evidence": {
+            "sourceIds": ["toshiba"],
+            "url": "https://news.toshiba.com/press-releases/press-release-details/2026/Colruyt-Group-Crosses-the-150-Store-Milestone-With-Rollout-of-Toshiba-ELERA-Self-Service-Store-Deployments/default.aspx"
+          },
+          "translations": {
+            "fr": {
+              "title": "Déploiement des caisses ELERA"
+            },
+            "nl": {
+              "title": "Uitrol van ELERA-zelfscankassa’s"
+            }
+          }
+        },
+        {
+          "id": "ibm-engagement",
+          "supplierName": "IBM",
+          "title": "IntelliMagic selection following RFI",
+          "recordType": "documented-engagement",
+          "contractVerified": false,
+          "amount": null,
+          "currency": null,
+          "startDate": null,
+          "endDate": null,
+          "renewalDate": null,
+          "status": "unknown",
+          "dataStatus": "verified",
+          "sourceIds": ["ibm"],
+          "evidence": {
+            "sourceIds": ["ibm"],
+            "url": "https://www.ibm.com/fr-fr/case-studies/colruyt"
+          },
+          "translations": {
+            "fr": {
+              "title": "Sélection IntelliMagic après demande d’information"
+            },
+            "nl": {
+              "title": "Selectie van IntelliMagic na informatieaanvraag"
+            }
+          }
+        },
+        {
+          "id": "sopra-engagement",
+          "supplierName": "Sopra Steria",
+          "title": "SAS to Python migration",
+          "recordType": "documented-engagement",
+          "contractVerified": false,
+          "amount": null,
+          "currency": null,
+          "startDate": null,
+          "endDate": null,
+          "renewalDate": null,
+          "status": "unknown",
+          "dataStatus": "verified",
+          "sourceIds": ["sopra"],
+          "evidence": {
+            "sourceIds": ["sopra"],
+            "url": "https://www.soprasteria.be/newsroom/success-stories/details/helping-colruyt-group-bring-machine-learning-solutions-to-business"
+          },
+          "translations": {
+            "fr": {
+              "title": "Migration SAS vers Python"
+            },
+            "nl": {
+              "title": "Migratie van SAS naar Python"
+            }
+          }
+        },
+        {
+          "id": "i8c-engagement",
+          "supplierName": "i8c",
+          "title": "API gateway implementation",
+          "recordType": "documented-engagement",
+          "contractVerified": false,
+          "amount": null,
+          "currency": null,
+          "startDate": null,
+          "endDate": null,
+          "renewalDate": null,
+          "status": "unknown",
+          "dataStatus": "verified",
+          "sourceIds": ["i8c"],
+          "evidence": {
+            "sourceIds": ["i8c"],
+            "url": "https://i8c.be/cases/integration-api-journey/"
+          },
+          "translations": {
+            "fr": {
+              "title": "Implémentation de la passerelle API"
+            },
+            "nl": {
+              "title": "Implementatie van API-gateway"
+            }
+          }
+        },
+        {
+          "id": "tcs-engagement",
+          "supplierName": "Tata Consultancy Services",
+          "title": "Next-generation pricing engine",
+          "recordType": "documented-engagement",
+          "contractVerified": false,
+          "amount": null,
+          "currency": null,
+          "startDate": null,
+          "endDate": null,
+          "renewalDate": null,
+          "status": "unknown",
+          "dataStatus": "verified",
+          "sourceIds": ["tcs"],
+          "evidence": {
+            "sourceIds": ["tcs"],
+            "url": "https://www.tcs.com/what-we-do/industries/retail/case-study/algorithmic-pricing-solution-boosting-colruyt-group-competitiveness"
+          },
+          "translations": {
+            "fr": {
+              "title": "Moteur de tarification nouvelle génération"
+            },
+            "nl": {
+              "title": "Prijsengine van de volgende generatie"
+            }
+          }
+        }
+      ],
+      "people": [
+        {
+          "id": "stefan-goethaert",
+          "name": "Stefan Goethaert",
+          "role": "CEO",
+          "scope": "group",
+          "roleEvidenceDate": "2026-03-31",
+          "currentRoleConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["overview"],
+          "evidence": {
+            "sourceIds": ["overview"],
+            "url": "https://www.colruytgroup.com/fr/investor-relations/apercu-du-rapport-annuel"
+          },
+          "linkedinUrl": null,
+          "lastVerifiedAt": null,
+          "translations": {
+            "fr": {
+              "role": "Directeur général"
+            },
+            "nl": {
+              "role": "Algemeen directeur"
+            }
+          }
+        },
+        {
+          "id": "jef-colruyt",
+          "name": "Jef Colruyt",
+          "role": "Chairman",
+          "scope": "group",
+          "roleEvidenceDate": "2026-03-31",
+          "currentRoleConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["overview"],
+          "evidence": {
+            "sourceIds": ["overview"],
+            "url": "https://www.colruytgroup.com/fr/investor-relations/apercu-du-rapport-annuel"
+          },
+          "linkedinUrl": null,
+          "lastVerifiedAt": null,
+          "translations": {
+            "fr": {
+              "role": "Président"
+            },
+            "nl": {
+              "role": "Voorzitter"
+            }
+          }
+        },
+        {
+          "id": "michael-hamelryck",
+          "name": "Michael Hamelryck",
+          "role": "CFO",
+          "scope": "group",
+          "roleEvidenceDate": "2026-08-01",
+          "currentRoleConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["cfo"],
+          "evidence": {
+            "sourceIds": ["cfo"],
+            "url": "https://press.colruytgroup.com/stefaan-vandamme-transmet-la-responsabilite-de-cfo-colruyt-group-a-michael-hamelryck"
+          },
+          "linkedinUrl": null,
+          "lastVerifiedAt": null,
+          "translations": {
+            "fr": {
+              "role": "Directeur financier"
+            },
+            "nl": {
+              "role": "Financieel directeur"
+            }
+          }
+        },
+        {
+          "id": "gunther-uyttenhove",
+          "name": "Gunther Uyttenhove",
+          "role": "Director Fine Food & Farming",
+          "scope": "Fine Food",
+          "roleEvidenceDate": "2026-05-12",
+          "currentRoleConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["delaware"],
+          "evidence": {
+            "sourceIds": ["delaware"],
+            "url": "https://www.delaware.pro/fr-be/stories/recipe-for-reliability-inside-colruyt-group-fine-foods-leap-forward"
+          },
+          "linkedinUrl": null,
+          "lastVerifiedAt": null,
+          "translations": {
+            "fr": {
+              "role": "Directeur Fine Food & Farming"
+            },
+            "nl": {
+              "role": "Directeur Fine Food & Farming"
+            }
+          }
+        },
+        {
+          "id": "geert-elen",
+          "name": "Geert Elen",
+          "role": "Head of Innovation",
+          "scope": "group",
+          "roleEvidenceDate": "2026-03-17",
+          "currentRoleConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["cart"],
+          "evidence": {
+            "sourceIds": ["cart"],
+            "url": "https://press.colruytgroup.com/colruyt-deploie-son-caddie-intelligent-dans-deux-magasins-supplementaires"
+          },
+          "linkedinUrl": null,
+          "lastVerifiedAt": null,
+          "translations": {
+            "fr": {
+              "role": "Responsable de l’innovation"
+            },
+            "nl": {
+              "role": "Hoofd innovatie"
+            }
+          }
+        },
+        {
+          "id": "pieter-rogge",
+          "name": "Pieter Rogge",
+          "role": "Mainframe platform system engineer",
+          "scope": "group",
+          "roleEvidenceDate": null,
+          "currentRoleConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["ibm"],
+          "evidence": {
+            "sourceIds": ["ibm"],
+            "url": "https://www.ibm.com/fr-fr/case-studies/colruyt"
+          },
+          "linkedinUrl": null,
+          "lastVerifiedAt": null,
+          "translations": {
+            "fr": {
+              "role": "Ingénieur systèmes mainframe"
+            },
+            "nl": {
+              "role": "Mainframe-systeemingenieur"
+            }
+          }
+        },
+        {
+          "id": "wim-pletinckx",
+          "name": "Wim Pletinckx",
+          "role": "Head of IAAS",
+          "scope": "group",
+          "roleEvidenceDate": null,
+          "currentRoleConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["it"],
+          "evidence": {
+            "sourceIds": ["it"],
+            "url": "https://www.colruytgroup.com/fr/a-propos/nos-activites-dappui/it/nos-activites/continuite-chez-it-du-software-au-hardware"
+          },
+          "linkedinUrl": null,
+          "lastVerifiedAt": null,
+          "translations": {
+            "fr": {
+              "role": "Responsable IAAS"
+            },
+            "nl": {
+              "role": "Hoofd IAAS"
+            }
+          }
+        },
+        {
+          "id": "marc-claes",
+          "name": "Marc Claes",
+          "role": "IT division manager, internal departments",
+          "scope": "group",
+          "roleEvidenceDate": null,
+          "currentRoleConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["it"],
+          "evidence": {
+            "sourceIds": ["it"],
+            "url": "https://www.colruytgroup.com/fr/a-propos/nos-activites-dappui/it/nos-activites/continuite-chez-it-du-software-au-hardware"
+          },
+          "linkedinUrl": null,
+          "lastVerifiedAt": null,
+          "translations": {
+            "fr": {
+              "role": "Responsable de division IT, départements internes"
+            },
+            "nl": {
+              "role": "IT-divisiemanager, interne afdelingen"
+            }
+          }
+        },
+        {
+          "id": "devid-dekegel",
+          "name": "Devid Dekegel",
+          "role": "Head of Digital Analytics",
+          "scope": "group",
+          "roleEvidenceDate": null,
+          "currentRoleConfirmed": false,
+          "dataStatus": "verified",
+          "sourceIds": ["tealium"],
+          "evidence": {
+            "sourceIds": ["tealium"],
+            "url": "https://tealium.com/resource/case-study/raising-the-bar-for-data-management-across-multi-brand-retail/"
+          },
+          "linkedinUrl": null,
+          "lastVerifiedAt": null,
+          "translations": {
+            "fr": {
+              "role": "Responsable Digital Analytics"
+            },
+            "nl": {
+              "role": "Hoofd Digital Analytics"
+            }
+          }
+        }
+      ],
+      "researchNotes": [
+        "Verified means supported by cited public material, not independently audited. Vendor claims are attributed.",
+        "Historical technologies and roles are not confirmed current.",
+        "No signed contracts, amounts or renewal dates verified.",
+        "Preliminary financial health methodology; not calibrated, 85% weighted coverage.",
+        "Main dynamic content localized in FR/NL; static labels and methodology tooltips belong in i18next. Source metadata and LinkedIn URLs not independently reverified."
+      ]
+    }
+  ]
+}

@@ -13,5 +13,10 @@ export default defineConfig([
       },
     },
   },
-  globalIgnores([".next/**", "out/**", "node_modules/**"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "node_modules/**",
+    ".chrome-solar-check/**",
+  ]),
 ]);

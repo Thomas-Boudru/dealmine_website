@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Search, Building2, Network, Zap, Radar } from "lucide-react";
+import companyProfileData from "../../data/demo/companyProfiles.json";
+import CompanyDemo from "./company/CompanyDemo";
 import SearchDemo from "./search/SearchDemo";
 import styles from "../../styles/demo/DemoFrame.module.css";
 
@@ -37,12 +39,29 @@ export default function DemoFrame() {
   const { t } = useTranslation();
 
   const [activeTab, setActiveTab] = useState("search");
+  const [selectedCompanyId, setSelectedCompanyId] = useState(
+    companyProfileData.defaultCompanyId,
+  );
 
   const tabsRef = useRef(null);
 
   const currentTab = TABS.find((tab) => tab.id === activeTab);
 
   const ActiveIcon = currentTab.icon;
+  const availableCompanyIds = companyProfileData.profiles.flatMap(
+    (profile) => profile.searchResultIds || [],
+  );
+
+  function handleViewCompany(searchResultId) {
+    const profile = companyProfileData.profiles.find((item) =>
+      item.searchResultIds?.includes(searchResultId),
+    );
+
+    if (!profile) return;
+
+    setSelectedCompanyId(profile.id);
+    setActiveTab("company");
+  }
 
   function handleTabChange(tabId, event) {
     setActiveTab(tabId);
@@ -107,9 +126,30 @@ export default function DemoFrame() {
         role="region"
         aria-label={t(currentTab.label)}
       >
-        {activeTab === "search" ? (
-          <SearchDemo />
-        ) : (
+        <div
+          className={`${styles.demoScreen} ${
+            activeTab !== "search" ? styles.hiddenScreen : ""
+          }`}
+          aria-hidden={activeTab !== "search"}
+        >
+          <SearchDemo
+            onViewCompany={handleViewCompany}
+            availableCompanyIds={availableCompanyIds}
+          />
+        </div>
+
+        <div
+          className={`${styles.demoScreen} ${
+            activeTab !== "company" ? styles.hiddenScreen : ""
+          }`}
+          aria-hidden={activeTab !== "company"}
+        >
+          <CompanyDemo
+            companyId={selectedCompanyId}
+          />
+        </div>
+
+        {activeTab !== "search" && activeTab !== "company" && (
           <div className={styles.placeholder}>
             <div className={styles.placeholderIcon}>
               <ActiveIcon size={28} strokeWidth={1.5} />

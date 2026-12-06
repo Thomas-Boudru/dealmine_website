@@ -82,6 +82,12 @@
   border-color: #999999;
 }
 
+.searchForm input:focus-visible {
+  outline: 0;
+  outline-offset: 0;
+  box-shadow: none;
+}
+
 .searchButton {
   display: flex;
   align-items: center;
@@ -695,9 +701,8 @@
   }
 
   .searchForm {
-    position: relative;
-    align-items: flex-start;
-    flex-wrap: wrap;
+    align-items: center;
+    flex-wrap: nowrap;
     gap: 10px;
 
     margin-top: 26px;
@@ -705,16 +710,19 @@
   }
 
   .searchInput {
-    flex-basis: calc(100% - 35px);
+    flex: 1 1 auto;
+    min-width: 0;
     padding: 2px 0;
     font-size: 12px;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .searchButton {
+    flex: 0 0 auto;
     width: 36px;
     height: 36px;
-    margin-left: auto;
+    margin-left: 0;
   }
 
   .examples {

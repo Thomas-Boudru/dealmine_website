@@ -2,12 +2,23 @@ import Image from "next/image";
 
 import styles from "../../../styles/demo/SearchResults.module.css";
 
-export default function CompanyLogo({ result, size = "list" }) {
+export default function CompanyLogo({ result, size = "list", alt = "" }) {
   const isDetail = size === "detail";
-  const dimension = isDetail ? 80 : 56;
+  const isProfile = size === "profile";
+  const isCompact = size === "compact";
+  const isPanel = size === "panel";
+  const dimension = isCompact || isPanel ? (isCompact ? 40 : 64) : isProfile || isDetail ? 80 : 56;
   const logoScale = Number.isFinite(result.logoScale) ? result.logoScale : 1;
   const className = `${styles.companyLogo} ${
-    isDetail ? styles.companyLogoDetail : styles.companyLogoList
+    isProfile
+      ? styles.companyLogoProfile
+      : isPanel
+        ? styles.companyLogoPanel
+        : isCompact
+          ? styles.companyLogoCompact
+          : isDetail
+            ? styles.companyLogoDetail
+            : styles.companyLogoList
   } ${!result.logo ? styles.companyLogoFallback : ""}`;
 
   if (result.logo) {
@@ -21,7 +32,7 @@ export default function CompanyLogo({ result, size = "list" }) {
       >
         <Image
           src={result.logo}
-          alt=""
+          alt={alt}
           width={dimension}
           height={dimension}
           unoptimized

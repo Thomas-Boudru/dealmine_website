@@ -1,0 +1,91 @@
+.relationshipList {
+  padding-top: 13px;
+}
+
+.relationshipRow {
+  grid-template-columns: 44px minmax(0, 1fr) minmax(112px, 22%) 18px;
+}
+
+.relationshipMeta {
+  display: block;
+  min-width: 0;
+  color: #555555;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.relationshipMeta > span,
+.relationshipMeta time {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.relationshipMeta time {
+  margin-top: 2px;
+  color: #777777;
+}
+
+.technologyTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.technologyTags button {
+  padding: 6px 9px;
+  color: #333333;
+  background: #f1f1f1;
+  border: 0;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.technologyTags button:hover {
+  background: #e7e7e7;
+}
+
+.engagementMeta {
+  display: block;
+  margin-top: 2px;
+  color: #777777;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.relatedEngagementButton {
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.relatedEngagementButton:hover {
+  background: #f8f8f8;
+}
+
+@media (max-width: 768px) {
+  .relationshipRow {
+    grid-template-columns: 44px minmax(0, 1fr) minmax(90px, 24%) 18px;
+  }
+}
+
+@media (max-width: 440px) {
+  .relationshipRow {
+    grid-template-columns: 44px minmax(0, 1fr) 18px;
+  }
+
+  .relationshipMeta {
+    grid-column: 2;
+  }
+
+  .relationshipMeta time {
+    display: none;
+  }
+}

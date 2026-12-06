@@ -1,0 +1,670 @@
+.financials {
+  min-width: 0;
+  color: #171717;
+}
+
+.financials h3 {
+  color: #151515;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.primaryRow {
+  display: grid;
+  grid-template-columns: minmax(0, 60%) minmax(300px, 40%);
+  padding: 24px 0 28px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.evolutionSection {
+  min-width: 0;
+  padding: 0 30px 0 4px;
+}
+
+.evolutionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.metricSelector {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 72%;
+  padding: 3px;
+  overflow-x: auto;
+  background: #f7f7f7;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  scrollbar-width: none;
+}
+
+.metricSelector::-webkit-scrollbar {
+  display: none;
+}
+
+.metricSelector button {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  color: #555555;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.metricSelector button:hover {
+  color: #171717;
+}
+
+.metricSelector button[aria-pressed="true"] {
+  color: #171717;
+  background: #eee2d1;
+  font-weight: 650;
+}
+
+.metricSelectLabel {
+  display: none;
+}
+
+.currentMetric {
+  margin-top: 20px;
+}
+
+.currentMetric > p {
+  color: #666666;
+  font-size: 12px;
+}
+
+.currentMetric > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.currentMetric strong {
+  font-family: var(--font-heading);
+  font-size: clamp(29px, 3.2vw, 40px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.currentMetric > div > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  color: #287348;
+  background: #eaf5ed;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.currentMetric > div > span[data-change-tone="negative"] {
+  color: #a4504b;
+  background: #faecea;
+}
+
+.chartWrapper {
+  margin-top: 25px;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  height: 205px;
+}
+
+.yAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 158px;
+  margin-top: 22px;
+  padding-right: 9px;
+  color: #777777;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot {
+  position: relative;
+  height: 158px;
+  margin-top: 22px;
+  min-width: 0;
+}
+
+.gridLines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gridLines > span:not(.zeroLine) {
+  width: 100%;
+  border-top: 1px solid #eeeeee;
+}
+
+.zeroLine {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px solid #cfcfcf;
+}
+
+.barGrid {
+  --chart-columns: 5;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--chart-columns), minmax(28px, 1fr));
+  gap: clamp(8px, 2vw, 28px);
+  padding: 0 12px;
+}
+
+.barColumn {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+}
+
+.tooltipTrigger {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+.barTrigger {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
+.bar {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: block;
+  min-height: 2px;
+  background: #e5e5e5;
+  border-radius: 5px 5px 0 0;
+  transition: filter var(--transition-fast);
+}
+
+.barTrigger:hover .bar,
+.barTrigger:focus-visible .bar {
+  filter: brightness(0.96);
+}
+
+.latestBar {
+  background: #e8d4b8;
+}
+
+.barValue,
+.missingBar {
+  position: absolute;
+  right: -8px;
+  left: -8px;
+  color: #303030;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.missingBar {
+  color: #999999;
+  font-size: 14px;
+}
+
+.periodLabel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -6px;
+  left: -6px;
+  color: #555555;
+  font-size: 9px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.chartUnit,
+.comparabilityNote {
+  color: #777777;
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+.chartUnit {
+  margin: 3px 0 0 46px;
+}
+
+.comparabilityNote {
+  margin: 9px 0 0 46px;
+  font-style: italic;
+}
+
+.healthSection {
+  min-width: 0;
+  padding-left: 30px;
+  border-left: 1px solid #e8e8e8;
+  --health-color: #aaaaaa;
+  --health-label-color: #777777;
+  --health-soft: #f2f2f2;
+}
+
+.healthSection[data-health-tone="excellent"],
+.healthComponent[data-health-tone="excellent"] {
+  --health-color: #237a48;
+  --health-label-color: #1e663d;
+  --health-soft: #e5f3e9;
+}
+
+.healthSection[data-health-tone="strong"],
+.healthComponent[data-health-tone="strong"] {
+  --health-color: #55965d;
+  --health-label-color: #3f7546;
+  --health-soft: #eaf4e8;
+}
+
+.healthSection[data-health-tone="moderate"],
+.healthComponent[data-health-tone="moderate"] {
+  --health-color: #4b9868;
+  --health-label-color: #287348;
+  --health-soft: #eaf4ed;
+}
+
+.healthSection[data-health-tone="weak"],
+.healthComponent[data-health-tone="weak"] {
+  --health-color: #d48b42;
+  --health-label-color: #995d28;
+  --health-soft: #fcf0e3;
+}
+
+.healthSection[data-health-tone="critical"],
+.healthComponent[data-health-tone="critical"] {
+  --health-color: #c35c5c;
+  --health-label-color: #9d4242;
+  --health-soft: #fbeaea;
+}
+
+.healthSummary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 11px;
+  margin-top: 22px;
+}
+
+.healthSummary strong {
+  color: var(--health-color);
+  font-family: var(--font-heading);
+  font-size: 42px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.healthSummary > span {
+  color: #555555;
+  font-size: 18px;
+}
+
+.healthSummary em {
+  margin-left: 5px;
+  padding: 6px 10px;
+  color: var(--health-label-color);
+  background: var(--health-soft);
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 650;
+}
+
+.healthMeta {
+  margin-top: 12px;
+  color: #666666;
+  font-size: 10.5px;
+}
+
+.healthComponents {
+  margin-top: 24px;
+}
+
+.healthComponent {
+  display: grid;
+  grid-template-columns: minmax(128px, 1fr) minmax(70px, 1.2fr) 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eeeeee;
+  --health-color: #aaaaaa;
+  --health-label-color: #777777;
+}
+
+.indicatorLabel {
+  color: #333333;
+  font-size: 10.5px;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.indicatorLabel:hover,
+.indicatorLabel:focus-visible {
+  color: #111111;
+  text-decoration-color: #999999;
+}
+
+.healthTrack {
+  height: 6px;
+  overflow: hidden;
+  background: #ececec;
+  border-radius: 999px;
+}
+
+.healthTrack > span {
+  display: block;
+  height: 100%;
+  background: var(--health-color);
+  border-radius: inherit;
+}
+
+.componentScore {
+  color: #444444;
+  font-size: 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.methodologyButton {
+  margin-top: 15px;
+  color: #555555;
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #bcbcbc;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.financialTooltip {
+  position: fixed;
+  z-index: 10000;
+  width: min(310px, calc(100vw - 24px));
+  padding: 12px 13px;
+  color: #333333;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  box-shadow: 0 7px 24px rgba(0, 0, 0, 0.11);
+  font-family: var(--font-body);
+  pointer-events: none;
+}
+
+.financialTooltip strong {
+  color: #171717;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.financialTooltip p {
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.tooltipFormula {
+  color: #666666;
+  font-style: italic;
+}
+
+.ratiosSection {
+  padding: 24px 4px 20px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.ratioColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 44px;
+  margin-top: 14px;
+}
+
+.ratioList {
+  margin: 0;
+}
+
+.ratioList + .ratioList {
+  padding-left: 44px;
+  border-left: 1px solid #e8e8e8;
+}
+
+.ratioList > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 40px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.ratioList > div:last-child {
+  border-bottom: 0;
+}
+
+.ratioList dt,
+.ratioList dd {
+  margin: 0;
+}
+
+.ratioList dd {
+  color: #171717;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sourceFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 4px 6px;
+  color: #777777;
+  font-size: 9.5px;
+}
+
+.sourceFooter > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sourceFooter a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 9px;
+  color: #555555;
+  text-decoration: underline;
+  text-decoration-color: #bcbcbc;
+  text-underline-offset: 3px;
+}
+
+.sourceFooter em {
+  font-style: italic;
+  text-align: right;
+}
+
+.financials button:focus-visible,
+.financials a:focus-visible,
+.financials select:focus-visible {
+  outline: 2px solid #777777;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .primaryRow {
+    grid-template-columns: minmax(0, 58%) minmax(280px, 42%);
+  }
+
+  .evolutionSection {
+    padding-right: 20px;
+  }
+
+  .healthSection {
+    padding-left: 20px;
+  }
+
+  .evolutionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .metricSelector {
+    max-width: 100%;
+  }
+
+  .healthComponent {
+    grid-template-columns: minmax(112px, 1fr) minmax(56px, 0.8fr) 45px;
+    gap: 9px;
+  }
+
+  .ratioColumns {
+    gap: 0 28px;
+  }
+
+  .ratioList + .ratioList {
+    padding-left: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .primaryRow {
+    grid-template-columns: 1fr;
+    padding-top: 20px;
+  }
+
+  .evolutionSection {
+    padding: 0 0 24px;
+  }
+
+  .healthSection {
+    padding: 24px 0 0;
+    border-top: 1px solid #e8e8e8;
+    border-left: 0;
+  }
+
+  .metricSelector {
+    width: 100%;
+  }
+
+  .chart {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .chartUnit,
+  .comparabilityNote {
+    margin-left: 40px;
+  }
+
+  .barGrid {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+
+  .barValue,
+  .periodLabel {
+    font-size: 8.5px;
+  }
+
+  .ratioColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .ratioList + .ratioList {
+    padding-left: 0;
+    border-top: 1px solid #e8e8e8;
+    border-left: 0;
+  }
+
+  .sourceFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sourceFooter em {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .metricSelector {
+    display: none;
+  }
+
+  .metricSelectLabel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    color: #666666;
+    font-size: 10px;
+  }
+
+  .metricSelectLabel select {
+    min-width: 150px;
+    padding: 8px 30px 8px 10px;
+    color: #222222;
+    background: #f7f7f7;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+  .currentMetric strong {
+    font-size: 30px;
+  }
+
+  .healthComponent {
+    grid-template-columns: minmax(116px, 1fr) minmax(54px, 0.7fr) 45px;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}
