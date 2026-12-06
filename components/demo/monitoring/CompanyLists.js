@@ -9,6 +9,7 @@ import {
 } from "../../../lib/monitoring";
 import { normalizeSearchValue } from "../../../lib/companyTechnologies";
 import CompanyLogo from "../search/CompanyLogo";
+import CompanySelector from "./CompanySelector";
 
 import styles from "../../../styles/demo/MonitoringDemo.module.css";
 
@@ -97,7 +98,7 @@ export default function CompanyLists({
               <span className={styles.rowCopy}><strong>{getLocalizedMonitoringValue(list, "name", language)}</strong><small>{t(list.companyIds.length === 1 ? "{{count}} company" : "{{count}} companies", { count: list.companyIds.length })}</small></span>
               <span className={styles.rowAside}>
                 <CompanyLogoPreview companies={list.companyIds.map((id) => companies.find((company) => company.id === id)).filter(Boolean)} constrained={Boolean(selected)} />
-                {unreadCounts[list.id] > 0 && <span className={styles.newCount}>{t(unreadCounts[list.id] === 1 ? "{{count}} new update" : "{{count}} new updates", { count: unreadCounts[list.id] })}</span>}
+                <span className={styles.updateCountSlot}>{unreadCounts[list.id] > 0 && <span className={styles.newCount}>{t(unreadCounts[list.id] === 1 ? "{{count}} new update" : "{{count}} new updates", { count: unreadCounts[list.id] })}</span>}</span>
               </span>
               <ChevronRight size={16} aria-hidden="true" />
             </button>
@@ -164,9 +165,27 @@ function CompanyLogoPreview({ companies, constrained }) {
 
 function AddCompanies({ companies, list, onToggleMembership, onDone }) {
   const { t } = useTranslation();
-  const [query, setQuery] = useState("");
-  const visible = companies.filter((company) => normalizeSearchValue(company.name).includes(normalizeSearchValue(query)));
-  return <section className={styles.addCompanies}><label className={styles.searchField}><Search size={15} aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("Search companies...")} /></label>{visible.map((company) => { const included = list.companyIds.includes(company.id); return <label className={styles.choiceRow} key={company.id}><input type="checkbox" checked={included} onChange={(event) => onToggleMembership(list.id, company.id, event.target.checked)} /><span>{company.name}</span></label>; })}<button type="button" className={styles.primaryAction} onClick={onDone}>{t("Done")}</button></section>;
+  const [selectedIds, setSelectedIds] = useState([]);
+
+  function addSelectedCompanies() {
+    selectedIds.forEach((companyId) => onToggleMembership(list.id, companyId, true));
+    onDone();
+  }
+
+  return (
+    <section className={styles.addCompanies}>
+      <CompanySelector
+        companies={companies}
+        selectedIds={selectedIds}
+        lockedIds={list.companyIds}
+        onChange={setSelectedIds}
+      />
+      <div className={styles.selectorActions}>
+        <button type="button" onClick={onDone}>{t("Cancel")}</button>
+        <button type="button" className={styles.primaryAction} disabled={selectedIds.length === 0} onClick={addSelectedCompanies}>{t("Add selected companies")}</button>
+      </div>
+    </section>
+  );
 }
 
 function ListSettings({ list, onSave, onDelete }) {
@@ -242,5 +261,27 @@ function CreateListDialog({ companies, onClose, onCreate }) {
   const { t } = useTranslation();
   const [name, setName] = useState("");
   const [selected, setSelected] = useState([]);
-  return <div className={styles.dialogBackdrop}><form className={styles.dialog} onSubmit={(event) => { event.preventDefault(); onCreate({ name, companyIds: selected }); }}><button type="button" className={styles.close} onClick={onClose} aria-label={t("Close")}><X size={18} aria-hidden="true" /></button><h3>{t("New company list")}</h3><label>{t("List name")}<input value={name} onChange={(event) => setName(event.target.value)} required autoFocus /></label><fieldset><legend>{t("Initial companies (optional)")}</legend>{companies.slice(0, 8).map((company) => <label className={styles.choiceRow} key={company.id}><input type="checkbox" checked={selected.includes(company.id)} onChange={(event) => setSelected((current) => event.target.checked ? [...current, company.id] : current.filter((id) => id !== company.id))} />{company.name}</label>)}</fieldset><button type="submit" className={styles.darkAction}>{t("Create list")}</button></form></div>;
+  const canCreate = name.trim().length > 0;
+
+  return (
+    <div className={styles.dialogBackdrop}>
+      <form
+        className={`${styles.dialog} ${styles.companyListDialog}`}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!canCreate) return;
+          onCreate({ name: name.trim(), companyIds: selected });
+        }}
+      >
+        <button type="button" className={styles.close} onClick={onClose} aria-label={t("Close")}><X size={18} aria-hidden="true" /></button>
+        <h3>{t("New company list")}</h3>
+        <label className={styles.listNameField}>{t("List name")}<input value={name} onChange={(event) => setName(event.target.value)} autoFocus /></label>
+        <CompanySelector companies={companies} selectedIds={selected} onChange={setSelected} optional />
+        <div className={styles.dialogFooter}>
+          <button type="button" className={styles.secondaryAction} onClick={onClose}>{t("Cancel")}</button>
+          <button type="submit" className={styles.darkAction} disabled={!canCreate}>{t("Create list")}</button>
+        </div>
+      </form>
+    </div>
+  );
 }

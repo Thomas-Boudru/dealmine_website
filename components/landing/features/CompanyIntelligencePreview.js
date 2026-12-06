@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import companyProfileData from "../../../data/demo/companyProfiles.json";
-import { getRelationshipLogo } from "../../../lib/companyRelationships";
-import { getTechnologyLogo } from "../../../lib/companyTechnologies";
+import useReplayableEntrance from "../../../hooks/useReplayableEntrance";
 import {
   clampScore,
   getFinancialHealthTone,
@@ -27,8 +26,7 @@ function uniqueRelationships(relationships) {
 export default function CompanyIntelligencePreview() {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage || i18n.language || "en";
-  const previewRef = useRef(null);
-  const hasPlayedRef = useRef(false);
+  const { elementRef, isActive, runId, reducedMotion } = useReplayableEntrance();
   const company = companyProfileData.profiles.find(
     (profile) => profile.id === companyProfileData.defaultCompanyId,
   );
@@ -39,9 +37,7 @@ export default function CompanyIntelligencePreview() {
   const latestIndex = Math.max(0, history.length - 1);
   const [selectedRevenueIndex, setSelectedRevenueIndex] = useState(latestIndex);
   const [previewRevenueIndex, setPreviewRevenueIndex] = useState(null);
-  const [visible, setVisible] = useState(false);
   const [animatedHealth, setAnimatedHealth] = useState(0);
-  const [animatedRelationships, setAnimatedRelationships] = useState(0);
 
   const technologies = company?.technologies || [];
   const technologyPreview = [
@@ -75,33 +71,15 @@ export default function CompanyIntelligencePreview() {
     }).format(value);
 
   useEffect(() => {
-    const element = previewRef.current;
-    if (!element) return undefined;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      hasPlayedRef.current = true;
-      setVisible(true);
+    if (reducedMotion) {
       setAnimatedHealth(hasFinancialValue(healthScore) ? Math.round(healthScore) : 0);
-      setAnimatedRelationships(relationships.length);
       return undefined;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || hasPlayedRef.current) return;
-        hasPlayedRef.current = true;
-        setVisible(true);
-        observer.disconnect();
-      },
-      { threshold: 0.3 },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [healthScore, relationships.length]);
-
-  useEffect(() => {
-    if (!visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (!isActive) {
+      setAnimatedHealth(0);
+      return undefined;
+    }
 
     let frameId;
     const startedAt = performance.now();
@@ -111,22 +89,21 @@ export default function CompanyIntelligencePreview() {
     function animate(now) {
       const progress = Math.min(1, Math.max(0, (now - startedAt - delay) / duration));
       const eased = 1 - (1 - progress) ** 3;
-      setAnimatedRelationships(Math.round(relationships.length * eased));
       setAnimatedHealth(hasFinancialValue(healthScore) ? Math.round(healthScore * eased) : 0);
       if (progress < 1) frameId = window.requestAnimationFrame(animate);
     }
 
     frameId = window.requestAnimationFrame(animate);
     return () => window.cancelAnimationFrame(frameId);
-  }, [healthScore, relationships.length, visible]);
+  }, [healthScore, isActive, reducedMotion, runId]);
 
   if (!company) return null;
 
   return (
     <div
-      ref={previewRef}
+      ref={elementRef}
       className={styles.preview}
-      data-visible={visible ? "true" : "false"}
+      data-visible={isActive ? "true" : "false"}
       aria-label={t("Company intelligence illustration")}
     >
       <div className={styles.grid}>
@@ -187,20 +164,17 @@ export default function CompanyIntelligencePreview() {
         <div className={`${styles.cardSlot} ${styles.relationshipsSlot}`} style={{ "--entrance-delay": `${CARD_DELAYS[2]}ms` }}>
           <section className={`${styles.card} ${styles.relationshipsCard}`}>
             <p className={styles.cardLabel}>{t("Business relationships")}</p>
-            <div className={styles.relationshipContent}>
-              <strong>{animatedRelationships}</strong>
-              <span className={styles.relationshipDivider} aria-hidden="true" />
-              <div className={styles.relationshipLogos}>
-                {relationshipPreview.map((relationship, index) => (
-                  <span className={styles.logoTile} style={{ "--tile-delay": `${900 + index * 100}ms` }} key={relationship.id}>
-                    <RelationshipLogo name={relationship.companyName} />
-                  </span>
-                ))}
-                {relationships.length > relationshipPreview.length && (
-                  <span className={`${styles.logoTile} ${styles.remainingTile}`} style={{ "--tile-delay": "1210ms" }}>+{relationships.length - relationshipPreview.length}</span>
-                )}
-              </div>
+            <div className={`${styles.logoTiles} ${styles.relationshipLogos}`}>
+              {relationshipPreview.map((relationship, index) => (
+                <span className={styles.logoTile} style={{ "--tile-delay": `${900 + index * 100}ms` }} key={relationship.id}>
+                  <RelationshipLogo name={relationship.companyName} />
+                </span>
+              ))}
+              {relationships.length > relationshipPreview.length && (
+                <span className={`${styles.logoTile} ${styles.remainingTile}`} style={{ "--tile-delay": "1210ms" }}>+{relationships.length - relationshipPreview.length}</span>
+              )}
             </div>
+            <p className={styles.cardMeta}>{t("{{count}} documented relationships", { count: relationships.length })}</p>
           </section>
         </div>
 

@@ -70,7 +70,7 @@ export default function MonitoredSearches({
       <div className={styles.simpleToolbar}>
         <strong>{t(filtered.length === 1 ? "{{count}} monitored search" : "{{count}} monitored searches", { count: filtered.length })}</strong>
         <label className={styles.searchField}><Search size={16} aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("Search monitored searches...")} aria-label={t("Search monitored searches")} /></label>
-        <button type="button" className={styles.darkAction} onClick={() => onOpenSearch(null)}><Plus size={16} aria-hidden="true" />{t("New monitor")}</button>
+        <button type="button" className={styles.darkAction} onClick={() => onOpenSearch(null)}><Plus size={16} aria-hidden="true" />{t("Monitor a search")}</button>
       </div>
 
       <div className={`${styles.masterDetail} ${selected ? styles.masterDetailOpen : ""}`}>

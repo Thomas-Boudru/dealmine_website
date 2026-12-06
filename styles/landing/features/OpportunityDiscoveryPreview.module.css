@@ -51,12 +51,19 @@
   gap: 12px;
 }
 
+.resultWrap {
+  width: calc(100% - 48px);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 650ms ease-out, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .resultCard {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  width: calc(100% - 48px);
+  width: 100%;
   min-height: 72px;
   padding: 12px 14px;
   color: #242424;
@@ -64,29 +71,30 @@
   border: 1px solid rgba(255, 255, 255, 0.86);
   border-radius: 14px;
   box-shadow: 0 13px 28px rgba(89, 61, 35, 0.12);
-  opacity: 0;
-  transform: translateY(15px);
+  transform: rotate(var(--card-rotation));
   cursor: pointer;
   transition:
-    opacity 650ms ease-out,
-    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 250ms ease,
     box-shadow 230ms ease,
     background 230ms ease;
 }
 
 .result1 {
+  --card-rotation: -2deg;
   margin-left: 48px;
-  transition-delay: 650ms, 650ms, 0ms, 0ms;
+  transition-delay: 650ms;
 }
 
 .result2 {
+  --card-rotation: 2deg;
   margin-left: 24px;
-  transition-delay: 900ms, 900ms, 0ms, 0ms;
+  transition-delay: 900ms;
 }
 
 .result3 {
+  --card-rotation: -1.5deg;
   margin-left: 0;
-  transition-delay: 1150ms, 1150ms, 0ms, 0ms;
+  transition-delay: 1150ms;
 }
 
 .resultCopy {
@@ -151,15 +159,21 @@
 }
 
 .preview[data-visible="true"] .query,
-.preview[data-visible="true"] .resultCard {
+.preview[data-visible="true"] .resultWrap {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+
+.preview[data-visible="false"] .query,
+.preview[data-visible="false"] .resultWrap {
+  transition-delay: 0ms;
+  transition-duration: 0ms;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .preview[data-visible="true"] .resultCard:hover {
     z-index: 2;
-    transform: translateY(-5px) scale(1.025);
+    transform: translateY(-5px) rotate(0deg) scale(1.025);
     box-shadow: 0 18px 34px rgba(89, 61, 35, 0.17);
   }
 
@@ -190,10 +204,13 @@
     gap: 9px;
   }
 
+  .resultWrap {
+    width: calc(100% - 20px);
+  }
+
   .resultCard {
     grid-template-columns: 40px minmax(0, 1fr) auto;
     gap: 9px;
-    width: calc(100% - 20px);
     min-height: 66px;
     padding: 10px;
     border-radius: 12px;
@@ -202,6 +219,7 @@
   .result1 { margin-left: 20px; }
   .result2 { margin-left: 10px; }
   .result3 { margin-left: 0; }
+  .resultCard { transform: none; }
 
   .score {
     min-width: 62px;
@@ -218,10 +236,13 @@
     font-size: 12px;
   }
 
+  .resultWrap {
+    width: calc(100% - 12px);
+  }
+
   .resultCard {
     grid-template-columns: 38px minmax(0, 1fr) auto;
     gap: 7px;
-    width: calc(100% - 12px);
     padding: 9px 8px;
   }
 
@@ -240,20 +261,23 @@
 
 @media (prefers-reduced-motion: reduce) {
   .query,
+  .resultWrap,
   .resultCard,
   .score {
     transition: none;
   }
 
   .query,
-  .resultCard,
+  .resultWrap,
   .preview[data-visible="true"] .query,
-  .preview[data-visible="true"] .resultCard {
+  .preview[data-visible="true"] .resultWrap {
     opacity: 1;
     transform: none;
   }
 
+  .resultCard { transform: rotate(var(--card-rotation)); }
+
   .preview[data-visible="true"] .resultCard:hover {
-    transform: none;
+    transform: rotate(var(--card-rotation));
   }
 }

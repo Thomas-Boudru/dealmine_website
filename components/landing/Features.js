@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import OpportunityDiscoveryPreview from "./features/OpportunityDiscoveryPreview";
 import CompanyIntelligencePreview from "./features/CompanyIntelligencePreview";
+import MarketMonitoringPreview from "./features/MarketMonitoringPreview";
 
 import styles from "../../styles/landing/Features.module.css";
 
@@ -232,6 +233,8 @@ export default function Features() {
                   <OpportunityDiscoveryPreview />
                 ) : feature.id === "explore" ? (
                   <CompanyIntelligencePreview />
+                ) : feature.id === "monitor" ? (
+                  <MarketMonitoringPreview />
                 ) : (
                   <div className={styles.previewPlaceholder}>
                     <span>{t(feature.label)}</span>

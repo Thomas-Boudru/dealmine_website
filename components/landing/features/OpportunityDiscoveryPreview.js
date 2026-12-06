@@ -1,8 +1,9 @@
 import { BriefcaseBusiness, Layers3, Search, Settings2 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { SEARCH_SCENARIOS } from "../../../data/demo/searchScenarios";
+import useReplayableEntrance from "../../../hooks/useReplayableEntrance";
 import CompanyLogo from "../../demo/search/CompanyLogo";
 import styles from "../../../styles/landing/features/OpportunityDiscoveryPreview.module.css";
 
@@ -16,9 +17,7 @@ const SIGNALS = {
 
 export default function OpportunityDiscoveryPreview() {
   const { t } = useTranslation();
-  const previewRef = useRef(null);
-  const hasPlayedRef = useRef(false);
-  const [visible, setVisible] = useState(false);
+  const { elementRef, isActive, runId, reducedMotion } = useReplayableEntrance();
   const [scores, setScores] = useState([0, 0, 0]);
 
   const results = useMemo(() => {
@@ -27,32 +26,15 @@ export default function OpportunityDiscoveryPreview() {
   }, []);
 
   useEffect(() => {
-    const element = previewRef.current;
-    if (!element) return undefined;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      hasPlayedRef.current = true;
-      setVisible(true);
+    if (reducedMotion) {
       setScores(results.map((result) => result.score));
       return undefined;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || hasPlayedRef.current) return;
-        hasPlayedRef.current = true;
-        setVisible(true);
-        observer.disconnect();
-      },
-      { threshold: 0.3 },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [results]);
-
-  useEffect(() => {
-    if (!visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (!isActive) {
+      setScores(results.map(() => 0));
+      return undefined;
+    }
 
     let frameId;
     const startedAt = performance.now();
@@ -74,13 +56,13 @@ export default function OpportunityDiscoveryPreview() {
 
     frameId = window.requestAnimationFrame(updateScores);
     return () => window.cancelAnimationFrame(frameId);
-  }, [results, visible]);
+  }, [isActive, reducedMotion, results, runId]);
 
   return (
     <div
-      ref={previewRef}
+      ref={elementRef}
       className={styles.preview}
-      data-visible={visible ? "true" : "false"}
+      data-visible={isActive ? "true" : "false"}
       aria-label={t("Opportunity discovery illustration")}
     >
       <div className={styles.composition}>
@@ -94,16 +76,18 @@ export default function OpportunityDiscoveryPreview() {
             const signal = SIGNALS[result.id];
             const SignalIcon = signal.icon;
             return (
-              <article className={`${styles.resultCard} ${styles[`result${index + 1}`]}`} key={result.id}>
-                <CompanyLogo result={result} size="compact" alt="" />
-                <div className={styles.resultCopy}>
-                  <h4>{result.name}</h4>
-                  <p><SignalIcon size={14} strokeWidth={1.7} aria-hidden="true" />{t(signal.label)}</p>
-                </div>
-                <div className={styles.score} aria-label={t("Relevance score: {{score}} out of 100", { score: result.score })}>
-                  <strong>{scores[index]}</strong><span>/100</span>
-                </div>
-              </article>
+              <div className={`${styles.resultWrap} ${styles[`result${index + 1}`]}`} key={result.id}>
+                <article className={styles.resultCard}>
+                  <CompanyLogo result={result} size="compact" alt="" />
+                  <div className={styles.resultCopy}>
+                    <h4>{result.name}</h4>
+                    <p><SignalIcon size={14} strokeWidth={1.7} aria-hidden="true" />{t(signal.label)}</p>
+                  </div>
+                  <div className={styles.score} aria-label={t("Relevance score: {{score}} out of 100", { score: result.score })}>
+                    <strong>{scores[index]}</strong><span>/100</span>
+                  </div>
+                </article>
+              </div>
             );
           })}
         </div>

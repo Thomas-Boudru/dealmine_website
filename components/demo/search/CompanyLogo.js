@@ -8,13 +8,16 @@ export default function CompanyLogo({ result, size = "list", alt = "" }) {
   const isCompact = size === "compact";
   const isPanel = size === "panel";
   const isPreview = size === "preview";
-  const dimension = isPreview ? 30 : isCompact || isPanel ? (isCompact ? 40 : 64) : isProfile || isDetail ? 80 : 56;
+  const isSelector = size === "selector";
+  const dimension = isSelector ? 34 : isPreview ? 30 : isCompact || isPanel ? (isCompact ? 40 : 64) : isProfile || isDetail ? 80 : 56;
   const logoScale = Number.isFinite(result.logoScale) ? result.logoScale : 1;
   const className = `${styles.companyLogo} ${
     isProfile
       ? styles.companyLogoProfile
       : isPanel
         ? styles.companyLogoPanel
+        : isSelector
+          ? styles.companyLogoSelector
         : isPreview
           ? styles.companyLogoPreview
         : isCompact
