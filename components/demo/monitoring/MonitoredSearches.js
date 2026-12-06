@@ -15,6 +15,25 @@ function frequencyLabel(schedule) {
   return schedule?.frequency === "monthly" ? "Monthly digest" : "Weekly digest";
 }
 
+const WEEKLY_SCHEDULE_LABELS = {
+  monday: "Every Monday",
+  tuesday: "Every Tuesday",
+  wednesday: "Every Wednesday",
+  thursday: "Every Thursday",
+  friday: "Every Friday",
+};
+
+function scheduleLabel(schedule, t) {
+  if (!schedule) return "";
+  const time = schedule.localTime ? ` · ${schedule.localTime}` : "";
+
+  if (schedule.frequency === "monthly") {
+    return `${t("Day {{day}} of each month", { day: schedule.dayOfMonth || 1 })}${time}`;
+  }
+
+  return `${t(WEEKLY_SCHEDULE_LABELS[schedule.weekday] || "Every Monday")}${time}`;
+}
+
 export default function MonitoredSearches({
   monitoringState,
   onUpdateMonitor,
@@ -59,9 +78,11 @@ export default function MonitoredSearches({
           {filtered.map((monitor) => (
             <button type="button" key={monitor.id} className={`${styles.monitorRow} ${selected?.id === monitor.id ? styles.rowSelected : ""}`} onClick={() => { setSelectedId(monitor.id); setEditing(false); }} aria-pressed={selected?.id === monitor.id}>
               <span className={styles.neutralIcon}><Search size={18} aria-hidden="true" /></span>
-              <span className={styles.rowCopy}><strong>{getLocalizedMonitoringValue(monitor, "name", language)}</strong><small>{t(frequencyLabel(monitor.schedule))}</small></span>
-              <span>{monitor.status === "paused" ? t("Paused") : t(frequencyLabel(monitor.schedule))}</span>
-              <span className={unreadCounts[monitor.id] ? styles.newCount : styles.muted}>{unreadCounts[monitor.id] ? t(unreadCounts[monitor.id] === 1 ? "{{count}} new match" : "{{count}} new matches", { count: unreadCounts[monitor.id] }) : "—"}</span>
+              <span className={styles.rowCopy}><strong>{getLocalizedMonitoringValue(monitor, "name", language)}</strong><small>{scheduleLabel(monitor.schedule, t)}</small></span>
+              <span className={styles.rowAside}>
+                {unreadCounts[monitor.id] > 0 && <span className={styles.newCount}>{t(unreadCounts[monitor.id] === 1 ? "{{count}} new update" : "{{count}} new updates", { count: unreadCounts[monitor.id] })}</span>}
+                {monitor.status === "paused" && <span className={styles.pausedLabel}><Pause size={12} aria-hidden="true" />{t("Paused")}</span>}
+              </span>
               <ChevronRight size={16} aria-hidden="true" />
             </button>
           ))}

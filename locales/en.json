@@ -1044,5 +1044,13 @@
   "Wednesday": "Wednesday",
   "Thursday": "Thursday",
   "{{count}} unread update": "{{count}} unread update",
-  "{{count}} unread updates": "{{count}} unread updates"
+  "{{count}} unread updates": "{{count}} unread updates",
+  "Every Monday": "Every Monday",
+  "Every Tuesday": "Every Tuesday",
+  "Every Wednesday": "Every Wednesday",
+  "Every Thursday": "Every Thursday",
+  "Every Friday": "Every Friday",
+  "Day {{day}} of each month": "Day {{day}} of each month",
+  "{{count}} new update": "{{count}} new update",
+  "{{count}} new updates": "{{count}} new updates"
 }

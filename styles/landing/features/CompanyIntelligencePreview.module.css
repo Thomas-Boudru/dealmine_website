@@ -1,0 +1,364 @@
+.preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: start;
+  gap: 16px;
+  width: min(100%, 540px);
+}
+
+.cardSlot {
+  position: relative;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 650ms ease-out var(--entrance-delay), transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--entrance-delay);
+}
+
+.revenueSlot { margin-top: 0; }
+.technologiesSlot { margin-top: 24px; }
+.relationshipsSlot { margin-top: -2px; }
+.healthSlot { margin-top: 20px; }
+
+.card {
+  position: relative;
+  min-width: 0;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 17px;
+  box-shadow: 0 15px 32px rgba(48, 69, 89, 0.16);
+  transform: rotate(var(--card-rotation));
+  transition: transform 280ms ease, box-shadow 280ms ease;
+  will-change: transform;
+}
+
+.revenueCard { --card-rotation: -3deg; min-height: 188px; }
+.technologiesCard { --card-rotation: 3deg; min-height: 155px; }
+.relationshipsCard { --card-rotation: -2deg; min-height: 140px; }
+.healthCard { --card-rotation: 2deg; min-height: 145px; }
+
+.cardLabel {
+  margin: 0;
+  color: #646b73;
+  font-size: clamp(12px, 1.25vw, 15px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.revenueSummary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 39px;
+  margin-top: 8px;
+}
+
+.revenueSummary strong {
+  overflow: hidden;
+  color: #20252a;
+  font-family: var(--font-heading);
+  font-size: clamp(25px, 2.8vw, 38px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.revenueSummary span {
+  flex: 0 0 auto;
+  color: #7a8087;
+  font-size: 8.5px;
+  white-space: nowrap;
+}
+
+.chart {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  height: 83px;
+  margin-top: 10px;
+  padding-top: 2px;
+  border-bottom: 1px solid #dfe4e9;
+}
+
+.barButton {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 13px;
+  align-items: end;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  color: #777e85;
+  background: transparent;
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+}
+
+.barButton:focus-visible {
+  outline: 2px solid #876f50;
+  outline-offset: 2px;
+}
+
+.bar {
+  display: block;
+  align-self: end;
+  width: 100%;
+  height: var(--bar-height);
+  min-height: 2px;
+  background: #dfe4e9;
+  border-radius: 5px 5px 1px 1px;
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--bar-delay), background 180ms ease;
+}
+
+.barActive { background: #d9b779; }
+
+.barButton small {
+  overflow: hidden;
+  font-size: 7px;
+  line-height: 13px;
+  text-align: center;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.logoTiles,
+.relationshipLogos {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.logoTiles { margin-top: 18px; }
+
+.logoTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 52px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8ebee;
+  border-radius: 11px;
+  box-shadow: 0 7px 16px rgba(48, 69, 89, 0.08);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 420ms ease-out var(--tile-delay), transform 420ms ease-out var(--tile-delay), background 180ms ease;
+}
+
+.logoTile > span {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+}
+
+.remainingTile {
+  color: #5e6670;
+  background: #f2f5f8;
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardMeta {
+  margin: 13px 0 0;
+  color: #737b83;
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.relationshipContent {
+  display: grid;
+  grid-template-columns: auto 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  margin-top: 19px;
+}
+
+.relationshipContent > strong {
+  min-width: 1.5ch;
+  color: #20252a;
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 3.8vw, 48px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.relationshipDivider {
+  width: 1px;
+  height: 48px;
+  background: #dfe4e9;
+}
+
+.relationshipLogos { gap: 5px; }
+.relationshipLogos .logoTile { height: 48px; }
+.relationshipLogos .logoTile > span { width: 36px; height: 36px; }
+
+.healthCard {
+  --health-color: #aaa;
+  --health-soft: #f2f2f2;
+}
+.healthCard[data-health-tone="excellent"] { --health-color: #237a48; --health-soft: #e5f3e9; }
+.healthCard[data-health-tone="strong"] { --health-color: #55965d; --health-soft: #eaf4e8; }
+.healthCard[data-health-tone="moderate"] { --health-color: #4b9868; --health-soft: #eaf4ed; }
+.healthCard[data-health-tone="weak"] { --health-color: #d48b42; --health-soft: #fcf0e3; }
+.healthCard[data-health-tone="critical"] { --health-color: #c35c5c; --health-soft: #fbeaea; }
+
+.healthScore {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: 53px;
+  margin-top: 14px;
+  color: var(--health-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.healthScore strong {
+  min-width: 2ch;
+  font-family: var(--font-heading);
+  font-size: clamp(38px, 4.5vw, 55px);
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-align: right;
+}
+
+.healthScore span { font-size: clamp(16px, 1.8vw, 23px); }
+
+.healthTrack {
+  display: block;
+  height: 9px;
+  margin-top: 13px;
+  overflow: hidden;
+  background: #e7ebef;
+  border-radius: 999px;
+}
+
+.healthTrack > span {
+  display: block;
+  height: 100%;
+  background: var(--health-color);
+  border-radius: inherit;
+  transition: width 80ms linear;
+}
+
+.notRated {
+  margin: 27px 0 0;
+  color: #777;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.preview[data-visible="true"] .cardSlot {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.preview[data-visible="true"] .bar {
+  transform: scaleY(1);
+}
+
+.preview[data-visible="true"] .logoTile {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardSlot:hover { z-index: 3; }
+  .cardSlot:hover .card {
+    transform: translateY(-5px) rotate(0deg) scale(1.02);
+    box-shadow: 0 20px 38px rgba(48, 69, 89, 0.21);
+  }
+  .logoTile:hover { transform: scale(1.04); }
+}
+
+@media (max-width: 768px) {
+  .grid { gap: 8px; width: 100%; }
+  .technologiesSlot { margin-top: 9px; }
+  .relationshipsSlot { margin-top: 0; }
+  .healthSlot { margin-top: 8px; }
+  .card {
+    padding: 11px;
+    border-radius: 12px;
+    transform: none;
+  }
+  .revenueCard { min-height: 130px; }
+  .technologiesCard { min-height: 118px; }
+  .relationshipsCard { min-height: 112px; }
+  .healthCard { min-height: 116px; }
+  .cardLabel { font-size: 10px; }
+  .revenueSummary { display: block; min-height: 35px; margin-top: 6px; }
+  .revenueSummary strong { display: block; font-size: 20px; }
+  .revenueSummary span { display: block; margin-top: 3px; font-size: 7.5px; }
+  .chart { gap: 3px; height: 52px; margin-top: 5px; }
+  .barButton { grid-template-rows: minmax(0, 1fr) 10px; }
+  .barButton small { font-size: 6px; line-height: 10px; }
+  .logoTiles { gap: 4px; margin-top: 13px; }
+  .logoTile { height: 35px; border-radius: 8px; }
+  .logoTile > span { width: 28px; height: 28px; }
+  .remainingTile { font-size: 11px; }
+  .cardMeta { margin-top: 9px; font-size: 8px; }
+  .relationshipContent { gap: 6px; margin-top: 14px; }
+  .relationshipContent > strong { font-size: 28px; }
+  .relationshipDivider { height: 36px; }
+  .relationshipLogos { gap: 3px; }
+  .relationshipLogos .logoTile { height: 32px; }
+  .relationshipLogos .logoTile > span { width: 25px; height: 25px; }
+  .healthScore { min-height: 38px; margin-top: 11px; }
+  .healthScore strong { font-size: 34px; }
+  .healthScore span { font-size: 13px; }
+  .healthTrack { height: 7px; margin-top: 9px; }
+}
+
+@media (max-width: 360px) {
+  .card { padding: 9px; }
+  .grid { gap: 6px; }
+  .cardLabel { font-size: 9px; }
+  .revenueSummary strong { font-size: 18px; }
+  .relationshipContent { gap: 4px; }
+  .relationshipContent > strong { font-size: 24px; }
+  .relationshipLogos .logoTile > span { width: 22px; height: 22px; }
+  .cardMeta { font-size: 7.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardSlot,
+  .card,
+  .bar,
+  .logoTile,
+  .healthTrack > span {
+    transition: none;
+  }
+  .cardSlot,
+  .preview[data-visible="true"] .cardSlot {
+    opacity: 1;
+    transform: none;
+  }
+  .bar,
+  .preview[data-visible="true"] .bar { transform: scaleY(1); }
+  .logoTile,
+  .preview[data-visible="true"] .logoTile { opacity: 1; transform: scale(1); }
+  .cardSlot:hover .card { transform: rotate(var(--card-rotation)); }
+}

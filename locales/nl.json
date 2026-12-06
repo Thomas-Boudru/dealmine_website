@@ -1070,4 +1070,12 @@
   ,"Thursday": "Donderdag"
   ,"{{count}} unread update": "{{count}} ongelezen update"
   ,"{{count}} unread updates": "{{count}} ongelezen updates"
+  ,"Every Monday": "Elke maandag"
+  ,"Every Tuesday": "Elke dinsdag"
+  ,"Every Wednesday": "Elke woensdag"
+  ,"Every Thursday": "Elke donderdag"
+  ,"Every Friday": "Elke vrijdag"
+  ,"Day {{day}} of each month": "Elke maand op dag {{day}}"
+  ,"{{count}} new update": "{{count}} nieuwe update"
+  ,"{{count}} new updates": "{{count}} nieuwe updates"
 }

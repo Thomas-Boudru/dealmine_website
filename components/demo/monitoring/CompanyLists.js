@@ -1,5 +1,5 @@
 import { ArrowLeft, ChevronRight, Edit3, Folder, Plus, Search, Trash2, UserPlus, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -95,8 +95,10 @@ export default function CompanyLists({
             <button type="button" key={list.id} className={`${styles.monitorRow} ${selected?.id === list.id ? styles.rowSelected : ""}`} onClick={() => { setSelectedId(list.id); setAdding(false); setDetailView("companies"); }} aria-pressed={selected?.id === list.id}>
               <span className={styles.neutralIcon}><Folder size={18} aria-hidden="true" /></span>
               <span className={styles.rowCopy}><strong>{getLocalizedMonitoringValue(list, "name", language)}</strong><small>{t(list.companyIds.length === 1 ? "{{count}} company" : "{{count}} companies", { count: list.companyIds.length })}</small></span>
-              <span>{t(list.companyIds.length === 1 ? "{{count}} company" : "{{count}} companies", { count: list.companyIds.length })}</span>
-              <span className={unreadCounts[list.id] ? styles.newCount : styles.muted}>{unreadCounts[list.id] ? t(unreadCounts[list.id] === 1 ? "{{count}} new result" : "{{count}} new results", { count: unreadCounts[list.id] }) : "—"}</span>
+              <span className={styles.rowAside}>
+                <CompanyLogoPreview companies={list.companyIds.map((id) => companies.find((company) => company.id === id)).filter(Boolean)} constrained={Boolean(selected)} />
+                {unreadCounts[list.id] > 0 && <span className={styles.newCount}>{t(unreadCounts[list.id] === 1 ? "{{count}} new update" : "{{count}} new updates", { count: unreadCounts[list.id] })}</span>}
+              </span>
               <ChevronRight size={16} aria-hidden="true" />
             </button>
           ))}
@@ -123,6 +125,40 @@ export default function CompanyLists({
 
       {creating && <CreateListDialog companies={companies} onClose={() => setCreating(false)} onCreate={(list) => { onCreateList(list); setCreating(false); }} />}
     </div>
+  );
+}
+
+function CompanyLogoPreview({ companies, constrained }) {
+  const [viewportLimit, setViewportLimit] = useState(4);
+
+  useEffect(() => {
+    const narrowQuery = window.matchMedia("(max-width: 360px)");
+    const mobileQuery = window.matchMedia("(max-width: 768px)");
+
+    function updateLimit() {
+      setViewportLimit(narrowQuery.matches ? 0 : mobileQuery.matches ? 2 : 4);
+    }
+
+    updateLimit();
+    narrowQuery.addEventListener("change", updateLimit);
+    mobileQuery.addEventListener("change", updateLimit);
+    return () => {
+      narrowQuery.removeEventListener("change", updateLimit);
+      mobileQuery.removeEventListener("change", updateLimit);
+    };
+  }, []);
+
+  const limit = constrained ? Math.min(viewportLimit, 2) : viewportLimit;
+  if (limit === 0 || companies.length === 0) return null;
+
+  const visibleCompanies = companies.slice(0, limit);
+  const remaining = companies.length - visibleCompanies.length;
+
+  return (
+    <span className={styles.logoPreview} aria-hidden="true">
+      {visibleCompanies.map((company) => <CompanyLogo result={company} size="preview" alt="" key={company.id} />)}
+      {remaining > 0 && <span className={styles.logoRemainder}>+{remaining}</span>}
+    </span>
   );
 }
 

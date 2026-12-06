@@ -160,6 +160,13 @@
   font-size: 13px;
 }
 
+.companyLogoPreview {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  font-size: 9px;
+}
+
 .companyLogoPanel {
   width: 64px;
   height: 64px;

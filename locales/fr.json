@@ -1070,4 +1070,12 @@
   ,"Thursday": "Jeudi"
   ,"{{count}} unread update": "{{count}} mise à jour non lue"
   ,"{{count}} unread updates": "{{count}} mises à jour non lues"
+  ,"Every Monday": "Tous les lundis"
+  ,"Every Tuesday": "Tous les mardis"
+  ,"Every Wednesday": "Tous les mercredis"
+  ,"Every Thursday": "Tous les jeudis"
+  ,"Every Friday": "Tous les vendredis"
+  ,"Day {{day}} of each month": "Le {{day}} de chaque mois"
+  ,"{{count}} new update": "{{count}} nouvelle mise à jour"
+  ,"{{count}} new updates": "{{count}} nouvelles mises à jour"
 }
