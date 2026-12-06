@@ -10,10 +10,13 @@ import MarketCoverage from "./landing/MarketCoverage";
 import DataSources from "./landing/DataSources";
 import Pricing from "./landing/Pricing";
 import FAQ from "./landing/FAQ";
+import { useEarlyAccess } from "./common/EarlyAccessContext";
 
 import styles from "../styles/landing/LandingPage.module.css";
 
 export default function LandingPage() {
+  const { openEarlyAccess } = useEarlyAccess();
+
   function scrollToSection(sectionId) {
     const section = document.getElementById(sectionId);
 
@@ -27,8 +30,8 @@ export default function LandingPage() {
     }
   }
 
-  function handleEarlyAccess() {
-    scrollToSection("early-access");
+  function handleEarlyAccess(metadata = {}) {
+    openEarlyAccess(metadata);
   }
 
   function handleExplore() {
@@ -37,7 +40,7 @@ export default function LandingPage() {
 
   return (
     <div className={styles.page}>
-      <Header onEarlyAccess={handleEarlyAccess} />
+      <Header />
 
       <main>
         <Hero onEarlyAccess={handleEarlyAccess} onExplore={handleExplore} />
@@ -70,7 +73,15 @@ export default function LandingPage() {
           <SectionDivider />
 
           <SectionFrame>
-            <Pricing />
+            <Pricing
+              onSelectPlan={(selection) =>
+                handleEarlyAccess({
+                  source: "pricing",
+                  selectedPricingPlan: selection.plan,
+                  billing: selection.billing,
+                })
+              }
+            />
           </SectionFrame>
 
           <div className={styles.simpleDivider} aria-hidden="true" />

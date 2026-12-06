@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp, ArrowLeftRight } from "lucide-react";
 
 import PricingCard from "./PricingCard";
 import PricingComparison from "./PricingComparison";
+import { useEarlyAccess } from "../common/EarlyAccessContext";
 
 import { PRICING_PLANS } from "../../data/pricingPlans";
 
@@ -11,6 +12,7 @@ import styles from "../../styles/landing/Pricing.module.css";
 
 export default function Pricing({ onSelectPlan }) {
   const { t } = useTranslation();
+  const { openEarlyAccess } = useEarlyAccess();
 
   const [billing, setBilling] = useState("annual");
   const [showComparison, setShowComparison] = useState(false);
@@ -122,16 +124,11 @@ export default function Pricing({ onSelectPlan }) {
       return;
     }
 
-    const earlyAccessSection = document.getElementById("early-access");
-
-    if (earlyAccessSection) {
-      earlyAccessSection.scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? "auto"
-          : "smooth",
-        block: "start",
-      });
-    }
+    openEarlyAccess({
+      source: "pricing",
+      selectedPricingPlan: selection.plan,
+      billing: selection.billing,
+    });
   }
 
   function closeComparison() {

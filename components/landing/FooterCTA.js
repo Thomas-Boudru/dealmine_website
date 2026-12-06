@@ -2,19 +2,24 @@ import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
 import { ArrowRight } from "lucide-react";
 import FooterScene from "./FooterScene";
+import { useEarlyAccess } from "../common/EarlyAccessContext";
 import styles from "../../styles/landing/FooterCTA.module.css";
 
 export default function FooterCTA({ onEarlyAccess }) {
   const { t } = useTranslation();
   const router = useRouter();
+  const { openEarlyAccess } = useEarlyAccess();
 
   function handleEarlyAccess() {
     if (onEarlyAccess) {
-      onEarlyAccess();
+      onEarlyAccess({ source: "footer-cta" });
       return;
     }
 
-    router.push("/#early-access");
+    openEarlyAccess({
+      source: "footer-cta",
+      currentPage: router.asPath,
+    });
   }
 
   return (

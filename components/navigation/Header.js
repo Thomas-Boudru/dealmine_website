@@ -7,6 +7,7 @@ import Image from "next/image";
 import { ChevronDown, ArrowRight, Menu, X, Check, Globe } from "lucide-react";
 
 import HeaderDropdown from "./HeaderDropdown";
+import { useEarlyAccess } from "../common/EarlyAccessContext";
 
 import styles from "../../styles/navigation/Header.module.css";
 import { requestUseCaseNavigation } from "../../lib/useCaseNavigation";
@@ -90,6 +91,7 @@ export default function Header({
 }) {
   const { t } = useTranslation();
   const router = useRouter();
+  const { openEarlyAccess, openLogin } = useEarlyAccess();
 
   const [activeMenu, setActiveMenu] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -98,7 +100,6 @@ export default function Header({
   const [scrolled, setScrolled] = useState(false);
 
   const currentLanguage = router.locale || "en";
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
   const isDark = variant === "dark";
 
   const overlayVisible = Boolean(activeMenu) || mobileMenuOpen;
@@ -229,25 +230,26 @@ export default function Header({
     setActiveMenu((previous) => (previous === menu ? null : menu));
   }
 
-  function handleEarlyAccess() {
+  function handleEarlyAccess(source = "header") {
     closeMenus();
 
     if (onEarlyAccess) {
-      onEarlyAccess();
+      onEarlyAccess({ source });
       return;
     }
 
-    router.push("/#early-access");
+    openEarlyAccess({ source });
   }
 
-  function handleLogin() {
+  function handleLogin(source = "header-login") {
     closeMenus();
 
     if (onLogin) {
-      onLogin();
-    } else if (appUrl) {
-      window.location.assign(appUrl);
+      onLogin({ source });
+      return;
     }
+
+    openLogin({ source });
   }
 
   function handleLanguageChange(locale) {
@@ -421,13 +423,7 @@ export default function Header({
             <button
               type="button"
               className={styles.login}
-              onClick={handleLogin}
-              disabled={!onLogin && !appUrl}
-              title={
-                !onLogin && !appUrl
-                  ? t("Login will be available at launch.")
-                  : undefined
-              }
+              onClick={() => handleLogin("header-login-desktop")}
             >
               {t("Log in")}
             </button>
@@ -442,7 +438,7 @@ export default function Header({
               <button
                 type="button"
                 className={styles.cta}
-                onClick={handleEarlyAccess}
+                onClick={() => handleEarlyAccess("header-desktop")}
               >
                 {t("Get early access")}
                 <ArrowRight size={14} />
@@ -462,7 +458,7 @@ export default function Header({
               <button
                 type="button"
                 className={`${styles.cta} ${styles.mobileHeaderCta}`}
-                onClick={handleEarlyAccess}
+                onClick={() => handleEarlyAccess("header-mobile-sticky")}
               >
                 {t("Get early access")}
               </button>
@@ -592,13 +588,7 @@ export default function Header({
               <button
                 type="button"
                 className={styles.mobileLogin}
-                onClick={handleLogin}
-                disabled={!onLogin && !appUrl}
-                title={
-                  !onLogin && !appUrl
-                    ? t("Login will be available at launch.")
-                    : undefined
-                }
+                onClick={() => handleLogin("header-login-mobile")}
               >
                 {t("Log in")}
               </button>
@@ -606,7 +596,7 @@ export default function Header({
               <button
                 type="button"
                 className={styles.cta}
-                onClick={handleEarlyAccess}
+                onClick={() => handleEarlyAccess("header-mobile-menu")}
               >
                 {t("Get early access")}
                 <ArrowRight size={14} />

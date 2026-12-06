@@ -1,11 +1,24 @@
 import { getImageProps } from "next/image";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Play } from "lucide-react";
+import { useEarlyAccess } from "../common/EarlyAccessContext";
 
 import styles from "../../styles/landing/Hero.module.css";
 
 export default function Hero({ onEarlyAccess, onExplore }) {
   const { t } = useTranslation();
+  const { openEarlyAccess } = useEarlyAccess();
+
+  function handleEarlyAccess() {
+    const metadata = { source: "hero" };
+
+    if (onEarlyAccess) {
+      onEarlyAccess(metadata);
+      return;
+    }
+
+    openEarlyAccess(metadata);
+  }
 
   const commonImageProps = {
     alt: "",
@@ -65,7 +78,7 @@ export default function Hero({ onEarlyAccess, onExplore }) {
               id="hero-early-access"
               type="button"
               className={styles.primaryButton}
-              onClick={onEarlyAccess}
+              onClick={handleEarlyAccess}
             >
               {t("Get early access")}
               <ArrowRight size={19} />
