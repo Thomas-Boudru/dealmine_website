@@ -95,6 +95,70 @@
   transition: background var(--transition-fast);
 }
 
+.followMenuWrap {
+  position: relative;
+}
+
+.followMenu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 220px;
+  padding: 10px;
+  color: #333333;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 9px;
+}
+
+.followMenu > strong {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 10px;
+}
+
+.followMenu > label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 29px;
+  font-size: 9.5px;
+}
+
+.followMenu form {
+  display: flex;
+  gap: 5px;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid #eeeeee;
+}
+
+.followMenu form input {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 9px;
+}
+
+.followMenu form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: #ffffff;
+  background: #252525;
+  border: 0;
+  border-radius: 6px;
+}
+
 .followButton:hover {
   background: #393939;
 }

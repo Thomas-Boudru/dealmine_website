@@ -13,6 +13,7 @@ import {
   Eye,
   Bell,
 } from "lucide-react";
+import OpportunityDiscoveryPreview from "./features/OpportunityDiscoveryPreview";
 
 import styles from "../../styles/landing/Features.module.css";
 
@@ -226,11 +227,15 @@ export default function Features() {
               </div>
 
               <div className={`${styles.visual} ${styles[feature.id]}`}>
-                <div className={styles.previewPlaceholder}>
-                  <span>{t(feature.label)}</span>
+                {feature.id === "discover" ? (
+                  <OpportunityDiscoveryPreview />
+                ) : (
+                  <div className={styles.previewPlaceholder}>
+                    <span>{t(feature.label)}</span>
 
-                  <small>{t("Product preview")}</small>
-                </div>
+                    <small>{t("Product preview")}</small>
+                  </div>
+                )}
               </div>
             </div>
           </article>

@@ -1,6 +1,9 @@
 import { useTranslation } from "react-i18next";
 
 import DemoSearchToolbar from "../common/DemoSearchToolbar";
+import MonitorSearchDialog from "./MonitorSearchDialog";
+import { Radar } from "lucide-react";
+import { useState } from "react";
 import SearchResultItem from "./SearchResultItem";
 import SearchResultDetails from "./SearchResultDetails";
 
@@ -14,8 +17,12 @@ export default function SearchResults({
   onBackToResults,
   onSelectResult,
   onViewCompany,
+  existingMonitor,
+  onCreateMonitor,
+  onOpenMonitoring,
 }) {
   const { t } = useTranslation();
+  const [monitorDialogOpen, setMonitorDialogOpen] = useState(false);
 
   return (
     <div className={styles.results}>
@@ -33,13 +40,19 @@ export default function SearchResults({
           aria-label={t("Search results")}
         >
           <header className={styles.resultsHeading}>
-            <h3>
-              {t("{{count}} {{resultType}} found", {
-                count: scenario.results.length,
-                resultType: t(scenario.resultNoun),
-              })}
-            </h3>
-            <p>{t("Sorted by relevance")}</p>
+            <div>
+              <h3>
+                {t("{{count}} {{resultType}} found", {
+                  count: scenario.results.length,
+                  resultType: t(scenario.resultNoun),
+                })}
+              </h3>
+              <p>{t("Sorted by relevance")}</p>
+            </div>
+            <button type="button" className={styles.monitorAction} onClick={existingMonitor ? onOpenMonitoring : () => setMonitorDialogOpen(true)}>
+              <Radar size={15} aria-hidden="true" />
+              {t(existingMonitor ? "Manage monitor" : "Monitor search")}
+            </button>
           </header>
 
           <div className={styles.resultList}>
@@ -67,6 +80,17 @@ export default function SearchResults({
           />
         </div>
       </div>
+
+      {monitorDialogOpen && (
+        <MonitorSearchDialog
+          scenario={scenario}
+          onClose={() => setMonitorDialogOpen(false)}
+          onCreate={(configuration) => {
+            onCreateMonitor(configuration);
+            setMonitorDialogOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 }

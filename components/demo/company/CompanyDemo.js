@@ -16,10 +16,14 @@ import CompanyTechnologies from "./CompanyTechnologies";
 
 import styles from "../../../styles/demo/CompanyDemo.module.css";
 
-export default function CompanyDemo({ companyId }) {
+export default function CompanyDemo({
+  companyId,
+  companyLists = [],
+  onToggleMembership,
+  onCreateList,
+}) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("overview");
-  const [following, setFollowing] = useState(false);
   const [technologyTargetId, setTechnologyTargetId] = useState(null);
   const [relationshipTargetId, setRelationshipTargetId] = useState(null);
   const [engagementTargetId, setEngagementTargetId] = useState(null);
@@ -32,6 +36,9 @@ export default function CompanyDemo({ companyId }) {
     companyProfileData.profiles[0];
   const activeTabDefinition =
     COMPANY_TABS.find((tab) => tab.id === activeTab) || COMPANY_TABS[0];
+  const memberListIds = companyLists
+    .filter((list) => list.companyIds.includes(company.id))
+    .map((list) => list.id);
   const handleTabChange = (tabId) => {
     if (tabId !== "technologies") setTechnologyTargetId(null);
     if (tabId !== "relationships") setRelationshipTargetId(null);
@@ -75,8 +82,10 @@ export default function CompanyDemo({ companyId }) {
       <div className={styles.companyProfile}>
         <CompanyHeader
           company={company}
-          following={following}
-          onToggleFollow={() => setFollowing((current) => !current)}
+          companyLists={companyLists}
+          memberListIds={memberListIds}
+          onToggleMembership={(listId, included) => onToggleMembership?.(listId, company.id, included)}
+          onCreateList={(name) => onCreateList?.({ name, companyIds: [company.id] })}
         />
 
         <CompanyNavigation activeTab={activeTab} onTabChange={handleTabChange} />

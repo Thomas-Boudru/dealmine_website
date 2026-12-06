@@ -4,7 +4,9 @@ import { useTranslation } from "react-i18next";
 import { Search, Building2, Radar } from "lucide-react";
 import companyProfileData from "../../data/demo/companyProfiles.json";
 import CompanyDemo from "./company/CompanyDemo";
+import MonitoringDemo from "./monitoring/MonitoringDemo";
 import SearchDemo from "./search/SearchDemo";
+import { createInitialMonitoringState } from "../../lib/monitoring";
 import styles from "../../styles/demo/DemoFrame.module.css";
 
 const TABS = [
@@ -32,12 +34,13 @@ export default function DemoFrame() {
   const [selectedCompanyId, setSelectedCompanyId] = useState(
     companyProfileData.defaultCompanyId,
   );
+  const [monitoringState, setMonitoringState] = useState(createInitialMonitoringState);
+  const [requestedSearch, setRequestedSearch] = useState(null);
 
   const tabsRef = useRef(null);
 
   const currentTab = TABS.find((tab) => tab.id === activeTab);
 
-  const ActiveIcon = currentTab.icon;
   const availableCompanyIds = companyProfileData.profiles.flatMap(
     (profile) => profile.searchResultIds || [],
   );
@@ -51,6 +54,124 @@ export default function DemoFrame() {
 
     setSelectedCompanyId(profile.id);
     setActiveTab("company");
+  }
+
+  function openCompanyProfile(profileId) {
+    setSelectedCompanyId(profileId);
+    setActiveTab("company");
+  }
+
+  function openSearchScenario(scenarioId) {
+    setRequestedSearch({
+      scenarioId,
+      openResults: Boolean(scenarioId),
+      requestId: Date.now(),
+    });
+    setActiveTab("search");
+  }
+
+  function createMonitor(configuration) {
+    setMonitoringState((current) => {
+      const duplicate = current.monitors.find(
+        (monitor) => !monitor.deleted && monitor.scenarioId === configuration.scenarioId,
+      );
+      if (duplicate) return current;
+      return {
+        ...current,
+        monitors: [
+          ...current.monitors,
+          {
+            id: `monitor-${configuration.scenarioId}-${Date.now()}`,
+            scenarioId: configuration.scenarioId,
+            name: configuration.name,
+            status: "active",
+            schedule: {
+              frequency: configuration.frequency || "weekly",
+              weekday: configuration.weekday || "monday",
+              localTime: configuration.localTime || "08:00",
+            },
+            emailEnabled: configuration.emailEnabled ?? true,
+            sendEmptyDigest: configuration.sendEmptyDigest ?? false,
+            nextRunAt: null,
+            isUserCreated: true,
+          },
+        ],
+      };
+    });
+  }
+
+  function updateMonitor(id, updates) {
+    setMonitoringState((current) => ({
+      ...current,
+      monitors: current.monitors.map((monitor) =>
+        monitor.id === id ? { ...monitor, ...updates } : monitor,
+      ),
+    }));
+  }
+
+  function deleteMonitor(id) {
+    updateMonitor(id, { deleted: true, status: "paused", nextRunAt: null });
+  }
+
+  function createList(input) {
+    const id = `list-${Date.now()}`;
+    setMonitoringState((current) => ({
+      ...current,
+      lists: [
+        ...current.lists,
+        {
+          id,
+          name: input.name,
+          companyIds: [...new Set(input.companyIds || [])],
+          categories: ["all"],
+          status: "active",
+          schedule: { frequency: "weekly", weekday: "monday", dayOfMonth: null, localTime: "08:00" },
+          emailEnabled: true,
+          sendEmptyDigest: false,
+          criticalAlerts: false,
+          isUserCreated: true,
+        },
+      ],
+    }));
+    return id;
+  }
+
+  function updateList(id, updates) {
+    setMonitoringState((current) => ({
+      ...current,
+      lists: current.lists.map((list) => list.id === id ? { ...list, ...updates } : list),
+    }));
+  }
+
+  function deleteList(id) {
+    updateList(id, { deleted: true });
+  }
+
+  function toggleMembership(listId, companyId, included) {
+    setMonitoringState((current) => ({
+      ...current,
+      lists: current.lists.map((list) => {
+        if (list.id !== listId) return list;
+        const companyIds = included
+          ? [...new Set([...list.companyIds, companyId])]
+          : list.companyIds.filter((id) => id !== companyId);
+        return { ...list, companyIds };
+      }),
+    }));
+  }
+
+  function setActivityRead(id, isRead) {
+    setMonitoringState((current) => ({
+      ...current,
+      activity: current.activity.map((item) => item.id === id ? { ...item, isRead } : item),
+    }));
+  }
+
+  function markAllRead() {
+    setMonitoringState((current) => ({
+      ...current,
+      activity: current.activity.map((item) => ({ ...item, isRead: true })),
+    }));
   }
 
   function handleTabChange(tabId, event) {
@@ -125,6 +246,10 @@ export default function DemoFrame() {
           <SearchDemo
             onViewCompany={handleViewCompany}
             availableCompanyIds={availableCompanyIds}
+            requestedSearch={requestedSearch}
+            monitors={monitoringState.monitors.filter((monitor) => !monitor.deleted)}
+            onCreateMonitor={createMonitor}
+            onOpenMonitoring={() => setActiveTab("monitoring")}
           />
         </div>
 
@@ -136,20 +261,30 @@ export default function DemoFrame() {
         >
           <CompanyDemo
             companyId={selectedCompanyId}
+            companyLists={monitoringState.lists.filter((list) => !list.deleted)}
+            onToggleMembership={toggleMembership}
+            onCreateList={createList}
           />
         </div>
 
-        {activeTab !== "search" && activeTab !== "company" && (
-          <div className={styles.placeholder}>
-            <div className={styles.placeholderIcon}>
-              <ActiveIcon size={28} strokeWidth={1.5} />
-            </div>
-
-            <h3>{t(currentTab.label)}</h3>
-
-            <p>{t("Interactive product preview")}</p>
-          </div>
-        )}
+        <div
+          className={`${styles.demoScreen} ${activeTab !== "monitoring" ? styles.hiddenScreen : ""}`}
+          aria-hidden={activeTab !== "monitoring"}
+        >
+          <MonitoringDemo
+            monitoringState={monitoringState}
+            onSetRead={setActivityRead}
+            onMarkAllRead={markAllRead}
+            onUpdateMonitor={updateMonitor}
+            onDeleteMonitor={deleteMonitor}
+            onCreateList={createList}
+            onUpdateList={updateList}
+            onDeleteList={deleteList}
+            onToggleMembership={toggleMembership}
+            onOpenSearch={openSearchScenario}
+            onOpenCompany={openCompanyProfile}
+          />
+        </div>
       </div>
     </div>
   );

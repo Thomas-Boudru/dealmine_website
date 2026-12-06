@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 1,
+  "demoMode": true,
+  "referenceDate": "2026-12-06",
+  "timezone": "Europe/Brussels",
+  "notes": [
+    "All monitoring configurations, run dates, detection assignments and read states are simulated. Evidence is inherited from existing datasets, not newly verified.",
+    "Resolve evidence and logos from existing datasets. Never treat a simulated discovery date as a publication date or a confirmed new business event.",
+    "List names represent fictional user portfolios, not verified commercial relationships.",
+    "No real emails or scheduled jobs."
+  ],
+  "dependencies": {
+    "search": "searchExamples.json (v2 scenario structure)",
+    "profiles": "companyProfiles.json (hiring version)"
+  },
+  "defaultTab": "activity",
+  "companies": [
+    {
+      "id": "ecofrost",
+      "searchResultRef": {
+        "scenarioId": "erp",
+        "resultId": "ecofrost"
+      },
+      "profileId": null
+    },
+    {
+      "id": "moore",
+      "searchResultRef": {
+        "scenarioId": "erp",
+        "resultId": "moore"
+      },
+      "profileId": null
+    },
+    {
+      "id": "sortbat",
+      "searchResultRef": {
+        "scenarioId": "erp",
+        "resultId": "sortbat"
+      },
+      "profileId": null
+    },
+    {
+      "id": "dester",
+      "searchResultRef": {
+        "scenarioId": "erp",
+        "resultId": "dester"
+      },
+      "profileId": null
+    },
+    {
+      "id": "ffp",
+      "searchResultRef": {
+        "scenarioId": "erp",
+        "resultId": "ffp"
+      },
+      "profileId": null
+    },
+    {
+      "id": "maaseik",
+      "searchResultRef": {
+        "scenarioId": "contracts",
+        "resultId": "maaseik"
+      },
+      "profileId": null
+    },
+    {
+      "id": "azo",
+      "searchResultRef": {
+        "scenarioId": "contracts",
+        "resultId": "azo"
+      },
+      "profileId": null
+    },
+    {
+      "id": "infrabel",
+      "searchResultRef": {
+        "scenarioId": "contracts",
+        "resultId": "infrabel"
+      },
+      "profileId": null
+    },
+    {
+      "id": "meemoo",
+      "searchResultRef": {
+        "scenarioId": "contracts",
+        "resultId": "meemoo"
+      },
+      "profileId": null
+    },
+    {
+      "id": "artevelde",
+      "searchResultRef": {
+        "scenarioId": "contracts",
+        "resultId": "artevelde"
+      },
+      "profileId": null
+    },
+    {
+      "id": "deceuninck",
+      "searchResultRef": {
+        "scenarioId": "delaware",
+        "resultId": "deceuninck"
+      },
+      "profileId": null
+    },
+    {
+      "id": "colruyt",
+      "searchResultRef": {
+        "scenarioId": "delaware",
+        "resultId": "colruyt"
+      },
+      "profileId": null
+    },
+    {
+      "id": "joris",
+      "searchResultRef": {
+        "scenarioId": "delaware",
+        "resultId": "joris"
+      },
+      "profileId": null
+    },
+    {
+      "id": "cosucra",
+      "searchResultRef": {
+        "scenarioId": "delaware",
+        "resultId": "cosucra"
+      },
+      "profileId": null
+    },
+    {
+      "id": "nipro",
+      "searchResultRef": {
+        "scenarioId": "delaware",
+        "resultId": "nipro"
+      },
+      "profileId": null
+    },
+    {
+      "id": "cegeka-keyes",
+      "searchResultRef": {
+        "scenarioId": "cloud",
+        "resultId": "cegeka-keyes"
+      },
+      "profileId": null
+    },
+    {
+      "id": "medi-market",
+      "searchResultRef": {
+        "scenarioId": "cloud",
+        "resultId": "medi-market"
+      },
+      "profileId": null
+    },
+    {
+      "id": "carrefour",
+      "searchResultRef": {
+        "scenarioId": "cloud",
+        "resultId": "carrefour"
+      },
+      "profileId": null
+    },
+    {
+      "id": "liantis",
+      "searchResultRef": {
+        "scenarioId": "cloud",
+        "resultId": "liantis"
+      },
+      "profileId": null
+    },
+    {
+      "id": "xerius",
+      "searchResultRef": {
+        "scenarioId": "cloud",
+        "resultId": "xerius"
+      },
+      "profileId": null
+    },
+    {
+      "id": "colruyt-group",
+      "profileId": "colruyt-group",
+      "searchResultRef": null
+    }
+  ],
+  "monitoredSearches": [
+    {
+      "id": "monitor-erp",
+      "scenarioId": "erp",
+      "name": "ERP opportunities in Belgium",
+      "translations": {
+        "fr": {
+          "name": "Opportunités ERP en Belgique"
+        },
+        "nl": {
+          "name": "ERP-kansen in België"
+        }
+      },
+      "status": "active",
+      "schedule": {
+        "frequency": "weekly",
+        "weekday": "monday",
+        "localTime": "08:00"
+      },
+      "emailEnabled": true,
+      "sendEmptyDigest": false,
+      "nextRunAt": "2026-12-07T08:00:00+01:00"
+    },
+    {
+      "id": "monitor-contracts",
+      "scenarioId": "contracts",
+      "name": "Public IT contract renewals",
+      "translations": {
+        "fr": {
+          "name": "Renouvellements de marchés publics IT"
+        },
+        "nl": {
+          "name": "Verlengingen van publieke IT-contracten"
+        }
+      },
+      "status": "active",
+      "schedule": {
+        "frequency": "weekly",
+        "weekday": "monday",
+        "localTime": "08:00"
+      },
+      "emailEnabled": true,
+      "sendEmptyDigest": false,
+      "nextRunAt": "2026-12-07T08:00:00+01:00"
+    },
+    {
+      "id": "monitor-delaware",
+      "scenarioId": "delaware",
+      "name": "Customers of delaware",
+      "translations": {
+        "fr": {
+          "name": "Clients de delaware"
+        },
+        "nl": {
+          "name": "Klanten van delaware"
+        }
+      },
+      "status": "active",
+      "schedule": {
+        "frequency": "weekly",
+        "weekday": "monday",
+        "localTime": "08:00"
+      },
+      "emailEnabled": true,
+      "sendEmptyDigest": false,
+      "nextRunAt": "2026-12-07T08:00:00+01:00"
+    },
+    {
+      "id": "monitor-cloud",
+      "scenarioId": "cloud",
+      "name": "Cloud infrastructure investments",
+      "translations": {
+        "fr": {
+          "name": "Investissements en infrastructure cloud"
+        },
+        "nl": {
+          "name": "Investeringen in cloudinfrastructuur"
+        }
+      },
+      "status": "paused",
+      "schedule": {
+        "frequency": "weekly",
+        "weekday": "monday",
+        "localTime": "08:00"
+      },
+      "emailEnabled": true,
+      "sendEmptyDigest": false,
+      "nextRunAt": null
+    }
+  ],
+  "companyLists": [
+    {
+      "id": "prospects",
+      "name": "Strategic prospects",
+      "translations": {
+        "fr": {
+          "name": "Prospects stratégiques"
+        },
+        "nl": {
+          "name": "Strategische prospects"
+        }
+      },
+      "companyIds": [
+        "colruyt-group",
+        "ecofrost",
+        "sortbat",
+        "dester",
+        "ffp"
+      ],
+      "categories": [
+        "all"
+      ],
+      "status": "active",
+      "schedule": {
+        "frequency": "weekly",
+        "weekday": "monday",
+        "dayOfMonth": null,
+        "localTime": "08:00"
+      },
+      "emailEnabled": true,
+      "sendEmptyDigest": false,
+      "criticalAlerts": false
+    },
+    {
+      "id": "customers",
+      "name": "Customers",
+      "translations": {
+        "fr": {
+          "name": "Clients"
+        },
+        "nl": {
+          "name": "Klanten"
+        }
+      },
+      "companyIds": [
+        "colruyt-group",
+        "medi-market",
+        "liantis"
+      ],
+      "categories": [
+        "all"
+      ],
+      "status": "active",
+      "schedule": {
+        "frequency": "weekly",
+        "weekday": "monday",
+        "dayOfMonth": null,
+        "localTime": "08:00"
+      },
+      "emailEnabled": true,
+      "sendEmptyDigest": false,
+      "criticalAlerts": false
+    },
+    {
+      "id": "competitors",
+      "name": "Competitors",
+      "translations": {
+        "fr": {
+          "name": "Concurrents"
+        },
+        "nl": {
+          "name": "Concurrenten"
+        }
+      },
+      "companyIds": [
+        "moore",
+        "cegeka-keyes"
+      ],
+      "categories": [
+        "all"
+      ],
+      "status": "active",
+      "schedule": {
+        "frequency": "weekly",
+        "weekday": "monday",
+        "dayOfMonth": null,
+        "localTime": "08:00"
+      },
+      "emailEnabled": true,
+      "sendEmptyDigest": false,
+      "criticalAlerts": false
+    },
+    {
+      "id": "suppliers",
+      "name": "Suppliers",
+      "translations": {
+        "fr": {
+          "name": "Fournisseurs"
+        },
+        "nl": {
+          "name": "Leveranciers"
+        }
+      },
+      "companyIds": [
+        "colruyt-group",
+        "moore",
+        "cegeka-keyes"
+      ],
+      "categories": [
+        "financial",
+        "legal"
+      ],
+      "status": "active",
+      "schedule": {
+        "frequency": "monthly",
+        "weekday": null,
+        "dayOfMonth": 1,
+        "localTime": "08:00"
+      },
+      "emailEnabled": true,
+      "sendEmptyDigest": false,
+      "criticalAlerts": true
+    }
+  ],
+  "monitoringRuns": [
+    {
+      "id": "monitor-erp-2026-11-30",
+      "monitorId": "monitor-erp",
+      "executedAt": "2026-11-30T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [
+        "erp-ecofrost-0",
+        "erp-ecofrost-1",
+        "erp-sortbat-0"
+      ],
+      "newMatchCount": 2,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-erp-2026-11-23",
+      "monitorId": "monitor-erp",
+      "executedAt": "2026-11-23T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [],
+      "newMatchCount": 0,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-erp-2026-11-16",
+      "monitorId": "monitor-erp",
+      "executedAt": "2026-11-16T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [],
+      "newMatchCount": 0,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-contracts-2026-11-30",
+      "monitorId": "monitor-contracts",
+      "executedAt": "2026-11-30T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [
+        "contracts-infrabel-0",
+        "contracts-maaseik-0"
+      ],
+      "newMatchCount": 2,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-contracts-2026-11-23",
+      "monitorId": "monitor-contracts",
+      "executedAt": "2026-11-23T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [],
+      "newMatchCount": 0,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-contracts-2026-11-16",
+      "monitorId": "monitor-contracts",
+      "executedAt": "2026-11-16T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [],
+      "newMatchCount": 0,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-delaware-2026-11-30",
+      "monitorId": "monitor-delaware",
+      "executedAt": "2026-11-30T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [
+        "delaware-deceuninck-0"
+      ],
+      "newMatchCount": 1,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-delaware-2026-11-23",
+      "monitorId": "monitor-delaware",
+      "executedAt": "2026-11-23T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [],
+      "newMatchCount": 0,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-delaware-2026-11-16",
+      "monitorId": "monitor-delaware",
+      "executedAt": "2026-11-16T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [],
+      "newMatchCount": 0,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-cloud-2026-11-30",
+      "monitorId": "monitor-cloud",
+      "executedAt": "2026-11-30T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [],
+      "newMatchCount": 0,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-cloud-2026-11-23",
+      "monitorId": "monitor-cloud",
+      "executedAt": "2026-11-23T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [],
+      "newMatchCount": 0,
+      "isSimulated": true
+    },
+    {
+      "id": "monitor-cloud-2026-11-16",
+      "monitorId": "monitor-cloud",
+      "executedAt": "2026-11-16T08:00:00+01:00",
+      "status": "completed",
+      "activityIds": [],
+      "newMatchCount": 0,
+      "isSimulated": true
+    }
+  ],
+  "activity": [
+    {
+      "id": "hiring-bi-engineer",
+      "companyId": "colruyt-group",
+      "type": "signal",
+      "category": "hiring",
+      "evidenceRef": {
+        "dataset": "companyProfiles",
+        "profileId": "colruyt-group",
+        "collection": "signals",
+        "itemId": "hiring-bi-engineer"
+      },
+      "monitorIds": [],
+      "listIds": [
+        "prospects",
+        "customers"
+      ],
+      "simulatedDetectedAt": "2026-12-06T08:00:00+01:00",
+      "isRead": false,
+      "isSimulated": true
+    },
+    {
+      "id": "hiring-business-architect",
+      "companyId": "colruyt-group",
+      "type": "signal",
+      "category": "hiring",
+      "evidenceRef": {
+        "dataset": "companyProfiles",
+        "profileId": "colruyt-group",
+        "collection": "signals",
+        "itemId": "hiring-business-architect"
+      },
+      "monitorIds": [],
+      "listIds": [
+        "prospects",
+        "customers"
+      ],
+      "simulatedDetectedAt": "2026-12-06T08:00:00+01:00",
+      "isRead": false,
+      "isSimulated": true
+    },
+    {
+      "id": "stibo-signal",
+      "companyId": "colruyt-group",
+      "type": "signal",
+      "category": "technology",
+      "evidenceRef": {
+        "dataset": "companyProfiles",
+        "profileId": "colruyt-group",
+        "collection": "signals",
+        "itemId": "stibo-signal"
+      },
+      "monitorIds": [],
+      "listIds": [
+        "prospects",
+        "customers"
+      ],
+      "simulatedDetectedAt": "2026-12-03T08:00:00+01:00",
+      "isRead": false,
+      "isSimulated": true
+    },
+    {
+      "id": "toshiba-signal",
+      "companyId": "colruyt-group",
+      "type": "signal",
+      "category": "operations",
+      "evidenceRef": {
+        "dataset": "companyProfiles",
+        "profileId": "colruyt-group",
+        "collection": "signals",
+        "itemId": "toshiba-signal"
+      },
+      "monitorIds": [],
+      "listIds": [
+        "prospects",
+        "customers"
+      ],
+      "simulatedDetectedAt": "2026-12-02T08:00:00+01:00",
+      "isRead": false,
+      "isSimulated": true
+    },
+    {
+      "id": "cart-signal",
+      "companyId": "colruyt-group",
+      "type": "signal",
+      "category": "operations",
+      "evidenceRef": {
+        "dataset": "companyProfiles",
+        "profileId": "colruyt-group",
+        "collection": "signals",
+        "itemId": "cart-signal"
+      },
+      "monitorIds": [],
+      "listIds": [
+        "prospects",
+        "customers"
+      ],
+      "simulatedDetectedAt": "2026-12-01T08:00:00+01:00",
+      "isRead": true,
+      "isSimulated": true
+    },
+    {
+      "id": "figures-signal",
+      "companyId": "colruyt-group",
+      "type": "signal",
+      "category": "financial",
+      "evidenceRef": {
+        "dataset": "companyProfiles",
+        "profileId": "colruyt-group",
+        "collection": "signals",
+        "itemId": "figures-signal"
+      },
+      "monitorIds": [],
+      "listIds": [
+        "prospects",
+        "customers",
+        "suppliers"
+      ],
+      "simulatedDetectedAt": "2026-12-01T08:00:00+01:00",
+      "isRead": true,
+      "isSimulated": true
+    },
+    {
+      "id": "erp-ecofrost-0",
+      "companyId": "ecofrost",
+      "type": "new-match",
+      "category": "hiring",
+      "evidenceRef": {
+        "dataset": "searchExamples",
+        "scenarioId": "erp",
+        "resultId": "ecofrost",
+        "signalIndex": 0,
+        "expectedTitle": "ERP implementation recruitment"
+      },
+      "monitorIds": [
+        "monitor-erp"
+      ],
+      "listIds": [
+        "prospects"
+      ],
+      "simulatedDetectedAt": "2026-11-30T08:00:00+01:00",
+      "isRead": true,
+      "isSimulated": true
+    },
+    {
+      "id": "erp-ecofrost-1",
+      "companyId": "ecofrost",
+      "type": "signal",
+      "category": "expansion",
+      "evidenceRef": {
+        "dataset": "searchExamples",
+        "scenarioId": "erp",
+        "resultId": "ecofrost",
+        "signalIndex": 1,
+        "expectedTitle": "Industrial expansion"
+      },
+      "monitorIds": [
+        "monitor-erp"
+      ],
+      "listIds": [
+        "prospects"
+      ],
+      "simulatedDetectedAt": "2026-11-30T08:00:00+01:00",
+      "isRead": true,
+      "isSimulated": true
+    },
+    {
+      "id": "erp-sortbat-0",
+      "companyId": "sortbat",
+      "type": "new-match",
+      "category": "hiring",
+      "evidenceRef": {
+        "dataset": "searchExamples",
+        "scenarioId": "erp",
+        "resultId": "sortbat",
+        "signalIndex": 0,
+        "expectedTitle": "ERP rollout recruitment"
+      },
+      "monitorIds": [
+        "monitor-erp"
+      ],
+      "listIds": [
+        "prospects"
+      ],
+      "simulatedDetectedAt": "2026-11-30T08:00:00+01:00",
+      "isRead": true,
+      "isSimulated": true
+    },
+    {
+      "id": "delaware-deceuninck-0",
+      "companyId": "deceuninck",
+      "type": "new-match",
+      "category": "relationships",
+      "evidenceRef": {
+        "dataset": "searchExamples",
+        "scenarioId": "delaware",
+        "resultId": "deceuninck",
+        "signalIndex": 0,
+        "expectedTitle": "Documented customer relationship"
+      },
+      "monitorIds": [
+        "monitor-delaware"
+      ],
+      "listIds": [],
+      "simulatedDetectedAt": "2026-11-30T08:00:00+01:00",
+      "isRead": true,
+      "isSimulated": true
+    },
+    {
+      "id": "contracts-infrabel-0",
+      "companyId": "infrabel",
+      "type": "new-match",
+      "category": "contracts",
+      "evidenceRef": {
+        "dataset": "searchExamples",
+        "scenarioId": "contracts",
+        "resultId": "infrabel",
+        "signalIndex": 0,
+        "expectedTitle": "Reported contract expiry"
+      },
+      "monitorIds": [
+        "monitor-contracts"
+      ],
+      "listIds": [],
+      "simulatedDetectedAt": "2026-11-30T08:00:00+01:00",
+      "isRead": true,
+      "isSimulated": true
+    },
+    {
+      "id": "contracts-maaseik-0",
+      "companyId": "maaseik",
+      "type": "new-match",
+      "category": "contracts",
+      "evidenceRef": {
+        "dataset": "searchExamples",
+        "scenarioId": "contracts",
+        "resultId": "maaseik",
+        "signalIndex": 0,
+        "expectedTitle": "Reported contract expiry"
+      },
+      "monitorIds": [
+        "monitor-contracts"
+      ],
+      "listIds": [],
+      "simulatedDetectedAt": "2026-11-30T08:00:00+01:00",
+      "isRead": true,
+      "isSimulated": true
+    }
+  ],
+  "notificationSettings": {
+    "emailEnabled": true,
+    "sendEmptyDigest": false,
+    "defaultFrequency": "weekly",
+    "defaultWeekday": "monday",
+    "localTime": "08:00"
+  }
+}

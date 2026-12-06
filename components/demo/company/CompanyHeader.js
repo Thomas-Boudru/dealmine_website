@@ -1,12 +1,22 @@
 import { Check, ExternalLink, Plus } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import CompanyLogo from "../search/CompanyLogo";
 
 import styles from "../../../styles/demo/CompanyDemo.module.css";
 
-export default function CompanyHeader({ company, following, onToggleFollow }) {
+export default function CompanyHeader({
+  company,
+  companyLists = [],
+  memberListIds = [],
+  onToggleMembership,
+  onCreateList,
+}) {
   const { t } = useTranslation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [newListName, setNewListName] = useState("");
+  const following = memberListIds.length > 0;
   const { identity, enrichment } = company;
   const location = [identity.headquarters?.locality, identity.headquarters?.country]
     .filter(Boolean)
@@ -52,19 +62,37 @@ export default function CompanyHeader({ company, following, onToggleFollow }) {
           </span>
         )}
 
-        <button
-          type="button"
-          className={styles.followButton}
-          aria-pressed={following}
-          onClick={onToggleFollow}
-        >
-          {following ? (
-            <Check size={17} aria-hidden="true" />
-          ) : (
-            <Plus size={18} aria-hidden="true" />
+        <div className={styles.followMenuWrap}>
+          <button
+            type="button"
+            className={styles.followButton}
+            aria-pressed={following}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((value) => !value)}
+          >
+            {following ? <Check size={17} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
+            {t(following ? "Following" : "Follow")}
+          </button>
+          {menuOpen && (
+            <div className={styles.followMenu}>
+              <strong>{t("Add to company lists")}</strong>
+              {companyLists.map((list) => (
+                <label key={list.id}>
+                  <input
+                    type="checkbox"
+                    checked={memberListIds.includes(list.id)}
+                    onChange={(event) => onToggleMembership(list.id, event.target.checked)}
+                  />
+                  <span>{t(list.name)}</span>
+                </label>
+              ))}
+              <form onSubmit={(event) => { event.preventDefault(); const name = newListName.trim(); if (!name) return; onCreateList(name); setNewListName(""); }}>
+                <input value={newListName} onChange={(event) => setNewListName(event.target.value)} placeholder={t("New list name")} aria-label={t("New list name")} />
+                <button type="submit" aria-label={t("Create list")}><Plus size={14} aria-hidden="true" /></button>
+              </form>
+            </div>
           )}
-          {t(following ? "Following" : "Follow")}
-        </button>
+        </div>
       </div>
     </header>
   );
