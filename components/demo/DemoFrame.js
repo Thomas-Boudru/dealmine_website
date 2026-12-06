@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Search, Building2, Network, Zap, Radar } from "lucide-react";
+import { Search, Building2, Radar } from "lucide-react";
 import companyProfileData from "../../data/demo/companyProfiles.json";
 import CompanyDemo from "./company/CompanyDemo";
 import SearchDemo from "./search/SearchDemo";
@@ -17,16 +17,6 @@ const TABS = [
     id: "company",
     label: "Company intelligence",
     icon: Building2,
-  },
-  {
-    id: "relationships",
-    label: "Relationships",
-    icon: Network,
-  },
-  {
-    id: "signals",
-    label: "Buying signals",
-    icon: Zap,
   },
   {
     id: "monitoring",
