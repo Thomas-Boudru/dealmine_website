@@ -53,12 +53,21 @@ function normalizeText(value) {
   return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
 }
 
-function logServiceError(message, error) {
-  console.error(message, {
+function logServiceError(category, error) {
+  console.error(`[early-access] ${category}`, {
     code: error?.code,
     name: error?.name,
     statusCode: error?.statusCode || error?.status,
   });
+}
+
+function isConnectionError(error) {
+  return (
+    !error?.code &&
+    /fetch|network|connection|resolve/i.test(
+      `${error?.name || ""} ${error?.message || ""}`,
+    )
+  );
 }
 
 export const config = {
@@ -94,6 +103,7 @@ export default async function handler(req, res) {
     }
 
     if (isRateLimited(req)) {
+      console.warn("[early-access] rate_limited");
       res.setHeader("Retry-After", String(RATE_LIMIT_WINDOW_MS / 1000));
 
       return res.status(429).json({
@@ -118,6 +128,12 @@ export default async function handler(req, res) {
       email.length > 254 ||
       (companyName && companyName.length > 120)
     ) {
+      console.warn("[early-access] validation_failed", {
+        invalidFullName: !fullName || fullName.length > 100,
+        invalidEmail: !EMAIL_PATTERN.test(email) || email.length > 254,
+        invalidCompanyName: Boolean(companyName && companyName.length > 120),
+      });
+
       return res.status(400).json({
         ok: false,
         error: "Invalid request",
@@ -141,7 +157,12 @@ export default async function handler(req, res) {
     }
 
     if (insertError) {
-      logServiceError("Early access insert failed.", insertError);
+      logServiceError(
+        isConnectionError(insertError)
+          ? "supabase_connection_failed"
+          : "supabase_insert_failed",
+        insertError,
+      );
 
       return res.status(500).json({
         ok: false,
@@ -181,15 +202,29 @@ export default async function handler(req, res) {
         .eq("id", request.id);
 
       if (updateError) {
-        logServiceError("Confirmation status update failed.", updateError);
+        logServiceError("supabase_confirmation_update_failed", updateError);
       }
     } catch (emailError) {
-      logServiceError("Confirmation email failed.", emailError);
+      logServiceError(
+        emailError?.code === "MISSING_RESEND_CONFIGURATION"
+          ? "configuration_failed"
+          : isConnectionError(emailError)
+            ? "resend_connection_failed"
+            : "resend_send_failed",
+        emailError,
+      );
     }
 
     return res.status(200).json({ ok: true });
   } catch (error) {
-    logServiceError("Early access request failed.", error);
+    logServiceError(
+      error?.code === "MISSING_SUPABASE_CONFIGURATION"
+        ? "configuration_failed"
+        : isConnectionError(error)
+          ? "supabase_connection_failed"
+          : "unexpected_failure",
+      error,
+    );
 
     return res.status(500).json({
       ok: false,
