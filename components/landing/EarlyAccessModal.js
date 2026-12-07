@@ -17,19 +17,12 @@ const INITIAL_VALUES = {
   fullName: "",
   email: "",
   companyName: "",
+  website: "",
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function submitEarlyAccessRequest(payload) {
-  if (
-    process.env.NODE_ENV === "development" &&
-    process.env.NEXT_PUBLIC_EARLY_ACCESS_PREVIEW_SUCCESS === "true"
-  ) {
-    await new Promise((resolve) => window.setTimeout(resolve, 600));
-    return { ok: true, preview: true };
-  }
-
   const response = await fetch("/api/early-access", {
     method: "POST",
     headers: {
@@ -42,11 +35,13 @@ async function submitEarlyAccessRequest(payload) {
     throw new Error("EARLY_ACCESS_SUBMISSION_FAILED");
   }
 
-  const contentType = response.headers.get("content-type") || "";
+  const result = await response.json();
 
-  return contentType.includes("application/json")
-    ? response.json()
-    : { ok: true };
+  if (!result.ok) {
+    throw new Error("EARLY_ACCESS_SUBMISSION_FAILED");
+  }
+
+  return result;
 }
 
 function validate(values, t) {
@@ -115,11 +110,10 @@ function Field({
 export default function EarlyAccessModal({
   isOpen,
   view,
-  metadata,
   onClose,
   onRequestEarlyAccess,
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
@@ -159,7 +153,8 @@ export default function EarlyAccessModal({
         fullName: values.fullName.trim(),
         email: values.email.trim(),
         companyName: values.companyName.trim() || null,
-        metadata,
+        language: i18n.resolvedLanguage || i18n.language || "en",
+        website: values.website,
       });
       setStatus("success");
     } catch {
@@ -255,6 +250,18 @@ export default function EarlyAccessModal({
           </div>
 
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
+            <div className={styles.honeypot} aria-hidden="true">
+              <label htmlFor="early-access-website">Website</label>
+              <input
+                id="early-access-website"
+                name="website"
+                value={values.website}
+                onChange={(event) => updateField("website", event.target.value)}
+                autoComplete="off"
+                tabIndex={-1}
+              />
+            </div>
+
             <Field
               id="early-access-name"
               icon={UserRound}

@@ -10,14 +10,12 @@ export default function Hero({ onEarlyAccess, onExplore }) {
   const { openEarlyAccess } = useEarlyAccess();
 
   function handleEarlyAccess() {
-    const metadata = { source: "hero" };
-
     if (onEarlyAccess) {
-      onEarlyAccess(metadata);
+      onEarlyAccess();
       return;
     }
 
-    openEarlyAccess(metadata);
+    openEarlyAccess();
   }
 
   const commonImageProps = {

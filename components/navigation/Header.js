@@ -230,26 +230,26 @@ export default function Header({
     setActiveMenu((previous) => (previous === menu ? null : menu));
   }
 
-  function handleEarlyAccess(source = "header") {
+  function handleEarlyAccess() {
     closeMenus();
 
     if (onEarlyAccess) {
-      onEarlyAccess({ source });
+      onEarlyAccess();
       return;
     }
 
-    openEarlyAccess({ source });
+    openEarlyAccess();
   }
 
-  function handleLogin(source = "header-login") {
+  function handleLogin() {
     closeMenus();
 
     if (onLogin) {
-      onLogin({ source });
+      onLogin();
       return;
     }
 
-    openLogin({ source });
+    openLogin();
   }
 
   function handleLanguageChange(locale) {
@@ -423,7 +423,7 @@ export default function Header({
             <button
               type="button"
               className={styles.login}
-              onClick={() => handleLogin("header-login-desktop")}
+                onClick={handleLogin}
             >
               {t("Log in")}
             </button>
@@ -438,7 +438,7 @@ export default function Header({
               <button
                 type="button"
                 className={styles.cta}
-                onClick={() => handleEarlyAccess("header-desktop")}
+                onClick={handleEarlyAccess}
               >
                 {t("Get early access")}
                 <ArrowRight size={14} />
@@ -458,7 +458,7 @@ export default function Header({
               <button
                 type="button"
                 className={`${styles.cta} ${styles.mobileHeaderCta}`}
-                onClick={() => handleEarlyAccess("header-mobile-sticky")}
+                onClick={handleEarlyAccess}
               >
                 {t("Get early access")}
               </button>
@@ -588,7 +588,7 @@ export default function Header({
               <button
                 type="button"
                 className={styles.mobileLogin}
-                onClick={() => handleLogin("header-login-mobile")}
+                onClick={handleLogin}
               >
                 {t("Log in")}
               </button>
@@ -596,7 +596,7 @@ export default function Header({
               <button
                 type="button"
                 className={styles.cta}
-                onClick={() => handleEarlyAccess("header-mobile-menu")}
+                onClick={handleEarlyAccess}
               >
                 {t("Get early access")}
                 <ArrowRight size={14} />

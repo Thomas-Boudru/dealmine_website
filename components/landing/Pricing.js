@@ -124,11 +124,7 @@ export default function Pricing({ onSelectPlan }) {
       return;
     }
 
-    openEarlyAccess({
-      source: "pricing",
-      selectedPricingPlan: selection.plan,
-      billing: selection.billing,
-    });
+    openEarlyAccess();
   }
 
   function closeComparison() {

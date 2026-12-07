@@ -13,20 +13,12 @@ export function EarlyAccessProvider({ children }) {
   const [modalState, setModalState] = useState({
     isOpen: false,
     view: "early-access",
-    metadata: null,
   });
 
-  const openModal = useCallback((view, metadata = {}) => {
+  const openModal = useCallback((view) => {
     setModalState({
       isOpen: true,
       view,
-      metadata: {
-        currentPage:
-          typeof window === "undefined"
-            ? undefined
-            : `${window.location.pathname}${window.location.search}${window.location.hash}`,
-        ...metadata,
-      },
     });
   }, []);
 
@@ -39,8 +31,8 @@ export function EarlyAccessProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      openEarlyAccess: (metadata) => openModal("early-access", metadata),
-      openLogin: (metadata) => openModal("login", metadata),
+      openEarlyAccess: () => openModal("early-access"),
+      openLogin: () => openModal("login"),
     }),
     [openModal],
   );
@@ -52,7 +44,6 @@ export function EarlyAccessProvider({ children }) {
       <EarlyAccessModal
         isOpen={modalState.isOpen}
         view={modalState.view}
-        metadata={modalState.metadata}
         onClose={closeModal}
         onRequestEarlyAccess={() =>
           setModalState((current) => ({
