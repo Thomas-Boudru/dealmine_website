@@ -11,11 +11,11 @@ export default function Hero({ onEarlyAccess, onExplore }) {
 
   function handleEarlyAccess() {
     if (onEarlyAccess) {
-      onEarlyAccess();
+      onEarlyAccess({ button_location: "hero" });
       return;
     }
 
-    openEarlyAccess();
+    openEarlyAccess({ button_location: "hero" });
   }
 
   const commonImageProps = {

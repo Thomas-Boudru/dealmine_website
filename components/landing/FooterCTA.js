@@ -10,11 +10,11 @@ export default function FooterCTA({ onEarlyAccess }) {
 
   function handleEarlyAccess() {
     if (onEarlyAccess) {
-      onEarlyAccess();
+      onEarlyAccess({ button_location: "footer_cta" });
       return;
     }
 
-    openEarlyAccess();
+    openEarlyAccess({ button_location: "footer_cta" });
   }
 
   return (

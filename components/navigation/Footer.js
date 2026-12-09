@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
-import { Globe } from "lucide-react";
 
 import FooterCTA from "../landing/FooterCTA";
 import styles from "../../styles/navigation/Footer.module.css";
 import FooterLanguageSelector from "../navigation/FooterLanguageSelector";
 import { requestUseCaseNavigation } from "../../lib/useCaseNavigation";
+import { captureAnalyticsEvent } from "../../lib/analytics";
+import { useAnalyticsConsent } from "../common/AnalyticsConsent";
 
 const FOOTER_GROUPS = [
   {
@@ -96,26 +97,13 @@ const FOOTER_GROUPS = [
   },
 ];
 
-const LANGUAGES = [
-  { code: "en", label: "English" },
-  { code: "fr", label: "Français" },
-  { code: "nl", label: "Nederlands" },
-];
-
 export default function Footer({ onEarlyAccess }) {
   const { t } = useTranslation();
   const router = useRouter();
+  const { analyticsAvailable, openAnalyticsPreferences } =
+    useAnalyticsConsent();
 
   const currentLanguage = router.locale || "en";
-
-  const handleLanguageChange = (event) => {
-    const locale = event.target.value;
-
-    router.push(router.asPath, router.asPath, {
-      locale,
-      scroll: false,
-    });
-  };
 
   return (
     <footer className={styles.footer}>
@@ -159,6 +147,13 @@ export default function Footer({ onEarlyAccess }) {
                           if (link.useCaseId) {
                             requestUseCaseNavigation(link.useCaseId);
                           }
+
+                          if (link.href === "/contact") {
+                            captureAnalyticsEvent("contact_clicked", {
+                              language: currentLanguage,
+                              button_location: "footer",
+                            });
+                          }
                         }}
                       >
                         {t(link.label)}
@@ -176,7 +171,19 @@ export default function Footer({ onEarlyAccess }) {
             © {new Date().getFullYear()} DealMine. {t("All rights reserved.")}
           </p>
 
-          <FooterLanguageSelector />
+          <div className={styles.preferences}>
+            {analyticsAvailable && (
+              <button
+                type="button"
+                className={styles.preferencesButton}
+                onClick={openAnalyticsPreferences}
+              >
+                {t("Analytics preferences")}
+              </button>
+            )}
+
+            <FooterLanguageSelector />
+          </div>
         </div>
       </div>
     </footer>

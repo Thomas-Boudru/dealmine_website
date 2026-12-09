@@ -119,12 +119,18 @@ export default function Pricing({ onSelectPlan }) {
   }
 
   function handleSelectPlan(selection) {
+    const properties = {
+      button_location: "pricing",
+      plan: selection.plan,
+      billing: selection.billing,
+    };
+
     if (onSelectPlan) {
-      onSelectPlan(selection);
+      onSelectPlan(properties);
       return;
     }
 
-    openEarlyAccess();
+    openEarlyAccess(properties);
   }
 
   function closeComparison() {

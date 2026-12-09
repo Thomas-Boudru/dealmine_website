@@ -99,7 +99,7 @@ export default async function handler(req, res) {
 
     // Silently accept bot submissions that fill the hidden website field.
     if (typeof body.website === "string" && body.website.trim()) {
-      return res.status(200).json({ ok: true });
+      return res.status(200).json({ ok: true, created: false });
     }
 
     if (isRateLimited(req)) {
@@ -153,7 +153,7 @@ export default async function handler(req, res) {
       .single();
 
     if (insertError?.code === "23505") {
-      return res.status(200).json({ ok: true });
+      return res.status(200).json({ ok: true, created: false });
     }
 
     if (insertError) {
@@ -215,7 +215,7 @@ export default async function handler(req, res) {
       );
     }
 
-    return res.status(200).json({ ok: true });
+    return res.status(200).json({ ok: true, created: true });
   } catch (error) {
     logServiceError(
       error?.code === "MISSING_SUPABASE_CONFIGURATION"

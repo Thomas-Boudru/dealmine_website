@@ -19,9 +19,11 @@ import {
 } from "../../lib/siteConfig";
 
 import styles from "../../styles/common/ContactPage.module.css";
+import { captureAnalyticsEvent } from "../../lib/analytics";
 
 export default function ContactPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = i18n.resolvedLanguage || i18n.language || "en";
 
   return (
     <SecondaryPageLayout>
@@ -63,7 +65,16 @@ export default function ContactPage() {
                   )}
                 </p>
 
-                <a href={`mailto:${CONTACT_EMAIL}`} className={styles.textLink}>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className={styles.textLink}
+                  onClick={() =>
+                    captureAnalyticsEvent("contact_clicked", {
+                      language,
+                      button_location: "contact_page_product",
+                    })
+                  }
+                >
                   {CONTACT_EMAIL}
 
                   <ArrowUpRight
@@ -94,6 +105,12 @@ export default function ContactPage() {
                     t("Privacy request"),
                   )}`}
                   className={styles.textLink}
+                  onClick={() =>
+                    captureAnalyticsEvent("contact_clicked", {
+                      language,
+                      button_location: "contact_page_privacy",
+                    })
+                  }
                 >
                   {PRIVACY_EMAIL}
 
@@ -142,6 +159,12 @@ export default function ContactPage() {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.primaryAction}
+              onClick={() =>
+                captureAnalyticsEvent("book_demo_clicked", {
+                  language,
+                  button_location: "contact_page",
+                })
+              }
             >
               {t("Schedule a call")}
 

@@ -11,6 +11,7 @@ import { useEarlyAccess } from "../common/EarlyAccessContext";
 
 import styles from "../../styles/navigation/Header.module.css";
 import { requestUseCaseNavigation } from "../../lib/useCaseNavigation";
+import { captureAnalyticsEvent } from "../../lib/analytics";
 
 const PRODUCT_LINKS = [
   {
@@ -233,12 +234,16 @@ export default function Header({
   function handleEarlyAccess() {
     closeMenus();
 
+    const properties = {
+      button_location: mobileMenuOpen ? "mobile_menu" : "header",
+    };
+
     if (onEarlyAccess) {
-      onEarlyAccess();
+      onEarlyAccess(properties);
       return;
     }
 
-    openEarlyAccess();
+    openEarlyAccess(properties);
   }
 
   function handleLogin() {
@@ -254,6 +259,14 @@ export default function Header({
 
   function handleLanguageChange(locale) {
     closeMenus();
+
+    if (locale === currentLanguage) return;
+
+    captureAnalyticsEvent("language_changed", {
+      language: locale,
+      previous_language: currentLanguage,
+      button_location: "header",
+    });
 
     router.push(router.asPath, router.asPath, {
       locale,

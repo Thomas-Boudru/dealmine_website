@@ -1101,5 +1101,11 @@
   "Your early access request has been received. We'll be in touch as soon as your access becomes available.": "Your early access request has been received. We'll be in touch as soon as your access becomes available.",
   "Book a personal demo and get a closer look at what we're building.": "Book a personal demo and get a closer look at what we're building.",
   "See you soon,": "See you soon,",
-  "The DealMine team": "The DealMine team"
+  "The DealMine team": "The DealMine team",
+  "Analytics preferences": "Analytics preferences",
+  "Privacy-friendly analytics": "Privacy-friendly analytics",
+  "With your permission, DealMine sends privacy-friendly traffic and conversion events to PostHog. No analytics cookies, session recordings, form content or personal profiles are used.": "With your permission, DealMine sends privacy-friendly traffic and conversion events to PostHog. No analytics cookies, session recordings, form content or personal profiles are used.",
+  "Learn more": "Learn more",
+  "Reject analytics": "Reject analytics",
+  "Allow analytics": "Allow analytics"
 }

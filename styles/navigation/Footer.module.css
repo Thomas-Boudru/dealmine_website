@@ -145,6 +145,32 @@
   color: rgba(245, 245, 245, 0.5);
 }
 
+.preferences {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.preferencesButton {
+  padding: 0;
+  color: rgba(245, 245, 245, 0.6);
+  font: 500 12px var(--font-body);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  transition: color var(--transition-fast);
+}
+
+.preferencesButton:hover {
+  color: var(--color-primary);
+}
+
+.preferencesButton:focus-visible {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
 /* ========================================
    LANGUAGE
 ======================================== */
@@ -227,6 +253,12 @@
     align-items: flex-start;
     flex-direction: column-reverse;
     gap: 16px;
+  }
+
+  .preferences {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 12px;
   }
 
   .navigation {

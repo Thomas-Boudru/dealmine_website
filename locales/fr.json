@@ -1127,4 +1127,10 @@
   ,"Book a personal demo and get a closer look at what we're building.": "Réservez une démonstration personnalisée et découvrez de plus près ce que nous construisons."
   ,"See you soon,": "À bientôt,"
   ,"The DealMine team": "L’équipe DealMine"
+  ,"Analytics preferences": "Préférences d’analyse"
+  ,"Privacy-friendly analytics": "Analyse respectueuse de la vie privée"
+  ,"With your permission, DealMine sends privacy-friendly traffic and conversion events to PostHog. No analytics cookies, session recordings, form content or personal profiles are used.": "Avec votre accord, DealMine envoie à PostHog des événements de trafic et de conversion respectueux de la vie privée. Aucun cookie analytique, enregistrement de session, contenu de formulaire ou profil personnel n’est utilisé."
+  ,"Learn more": "En savoir plus"
+  ,"Reject analytics": "Refuser l’analyse"
+  ,"Allow analytics": "Autoriser l’analyse"
 }

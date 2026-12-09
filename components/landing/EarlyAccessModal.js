@@ -12,6 +12,7 @@ import {
 
 import ImmersiveModal from "../common/ImmersiveModal";
 import styles from "../../styles/landing/EarlyAccessModal.module.css";
+import { captureAnalyticsEvent } from "../../lib/analytics";
 
 const INITIAL_VALUES = {
   fullName: "",
@@ -149,15 +150,27 @@ export default function EarlyAccessModal({
     setErrors({});
 
     try {
-      await submitEarlyAccessRequest({
+      const result = await submitEarlyAccessRequest({
         fullName: values.fullName.trim(),
         email: values.email.trim(),
         companyName: values.companyName.trim() || null,
         language: i18n.resolvedLanguage || i18n.language || "en",
         website: values.website,
       });
+
+      if (result.created) {
+        captureAnalyticsEvent("early_access_submitted", {
+          language: i18n.resolvedLanguage || i18n.language || "en",
+          button_location: "early_access_modal",
+        });
+      }
+
       setStatus("success");
     } catch {
+      captureAnalyticsEvent("early_access_failed", {
+        language: i18n.resolvedLanguage || i18n.language || "en",
+        button_location: "early_access_modal",
+      });
       setStatus("error");
     }
   }
@@ -200,7 +213,16 @@ export default function EarlyAccessModal({
 
           <p className={styles.contactNote}>
             {t("Already in touch with us?")}{" "}
-            <Link href="/contact" onClick={onClose}>
+            <Link
+              href="/contact"
+              onClick={() => {
+                captureAnalyticsEvent("contact_clicked", {
+                  language: i18n.resolvedLanguage || i18n.language || "en",
+                  button_location: "login_modal",
+                });
+                onClose();
+              }}
+            >
               {t("Contact us")}
             </Link>
           </p>
@@ -230,6 +252,12 @@ export default function EarlyAccessModal({
             href="https://cal.com/dealmine/discover-dealmine"
             target="_blank"
             rel="noreferrer"
+            onClick={() =>
+              captureAnalyticsEvent("book_demo_clicked", {
+                language: i18n.resolvedLanguage || i18n.language || "en",
+                button_location: "early_access_success",
+              })
+            }
           >
             {t("Book a personal demo")}
             <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />

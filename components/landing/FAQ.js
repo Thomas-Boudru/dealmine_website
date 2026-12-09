@@ -7,9 +7,10 @@ import { FAQ_ITEMS } from "../../data/faq";
 
 import styles from "../../styles/landing/FAQ.module.css";
 import FAQOrbits from "./FAQOrbits";
+import { captureAnalyticsEvent } from "../../lib/analytics";
 
 export default function FAQ() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [openQuestion, setOpenQuestion] = useState(null);
 
@@ -38,7 +39,16 @@ export default function FAQ() {
               {t("We're here to help.")}
             </p>
 
-            <Link href="/contact" className={styles.contactLink}>
+            <Link
+              href="/contact"
+              className={styles.contactLink}
+              onClick={() =>
+                captureAnalyticsEvent("contact_clicked", {
+                  language: i18n.resolvedLanguage || i18n.language || "en",
+                  button_location: "faq",
+                })
+              }
+            >
               {t("Get in touch")}
 
               <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />

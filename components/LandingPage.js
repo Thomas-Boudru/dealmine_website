@@ -30,8 +30,8 @@ export default function LandingPage() {
     }
   }
 
-  function handleEarlyAccess() {
-    openEarlyAccess();
+  function handleEarlyAccess(properties) {
+    openEarlyAccess(properties);
   }
 
   function handleExplore() {
@@ -73,7 +73,7 @@ export default function LandingPage() {
           <SectionDivider />
 
           <SectionFrame>
-            <Pricing onSelectPlan={handleEarlyAccess} />
+          <Pricing onSelectPlan={handleEarlyAccess} />
           </SectionFrame>
 
           <div className={styles.simpleDivider} aria-hidden="true" />

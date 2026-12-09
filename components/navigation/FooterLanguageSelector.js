@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Globe, ChevronDown, Check } from "lucide-react";
 
 import styles from "../../styles/navigation/FooterLanguageSelector.module.css";
+import { captureAnalyticsEvent } from "../../lib/analytics";
 
 const LANGUAGES = [
   {
@@ -68,6 +69,12 @@ export default function FooterLanguageSelector() {
     setIsOpen(false);
 
     if (locale === currentLanguage) return;
+
+    captureAnalyticsEvent("language_changed", {
+      language: locale,
+      previous_language: currentLanguage,
+      button_location: "footer",
+    });
 
     router.push(router.asPath, router.asPath, {
       locale,

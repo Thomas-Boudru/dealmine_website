@@ -6,6 +6,7 @@ import {
   useState,
 } from "react";
 import EarlyAccessModal from "../landing/EarlyAccessModal";
+import { captureAnalyticsEvent } from "../../lib/analytics";
 
 const EarlyAccessContext = createContext(null);
 
@@ -15,7 +16,12 @@ export function EarlyAccessProvider({ children }) {
     view: "early-access",
   });
 
-  const openModal = useCallback((view) => {
+  const openModal = useCallback((view, properties = {}) => {
+    if (view === "early-access") {
+      captureAnalyticsEvent("early_access_clicked", properties);
+      captureAnalyticsEvent("early_access_form_opened", properties);
+    }
+
     setModalState({
       isOpen: true,
       view,
@@ -31,7 +37,7 @@ export function EarlyAccessProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      openEarlyAccess: () => openModal("early-access"),
+      openEarlyAccess: (properties) => openModal("early-access", properties),
       openLogin: () => openModal("login"),
     }),
     [openModal],
@@ -46,10 +52,9 @@ export function EarlyAccessProvider({ children }) {
         view={modalState.view}
         onClose={closeModal}
         onRequestEarlyAccess={() =>
-          setModalState((current) => ({
-            ...current,
-            view: "early-access",
-          }))
+          openModal("early-access", {
+            button_location: "login_modal",
+          })
         }
       />
     </EarlyAccessContext.Provider>
