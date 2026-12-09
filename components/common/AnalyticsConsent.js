@@ -12,28 +12,37 @@ import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 import {
   captureAnalyticsEvent,
-  disableAnalytics,
+  clearAnalyticsPersistence,
   initializeAnalytics,
   isAnalyticsAvailable,
 } from "../../lib/analytics";
 import styles from "../../styles/common/AnalyticsConsent.module.css";
 
 const CONSENT_STORAGE_KEY = "dealmine_analytics_consent";
+const EXCLUSION_STORAGE_KEY = "dealmine_analytics_excluded";
 const AnalyticsConsentContext = createContext(null);
 
-function readStoredConsent() {
+function readStoredValue(key) {
   try {
-    return window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    return window.localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-function storeConsent(value) {
+function storeValue(key, value) {
   try {
-    window.localStorage.setItem(CONSENT_STORAGE_KEY, value);
+    window.localStorage.setItem(key, value);
   } catch {
     // Keep the choice for the current page when browser storage is unavailable.
+  }
+}
+
+function removeStoredValue(key) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Keep the current in-memory state when browser storage is unavailable.
   }
 }
 
@@ -43,6 +52,7 @@ export function AnalyticsConsentProvider({ children }) {
   const [consent, setConsent] = useState("loading");
   const [isPreferencesOpen, setIsPreferencesOpen] = useState(false);
   const [isAnalyticsReady, setIsAnalyticsReady] = useState(false);
+  const [isAnalyticsExcluded, setIsAnalyticsExcluded] = useState(false);
   const lastPageViewRef = useRef(null);
   const analyticsAvailable = isAnalyticsAvailable();
 
@@ -58,11 +68,16 @@ export function AnalyticsConsentProvider({ children }) {
       return;
     }
 
-    const storedConsent = readStoredConsent();
+    const storedConsent = readStoredValue(CONSENT_STORAGE_KEY);
+    const storedExclusion =
+      readStoredValue(EXCLUSION_STORAGE_KEY) === "true";
+
+    setIsAnalyticsExcluded(storedExclusion);
 
     if (storedConsent === "granted") {
       setConsent("granted");
-      enableTracking();
+
+      if (!storedExclusion) enableTracking();
     } else if (storedConsent === "denied") {
       setConsent("denied");
     } else {
@@ -91,27 +106,48 @@ export function AnalyticsConsentProvider({ children }) {
   }, [isAnalyticsReady, router.asPath, router.isReady, router.locale]);
 
   const acceptAnalytics = useCallback(() => {
-    storeConsent("granted");
+    storeValue(CONSENT_STORAGE_KEY, "granted");
+    removeStoredValue(EXCLUSION_STORAGE_KEY);
     setConsent("granted");
+    setIsAnalyticsExcluded(false);
     setIsPreferencesOpen(false);
     enableTracking();
   }, [enableTracking]);
 
-  const rejectAnalytics = useCallback(() => {
-    storeConsent("denied");
-    disableAnalytics();
+  const rejectAnalytics = useCallback(async () => {
+    storeValue(CONSENT_STORAGE_KEY, "denied");
+    removeStoredValue(EXCLUSION_STORAGE_KEY);
     setConsent("denied");
+    setIsAnalyticsExcluded(false);
     setIsAnalyticsReady(false);
     setIsPreferencesOpen(false);
+    await clearAnalyticsPersistence();
   }, []);
+
+  const excludeAnalytics = useCallback(async () => {
+    storeValue(EXCLUSION_STORAGE_KEY, "true");
+    setIsAnalyticsExcluded(true);
+    setIsAnalyticsReady(false);
+    setIsPreferencesOpen(false);
+    await clearAnalyticsPersistence();
+  }, []);
+
+  const includeAnalytics = useCallback(() => {
+    removeStoredValue(EXCLUSION_STORAGE_KEY);
+    setIsAnalyticsExcluded(false);
+    setIsPreferencesOpen(false);
+
+    if (consent === "granted") enableTracking();
+  }, [consent, enableTracking]);
 
   const value = useMemo(
     () => ({
       analyticsAvailable,
       consent,
+      isAnalyticsExcluded,
       openAnalyticsPreferences: () => setIsPreferencesOpen(true),
     }),
-    [analyticsAvailable, consent],
+    [analyticsAvailable, consent, isAnalyticsExcluded],
   );
 
   const showPreferences =
@@ -131,32 +167,72 @@ export function AnalyticsConsentProvider({ children }) {
           aria-live={consent === "pending" ? "polite" : "off"}
         >
           <div className={styles.content}>
-            <strong>{t("Privacy-friendly analytics")}</strong>
+            <strong>
+              {t(
+                isAnalyticsExcluded
+                  ? "Analytics are disabled for this browser"
+                  : "Privacy-friendly analytics",
+              )}
+            </strong>
 
             <p>
               {t(
-                "With your permission, DealMine sends privacy-friendly traffic and conversion events to PostHog. No analytics cookies, session recordings, form content or personal profiles are used.",
+                isAnalyticsExcluded
+                  ? "This browser is excluded from production analytics. You can include it again at any time."
+                  : "With your permission, DealMine stores an anonymous analytics identifier in this browser and sends privacy-friendly traffic and conversion events to PostHog. No analytics cookies, session recordings, form content or personal profiles are used.",
               )}{" "}
               <Link href="/privacy-policy">{t("Learn more")}</Link>
             </p>
           </div>
 
           <div className={styles.actions}>
-            <button
-              type="button"
-              className={styles.secondaryButton}
-              onClick={rejectAnalytics}
-            >
-              {t("Reject analytics")}
-            </button>
+            {isAnalyticsExcluded ? (
+              <>
+                <button
+                  type="button"
+                  className={styles.secondaryButton}
+                  onClick={() => setIsPreferencesOpen(false)}
+                >
+                  {t("Close")}
+                </button>
 
-            <button
-              type="button"
-              className={styles.primaryButton}
-              onClick={acceptAnalytics}
-            >
-              {t("Allow analytics")}
-            </button>
+                <button
+                  type="button"
+                  className={styles.primaryButton}
+                  onClick={includeAnalytics}
+                >
+                  {t("Include this browser")}
+                </button>
+              </>
+            ) : (
+              <>
+                {consent === "granted" && (
+                  <button
+                    type="button"
+                    className={styles.secondaryButton}
+                    onClick={excludeAnalytics}
+                  >
+                    {t("Exclude my visits")}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  className={styles.secondaryButton}
+                  onClick={rejectAnalytics}
+                >
+                  {t("Reject analytics")}
+                </button>
+
+                <button
+                  type="button"
+                  className={styles.primaryButton}
+                  onClick={acceptAnalytics}
+                >
+                  {t("Allow analytics")}
+                </button>
+              </>
+            )}
           </div>
         </aside>
       )}

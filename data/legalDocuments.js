@@ -219,7 +219,8 @@ export const PRIVACY_SECTIONS = [
     title: "Cookies and website analytics",
     paragraphs: [
       "With consent, this website uses PostHog Cloud EU to measure page visits, acquisition sources, campaign parameters, selected language, broad device and browser information, country derived from the connection address, and the conversion events described in the analytics notice. DealMine does not send form values, names, email addresses or company names to PostHog.",
-      "PostHog analytics persistence, autocapture, session recording, heatmaps and personal profiles are disabled. The browser stores only the visitor's analytics consent choice. Visitors can refuse analytics without losing access and can change or withdraw their choice at any time through the Analytics preferences control in the footer.",
+      "After consent, PostHog stores a random anonymous analytics identifier and related session information in the browser's local storage. This allows page visits from the same browser to be counted consistently across reloads, tabs and later visits. No analytics cookies are used, and autocapture, session recording, heatmaps and personal profiles remain disabled.",
+      "Visitors can refuse analytics without losing access and can change or withdraw their choice at any time through the Analytics preferences control in the footer. Withdrawing consent deletes the persisted PostHog analytics identifiers from the browser. The same control can exclude a browser from production analytics; this local exclusion remains active until it is removed on that browser.",
       "The legal basis for this optional analytics processing is consent. PostHog acts as a processor in the EU region. The controller must execute the PostHog data-processing agreement, enable project-level deletion of raw client IP addresses after country enrichment, document a proportionate event-retention period, and keep this notice and the processor list current.",
     ],
   },
