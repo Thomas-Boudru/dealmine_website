@@ -209,6 +209,7 @@ export function getEarlyAccessEmail({ fullName, language }) {
         >
 
           <!-- HERO -->
+          <!--[if !mso]><!-->
           <tr>
             <td
               class="hero"
@@ -224,22 +225,6 @@ export function getEarlyAccessEmail({ fullName, language }) {
                 border-radius:15px 15px 0 0;
               "
             >
-
-              <!--[if gte mso 9]>
-              <v:rect
-                xmlns:v="urn:schemas-microsoft-com:vml"
-                fill="true"
-                stroke="false"
-                style="width:600px;height:240px;"
-              >
-                <v:fill
-                  type="frame"
-                  src="${HERO_URL}"
-                  color="#080e16"
-                  aspect="atleast"
-                />
-                <v:textbox inset="0,0,0,0">
-              <![endif]-->
 
               <table
                 role="presentation"
@@ -342,13 +327,123 @@ export function getEarlyAccessEmail({ fullName, language }) {
                 </tr>
               </table>
 
-              <!--[if gte mso 9]>
-                </v:textbox>
-              </v:rect>
-              <![endif]-->
-
             </td>
           </tr>
+          <!--<![endif]-->
+
+          <!--[if mso]>
+          <tr>
+            <td width="600" height="272" valign="top" bgcolor="#080e16">
+              <v:rect
+                xmlns:v="urn:schemas-microsoft-com:vml"
+                xmlns:w="urn:schemas-microsoft-com:office:word"
+                fill="true"
+                stroke="false"
+                style="width:600px;height:272px;"
+              >
+                <v:fill
+                  type="frame"
+                  src="${HERO_URL}"
+                  color="#080e16"
+                  aspect="atleast"
+                />
+                <v:textbox inset="0,0,0,0">
+                  <table
+                    role="presentation"
+                    width="600"
+                    height="272"
+                    cellspacing="0"
+                    cellpadding="0"
+                    border="0"
+                  >
+                    <tr>
+                      <td
+                        width="528"
+                        height="216"
+                        valign="top"
+                        style="padding:28px 36px;"
+                      >
+                        <table
+                          role="presentation"
+                          cellspacing="0"
+                          cellpadding="0"
+                          border="0"
+                        >
+                          <tr>
+                            <td width="38" height="30" valign="middle">
+                              <img
+                                src="${LOGO_URL}"
+                                width="30"
+                                height="30"
+                                alt=""
+                                style="display:block;width:30px;height:30px;"
+                              >
+                            </td>
+                            <td
+                              height="30"
+                              valign="middle"
+                              style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:23px;line-height:30px;font-weight:700;letter-spacing:-0.8px;mso-line-height-rule:exactly;"
+                            >
+                              dealmine
+                            </td>
+                          </tr>
+                        </table>
+
+                        <table
+                          role="presentation"
+                          cellspacing="0"
+                          cellpadding="0"
+                          border="0"
+                        >
+                          <tr>
+                            <td height="22" style="font-size:0;line-height:22px;">&nbsp;</td>
+                          </tr>
+                          <tr>
+                            <td
+                              height="28"
+                              valign="middle"
+                              style="padding:0 12px;border:1px solid #b99a72;background-color:#111820;color:#dfc29b;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;font-weight:600;mso-line-height-rule:exactly;"
+                            >
+                              ${e("Early access")}
+                            </td>
+                          </tr>
+                        </table>
+
+                        <table
+                          role="presentation"
+                          width="330"
+                          cellspacing="0"
+                          cellpadding="0"
+                          border="0"
+                        >
+                          <tr>
+                            <td height="15" style="font-size:0;line-height:15px;">&nbsp;</td>
+                          </tr>
+                          <tr>
+                            <td
+                              height="40"
+                              style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-1.3px;mso-line-height-rule:exactly;"
+                            >
+                              ${e("You're on")}
+                            </td>
+                          </tr>
+                          <tr>
+                            <td
+                              height="40"
+                              style="color:#dfc29b;font-family:Arial,Helvetica,sans-serif;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-1.3px;mso-line-height-rule:exactly;"
+                            >
+                              ${e("the list.")}
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </v:textbox>
+              </v:rect>
+            </td>
+          </tr>
+          <![endif]-->
 
           <!-- EMAIL BODY -->
           <tr>

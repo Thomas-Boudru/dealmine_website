@@ -84,7 +84,8 @@ function UseCaseCard({ item, position, onSelect, isActive, isMobile }) {
             src={item.image}
             alt=""
             fill
-            sizes="(max-width: 768px) 90vw, 560px"
+            sizes="(max-width: 420px) 88vw, (max-width: 768px) 440px, (max-width: 1200px) 460px, 560px"
+            quality={92}
             className={styles.image}
             onError={() => setImageError(true)}
           />

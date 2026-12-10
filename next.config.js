@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    qualities: [75, 92],
+  },
   env: {
     NEXT_PUBLIC_POSTHOG_KEY:
       process.env.POSTHOG_KEY || process.env.NEXT_PUBLIC_POSTHOG_KEY || "",

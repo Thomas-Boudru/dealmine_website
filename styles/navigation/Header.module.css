@@ -21,10 +21,10 @@
   inset: 0;
   z-index: -1;
 
-  background: rgba(10, 13, 19, 0.45);
+  background: rgba(14, 16, 19, 0.96);
 
-  -webkit-backdrop-filter: blur(40px) saturate(150%);
-  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 
   opacity: 0;
   pointer-events: none;
@@ -37,7 +37,7 @@
 }
 
 .headerScrolled {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .container {
@@ -858,10 +858,10 @@
 
 @media (max-width: 768px) {
   .headerScrolled::before {
-    background: rgba(10, 13, 19, 0.8);
+    background: rgba(14, 16, 19, 0.96);
 
-    -webkit-backdrop-filter: blur(24px) saturate(120%);
-    backdrop-filter: blur(24px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
   }
 }
 

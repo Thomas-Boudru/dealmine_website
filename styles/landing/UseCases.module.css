@@ -146,7 +146,8 @@
   opacity: 1;
   filter: none;
 
-  transform: translateX(0) scale(1) rotate(-0.4deg);
+  transform: none;
+  will-change: auto;
 
   box-shadow:
     0 24px 55px rgba(30, 25, 20, 0.09),
