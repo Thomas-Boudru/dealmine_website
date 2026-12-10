@@ -18,18 +18,21 @@ const PRODUCT_LINKS = [
     label: "Opportunity discovery",
     description: "Find your next customers and buying signals.",
     id: "discover",
+    href: "/buying-signals",
     image: "/illustrations/navigation/discover.png",
   },
   {
     label: "Company intelligence",
     description: "Dig deeper into companies and their relationships.",
     id: "explore",
+    href: "/company-intelligence",
     image: "/illustrations/navigation/explore.png",
   },
   {
     label: "Market monitoring",
     description: "Stay ahead of your market and competitors.",
     id: "monitor",
+    href: "/competitive-intelligence",
     image: "/illustrations/navigation/monitor.png",
   },
 ];
@@ -508,7 +511,7 @@ export default function Header({
               {PRODUCT_LINKS.map((item) => (
                 <Link
                   key={item.id}
-                  href={`/#${item.id}`}
+                  href={item.href || `/#${item.id}`}
                   className={styles.mobileLink}
                   onClick={closeMenus}
                 >

@@ -1,4 +1,3 @@
-import Head from "next/head";
 import { useTranslation } from "react-i18next";
 import {
   ArrowUpRight,
@@ -11,6 +10,7 @@ import {
 } from "lucide-react";
 
 import SecondaryPageLayout from "./SecondaryPageLayout";
+import SeoHead from "./SeoHead";
 
 import {
   CONTACT_EMAIL,
@@ -27,16 +27,14 @@ export default function ContactPage() {
 
   return (
     <SecondaryPageLayout>
-      <Head>
-        <title>{t("Contact")} | DealMine</title>
-
-        <meta
-          name="description"
-          content={t(
-            "Get in touch with DealMine or schedule a call to discover how we can help your business.",
-          )}
-        />
-      </Head>
+      <SeoHead
+        title={`${t("Contact")} | DealMine`}
+        description={t(
+          "Get in touch with DealMine or schedule a call to discover how we can help your business.",
+        )}
+        path="/contact"
+        pageLabel={t("Contact")}
+      />
 
       <div className={styles.contactPage}>
         <header className={styles.intro}>

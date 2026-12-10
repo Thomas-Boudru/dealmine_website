@@ -1,7 +1,7 @@
-import Head from "next/head";
 import { useTranslation } from "react-i18next";
 
 import SecondaryPageLayout from "./SecondaryPageLayout";
+import SeoHead from "./SeoHead";
 import { LEGAL_PLACEHOLDERS } from "../../lib/siteConfig";
 
 import styles from "../../styles/common/LegalDocument.module.css";
@@ -17,9 +17,13 @@ export default function LegalDocument({ title, introduction, sections }) {
 
   return (
     <SecondaryPageLayout width="reading">
-      <Head>
-        <title>{t(title)} | DealMine</title>
-      </Head>
+      <SeoHead
+        title={`${t(title)} | DealMine`}
+        description={t("Legal information and policies for the DealMine website.")}
+        path={title === "Privacy Policy" ? "/privacy-policy" : "/terms-of-service"}
+        pageLabel={t(title)}
+        noindex
+      />
 
       <article className={styles.document}>
         <header className={styles.header}>

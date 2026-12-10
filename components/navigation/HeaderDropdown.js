@@ -58,7 +58,12 @@ export default function HeaderDropdown({
           {items.map((item) => (
             <Link
               key={item.id}
-              href={`/#${id === "use-cases" ? `use-cases-${item.id}` : item.id}`}
+              href={
+                item.href ||
+                `/#${
+                  id === "use-cases" ? `use-cases-${item.id}` : item.id
+                }`
+              }
               className={styles.dropdownLink}
               onClick={() => onNavigate?.(item)}
             >

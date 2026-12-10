@@ -17,6 +17,33 @@ const nextConfig = {
     defaultLocale: "en",
     localeDetection: false,
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "dealmine.io" }],
+        destination: "https://www.dealmine.io/:path*",
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
+      return [
+        {
+          source: "/:path*",
+          headers: [
+            {
+              key: "X-Robots-Tag",
+              value: "noindex, nofollow",
+            },
+          ],
+        },
+      ];
+    }
+
+    return [];
+  },
 };
 
 module.exports = nextConfig;

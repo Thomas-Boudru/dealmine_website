@@ -58,16 +58,18 @@ export default function Hero({ onEarlyAccess, onExplore }) {
       <div className={styles.container}>
         <div className={styles.content}>
           <h1 className={styles.title}>
-            <span className={styles.titleLine}>{t("Find opportunities.")}</span>
+            <span className={styles.titleLine}>
+              {t("Discover opportunities")}
+            </span>
 
             <span className={styles.titleAccent}>
-              {t("Not just companies.")}
+              {t("others miss.")}
             </span>
           </h1>
 
           <p className={styles.description}>
             {t(
-              "Discover your next customers, uncover buying signals and understand your competitive landscape — all in one intelligent platform.",
+              "DealMine brings company intelligence, buying signals, public tenders and competitive insights together in one AI-powered platform. Discover your next customers, understand your market and identify new business opportunities.",
             )}
           </p>
 

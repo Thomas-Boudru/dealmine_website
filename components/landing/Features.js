@@ -25,7 +25,7 @@ const FEATURES = [
     label: "Opportunity discovery",
     image: "/illustrations/navigation/discover.png",
 
-    title: "Find companies that need what you sell.",
+    title: "Discover your next customers",
 
     description:
       "Stop searching through endless company lists. Describe your ideal opportunity in your own words and discover companies with relevant projects, buying signals and business needs.",
@@ -44,7 +44,7 @@ const FEATURES = [
     label: "Company intelligence",
     image: "/illustrations/navigation/explore.png",
 
-    title: "Uncover the intelligence behind every company.",
+    title: "Understand your competitive landscape",
 
     description:
       "Go beyond basic company information. Explore existing suppliers, technologies, strategic projects and business relationships to understand how your target accounts operate.",
@@ -63,7 +63,7 @@ const FEATURES = [
     label: "Market monitoring",
     image: "/illustrations/navigation/monitor.png",
 
-    title: "Be in the right place at the right time.",
+    title: "Monitor companies that matter to your business",
 
     description:
       "Keep an eye on your target accounts, competitors and market developments without spending hours researching them manually.",
@@ -172,7 +172,7 @@ export default function Features() {
     <section id="features" className={styles.features}>
       <div className={styles.heading}>
         <h2 className={styles.title}>
-          {t("Discover more. Know more. Stay ahead.")}
+          {t("Turn business intelligence into opportunities")}
         </h2>
 
         <p className={styles.subtitle}>

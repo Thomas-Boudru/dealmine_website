@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.dealmine.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dealmine.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.dealmine.io/fr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.dealmine.io/nl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dealmine.io/" />
+  </url>
+  <url>
+    <loc>https://www.dealmine.io/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dealmine.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.dealmine.io/fr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.dealmine.io/nl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dealmine.io/" />
+  </url>
+  <url>
+    <loc>https://www.dealmine.io/nl</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.dealmine.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.dealmine.io/fr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.dealmine.io/nl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.dealmine.io/" />
+  </url>
+  <!-- Public routes are repeated for each indexable locale. -->
+  <url><loc>https://www.dealmine.io/company-intelligence</loc></url>
+  <url><loc>https://www.dealmine.io/fr/company-intelligence</loc></url>
+  <url><loc>https://www.dealmine.io/nl/company-intelligence</loc></url>
+  <url><loc>https://www.dealmine.io/buying-signals</loc></url>
+  <url><loc>https://www.dealmine.io/fr/buying-signals</loc></url>
+  <url><loc>https://www.dealmine.io/nl/buying-signals</loc></url>
+  <url><loc>https://www.dealmine.io/public-tenders</loc></url>
+  <url><loc>https://www.dealmine.io/fr/public-tenders</loc></url>
+  <url><loc>https://www.dealmine.io/nl/public-tenders</loc></url>
+  <url><loc>https://www.dealmine.io/competitive-intelligence</loc></url>
+  <url><loc>https://www.dealmine.io/fr/competitive-intelligence</loc></url>
+  <url><loc>https://www.dealmine.io/nl/competitive-intelligence</loc></url>
+  <url><loc>https://www.dealmine.io/about</loc></url>
+  <url><loc>https://www.dealmine.io/fr/about</loc></url>
+  <url><loc>https://www.dealmine.io/nl/about</loc></url>
+  <url><loc>https://www.dealmine.io/contact</loc></url>
+  <url><loc>https://www.dealmine.io/fr/contact</loc></url>
+  <url><loc>https://www.dealmine.io/nl/contact</loc></url>
+</urlset>

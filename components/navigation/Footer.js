@@ -15,16 +15,20 @@ const FOOTER_GROUPS = [
     title: "Product",
     links: [
       {
-        label: "Opportunity discovery",
-        href: "/#discover",
-      },
-      {
         label: "Company intelligence",
-        href: "/#explore",
+        href: "/company-intelligence",
       },
       {
-        label: "Market monitoring",
-        href: "/#monitor",
+        label: "Buying signals",
+        href: "/buying-signals",
+      },
+      {
+        label: "Public tenders",
+        href: "/public-tenders",
+      },
+      {
+        label: "Competitive intelligence",
+        href: "/competitive-intelligence",
       },
     ],
   },
@@ -81,6 +85,10 @@ const FOOTER_GROUPS = [
   {
     title: "Company",
     links: [
+      {
+        label: "About DealMine",
+        href: "/about",
+      },
       {
         label: "Contact",
         href: "/contact",
