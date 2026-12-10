@@ -17,6 +17,7 @@ const assets = [
   "/favicon.png",
   "/favicon-96x96.png",
   "/icon-192.png",
+  "/icon-512.png",
   "/apple-touch-icon.png",
   "/logo/dealmine-logo-512.png",
   "/images/dealmine-og.png",
