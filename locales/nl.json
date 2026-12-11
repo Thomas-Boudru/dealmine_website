@@ -10,9 +10,6 @@
   "Get early access": "Krijg vroegtijdige toegang",
   "See how it works": "Ontdek hoe het werkt",
   "Sales & Market Intelligence": "Sales & Market Intelligence",
-  "Find opportunities.": "Ontdek opportuniteiten.",
-  "Not just companies.": "Niet alleen bedrijven.",
-  "Discover your next customers, uncover buying signals and understand your competitive landscape — all in one intelligent platform.": "Ontdek je toekomstige klanten, herken koopsignalen en krijg inzicht in je concurrentielandschap — allemaal op één intelligent platform.",
   "Main navigation": "Hoofdnavigatie",
   "Select language": "Selecteer een taal",
   "Open menu": "Menu openen",
@@ -75,22 +72,19 @@
   "Build a list of 50 prospects matching my ideal customer profile.": "Stel een lijst samen van 50 prospects die overeenkomen met mijn ideale klantprofiel.",
   "Discover more. Know more. Stay ahead.": "Ontdek meer. Weet meer. Blijf voorop.",
   "Turn market intelligence into your next business opportunity.": "Zet marktinzichten om in nieuwe commerciële kansen.",
-  "Find companies that need what you sell.": "Vind bedrijven die jouw oplossingen nodig hebben.",
-  "Stop searching through endless company lists. Describe your ideal opportunity in your own words and discover companies with relevant projects, buying signals and business needs.": "Verspil geen tijd meer aan eindeloze bedrijvenlijsten. Beschrijf je ideale commerciële kans in je eigen woorden en ontdek bedrijven met relevante projecten, koopsignalen en zakelijke behoeften.",
-  "Understand why each company matches your services and focus your efforts where they matter most.": "Begrijp waarom elk bedrijf bij jouw diensten past en richt je op de meest relevante commerciële kansen.",
+  "Describe your ideal business opportunity and discover companies with relevant buying signals, projects and emerging needs.": "Beschrijf uw ideale zakelijke kans en ontdek bedrijven met relevante koopsignalen, projecten en opkomende behoeften.",
+  "Understand why they match your services and focus on the right prospects at the right time.": "Begrijp waarom ze bij uw diensten passen en richt u op het juiste moment op de juiste prospects.",
   "AI-powered search": "AI-gestuurd zoeken",
   "Smart scoring": "Slimme scoring",
-  "Uncover the intelligence behind every company.": "Ontdek de inzichten achter elk bedrijf.",
-  "Go beyond basic company information. Explore existing suppliers, technologies, strategic projects and business relationships to understand how your target accounts operate.": "Ga verder dan algemene bedrijfsinformatie. Ontdek bestaande leveranciers, technologieën, strategische projecten en zakelijke relaties om je potentiële klanten beter te begrijpen.",
-  "Discover who your competitors work with and approach potential customers with the right context.": "Ontdek met wie je concurrenten samenwerken en benader potentiële klanten met de juiste informatie.",
+  "Explore company relationships, existing suppliers, technologies and awarded contracts to understand your market.": "Verken bedrijfsrelaties, bestaande leveranciers, technologieën en gegunde contracten om uw markt te begrijpen.",
+  "Discover who your competitors work with and approach potential customers with the right context.": "Ontdek met wie uw concurrenten samenwerken en benader potentiële klanten met de juiste context.",
   "Business relationships": "Zakelijke relaties",
   "Technologies": "Technologieën",
   "Company insights": "Bedrijfsanalyse",
-  "Be in the right place at the right time.": "Wees op het juiste moment op de juiste plaats.",
-  "Keep an eye on your target accounts, competitors and market developments without spending hours researching them manually.": "Volg je potentiële klanten, concurrenten en marktontwikkelingen zonder urenlang handmatig onderzoek te doen.",
-  "Get notified about new tenders, strategic investments, recruitment signals and upcoming contract renewals relevant to your business.": "Ontvang meldingen over nieuwe aanbestedingen, strategische investeringen, aanwervingen en aankomende contractverlengingen die relevant zijn voor jouw bedrijf.",
-  "Market signals": "Marktsignalen",
-  "Competitor tracking": "Concurrentiemonitoring",
+  "Monitor your existing customers, prospects and competitors in one place.": "Volg uw bestaande klanten, prospects en concurrenten op één plek.",
+  "Get notified about new projects, recruitment activity, public tenders and strategic changes. Identify emerging needs and grow your existing accounts.": "Ontvang meldingen over nieuwe projecten, wervingsactiviteiten, overheidsopdrachten en strategische veranderingen. Herken opkomende behoeften en laat uw bestaande accounts groeien.",
+  "Account monitoring": "Accountmonitoring",
+  "Business signals": "Bedrijfssignalen",
   "Personalized alerts": "Gepersonaliseerde meldingen",
   "Product preview": "Productvoorbeeld",
   "Market coverage": "Marktdekking",
@@ -1146,11 +1140,10 @@
   ,"DealMine is an AI-powered B2B intelligence platform for company discovery, buying signals, public tenders, company monitoring and competitive insights.": "DealMine is een AI-gestuurd B2B-intelligentieplatform voor bedrijfsontdekking, koopsignalen, overheidsopdrachten, bedrijfsmonitoring en concurrentie-inzichten."
   ,"Discover opportunities": "Ontdek kansen"
   ,"others miss.": "die anderen missen."
-  ,"DealMine brings company intelligence, buying signals, public tenders and competitive insights together in one AI-powered platform. Discover your next customers, understand your market and identify new business opportunities.": "DealMine brengt bedrijfsintelligentie, koopsignalen, overheidsopdrachten en concurrentie-inzichten samen in één AI-gestuurd platform. Ontdek uw volgende klanten, begrijp uw markt en identificeer nieuwe zakelijke kansen."
-  ,"Turn business intelligence into opportunities": "Zet bedrijfsintelligentie om in kansen"
+  ,"Find new customers, uncover buying signals and stay ahead of your competitors. Monitor your existing accounts — all in one intelligent platform.": "Vind nieuwe klanten, ontdek koopsignalen en blijf uw concurrenten voor. Volg uw bestaande accounts, allemaal vanuit één intelligent platform."
   ,"Discover your next customers": "Ontdek uw volgende klanten"
   ,"Understand your competitive landscape": "Begrijp uw concurrentielandschap"
-  ,"Monitor companies that matter to your business": "Volg bedrijven die belangrijk zijn voor uw onderneming"
+  ,"Never miss an opportunity within your accounts": "Mis geen enkele kans binnen uw accounts"
   ,"Home": "Home"
   ,"Breadcrumb": "Broodkruimelpad"
   ,"Get early access to DealMine": "Krijg vroege toegang tot DealMine"

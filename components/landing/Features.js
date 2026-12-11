@@ -28,10 +28,10 @@ const FEATURES = [
     title: "Discover your next customers",
 
     description:
-      "Stop searching through endless company lists. Describe your ideal opportunity in your own words and discover companies with relevant projects, buying signals and business needs.",
+      "Describe your ideal business opportunity and discover companies with relevant buying signals, projects and emerging needs.",
 
     benefit:
-      "Understand why each company matches your services and focus your efforts where they matter most.",
+      "Understand why they match your services and focus on the right prospects at the right time.",
 
     highlights: [
       { icon: Search, label: "AI-powered search" },
@@ -47,7 +47,7 @@ const FEATURES = [
     title: "Understand your competitive landscape",
 
     description:
-      "Go beyond basic company information. Explore existing suppliers, technologies, strategic projects and business relationships to understand how your target accounts operate.",
+      "Explore company relationships, existing suppliers, technologies and awarded contracts to understand your market.",
 
     benefit:
       "Discover who your competitors work with and approach potential customers with the right context.",
@@ -55,7 +55,7 @@ const FEATURES = [
     highlights: [
       { icon: Network, label: "Business relationships" },
       { icon: Layers, label: "Technologies" },
-      { icon: Building2, label: "Company insights" },
+      { icon: Building2, label: "Competitive intelligence" },
     ],
   },
   {
@@ -63,17 +63,17 @@ const FEATURES = [
     label: "Market monitoring",
     image: "/illustrations/navigation/monitor.png",
 
-    title: "Monitor companies that matter to your business",
+    title: "Never miss an opportunity within your accounts",
 
     description:
-      "Keep an eye on your target accounts, competitors and market developments without spending hours researching them manually.",
+      "Monitor your existing customers, prospects and competitors in one place.",
 
     benefit:
-      "Get notified about new tenders, strategic investments, recruitment signals and upcoming contract renewals relevant to your business.",
+      "Get notified about new projects, recruitment activity, public tenders and strategic changes. Identify emerging needs and grow your existing accounts.",
 
     highlights: [
-      { icon: Radar, label: "Market signals" },
-      { icon: Eye, label: "Competitor tracking" },
+      { icon: Radar, label: "Account monitoring" },
+      { icon: Eye, label: "Business signals" },
       { icon: Bell, label: "Personalized alerts" },
     ],
   },
@@ -172,7 +172,7 @@ export default function Features() {
     <section id="features" className={styles.features}>
       <div className={styles.heading}>
         <h2 className={styles.title}>
-          {t("Turn business intelligence into opportunities")}
+          {t("Discover more. Know more. Stay ahead.")}
         </h2>
 
         <p className={styles.subtitle}>

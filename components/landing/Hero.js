@@ -69,7 +69,7 @@ export default function Hero({ onEarlyAccess, onExplore }) {
 
           <p className={styles.description}>
             {t(
-              "DealMine brings company intelligence, buying signals, public tenders and competitive insights together in one AI-powered platform. Discover your next customers, understand your market and identify new business opportunities.",
+              "Find new customers, uncover buying signals and stay ahead of your competitors. Monitor your existing accounts — all in one intelligent platform.",
             )}
           </p>
 
