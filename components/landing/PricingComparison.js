@@ -23,7 +23,7 @@ export default function PricingComparison({ billing }) {
     maximumFractionDigits: 0,
   });
 
-  function renderFeatureValue(value) {
+  function renderFeatureValue(value, feature) {
     if (value === true) {
       return (
         <Check
@@ -46,6 +46,12 @@ export default function PricingComparison({ billing }) {
           aria-label={t("Not included")}
         />
       );
+    }
+
+    if (feature.format === "monthlyCurrency") {
+      return t("{{price}}/mo", {
+        price: currencyFormatter.format(value),
+      });
     }
 
     return numberFormatter.format(value);
@@ -95,6 +101,7 @@ export default function PricingComparison({ billing }) {
                     <td key={plan.id}>
                       {renderFeatureValue(
                         getPricingFeatureValue(plan, feature),
+                        feature,
                       )}
                     </td>
                   ))}

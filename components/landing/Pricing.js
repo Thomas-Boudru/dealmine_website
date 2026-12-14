@@ -18,6 +18,14 @@ export default function Pricing({ onSelectPlan }) {
   const [showComparison, setShowComparison] = useState(false);
   const [activePlanIndex, setActivePlanIndex] = useState(0);
 
+  const annualDiscount = Math.round(
+    Math.max(
+      ...PRICING_PLANS.map(
+        (plan) => (1 - plan.annualPrice / plan.monthlyPrice) * 100,
+      ),
+    ),
+  );
+
   const comparisonToggleRef = useRef(null);
   const cardsRef = useRef(null);
 
@@ -195,7 +203,9 @@ export default function Pricing({ onSelectPlan }) {
           </div>
 
           <p className={styles.billingSavings}>
-            {t("Save up to 20% with annual billing")}
+            {t("Save {{discount}}% with annual billing", {
+              discount: annualDiscount,
+            })}
           </p>
         </div>
 
@@ -209,6 +219,12 @@ export default function Pricing({ onSelectPlan }) {
             />
           ))}
         </div>
+
+        <p className={styles.capacityNote}>
+          {t(
+            "Additional users, contact credits and monitoring capacity available on all plans.",
+          )}
+        </p>
 
         <div
           className={styles.sliderIndicators}

@@ -1,23 +1,28 @@
+export const PRICING_CAPACITY = {
+  additionalUserMonthlyPrice: 49,
+};
+
 export const PRICING_PLANS = [
   {
     id: "essential",
     name: "Essential",
     illustration: "/illustrations/pricing/essential.webp",
     description: "For independent professionals and small businesses.",
-    monthlyPrice: 79,
-    annualPrice: 65,
+    monthlyPrice: 99,
+    annualPrice: 79,
     recommended: false,
     limits: {
       users: 1,
       monitoredCompanies: 50,
-      contactEnrichments: 50,
-      deepResearchReports: 10,
+      monitoredSearches: 3,
+      contactEnrichmentCredits: 50,
     },
     highlightedFeatures: [
       "opportunity-search",
       "company-financial-intelligence",
       "public-procurement",
       "business-relationships",
+      "company-monitoring-alerts",
     ],
   },
   {
@@ -25,21 +30,23 @@ export const PRICING_PLANS = [
     name: "Professional",
     illustration: "/illustrations/pricing/professional.webp",
     description: "For growing sales teams looking for new opportunities.",
-    monthlyPrice: 149,
-    annualPrice: 119,
+    monthlyPrice: 249,
+    annualPrice: 199,
     recommended: true,
     includesPlan: "essential",
     limits: {
       users: 3,
       monitoredCompanies: 250,
-      contactEnrichments: 200,
-      deepResearchReports: 40,
+      monitoredSearches: 15,
+      contactEnrichmentCredits: 200,
     },
     highlightedFeatures: [
-      "advanced-buying-signals",
+      "predictive-buying-signals",
+      "opportunity-matching",
       "contract-renewals",
       "competitor-intelligence",
       "solvency-risk",
+      "shared-workspaces",
     ],
   },
   {
@@ -47,29 +54,26 @@ export const PRICING_PLANS = [
     name: "Business",
     illustration: "/illustrations/pricing/business.webp",
     description: "For teams that need intelligence at scale.",
-    monthlyPrice: 299,
-    annualPrice: 239,
+    monthlyPrice: 499,
+    annualPrice: 399,
     recommended: false,
     includesPlan: "professional",
     limits: {
-      users: 10,
+      users: 5,
       monitoredCompanies: 1000,
-      contactEnrichments: 600,
-      deepResearchReports: 100,
+      monitoredSearches: 50,
+      contactEnrichmentCredits: 600,
     },
     highlightedFeatures: [
-      "portfolio-monitoring",
-      "corporate-groups",
-      "shared-workspaces",
-      "integrations",
+      "advanced-roles-permissions",
+      "crm-integrations",
+      "api-mcp-access",
     ],
   },
 ];
 
 const ALL_PLANS = ["essential", "professional", "business"];
-
 const ADVANCED_PLANS = ["professional", "business"];
-
 const BUSINESS_ONLY = ["business"];
 
 export const PRICING_FEATURE_GROUPS = [
@@ -93,14 +97,14 @@ export const PRICING_FEATURE_GROUPS = [
         plans: ALL_PLANS,
       },
       {
-        id: "advanced-buying-signals",
-        label: "Advanced buying signals",
+        id: "predictive-buying-signals",
+        label: "Predictive buying signals",
         plans: ADVANCED_PLANS,
       },
       {
-        id: "deep-research",
-        label: "Deep research reports per month",
-        limit: "deepResearchReports",
+        id: "opportunity-matching",
+        label: "Personalized opportunity matching",
+        plans: ADVANCED_PLANS,
       },
     ],
   },
@@ -119,11 +123,6 @@ export const PRICING_FEATURE_GROUPS = [
         plans: ALL_PLANS,
       },
       {
-        id: "financial-statements",
-        label: "Financial statements",
-        plans: ALL_PLANS,
-      },
-      {
         id: "technology-intelligence",
         label: "Technology intelligence",
         plans: ALL_PLANS,
@@ -131,7 +130,7 @@ export const PRICING_FEATURE_GROUPS = [
       {
         id: "corporate-groups",
         label: "Corporate group intelligence",
-        plans: BUSINESS_ONLY,
+        plans: ALL_PLANS,
       },
       {
         id: "solvency-risk",
@@ -157,6 +156,7 @@ export const PRICING_FEATURE_GROUPS = [
       {
         id: "business-relationships",
         label: "Business relationships",
+        cardLabel: "Business & corporate relationships",
         plans: ALL_PLANS,
       },
       {
@@ -186,9 +186,9 @@ export const PRICING_FEATURE_GROUPS = [
     title: "Contacts & monitoring",
     features: [
       {
-        id: "contact-enrichments",
-        label: "Contact enrichments per month",
-        limit: "contactEnrichments",
+        id: "contact-enrichment-credits",
+        label: "Contact enrichment credits per month",
+        limit: "contactEnrichmentCredits",
       },
       {
         id: "monitored-companies",
@@ -196,14 +196,19 @@ export const PRICING_FEATURE_GROUPS = [
         limit: "monitoredCompanies",
       },
       {
-        id: "personalized-alerts",
-        label: "Personalized alerts",
+        id: "monitored-searches",
+        label: "Monitored searches",
+        limit: "monitoredSearches",
+      },
+      {
+        id: "company-monitoring-alerts",
+        label: "Company monitoring & alerts",
         plans: ALL_PLANS,
       },
       {
-        id: "portfolio-monitoring",
-        label: "Customer portfolio monitoring",
-        plans: BUSINESS_ONLY,
+        id: "personalized-alerts",
+        label: "Personalized alerts",
+        plans: ALL_PLANS,
       },
     ],
   },
@@ -217,6 +222,12 @@ export const PRICING_FEATURE_GROUPS = [
         limit: "users",
       },
       {
+        id: "additional-users",
+        label: "Additional users",
+        sharedLimit: "additionalUserMonthlyPrice",
+        format: "monthlyCurrency",
+      },
+      {
         id: "csv-exports",
         label: "CSV exports",
         plans: ALL_PLANS,
@@ -224,11 +235,21 @@ export const PRICING_FEATURE_GROUPS = [
       {
         id: "shared-workspaces",
         label: "Shared team workspaces",
+        plans: ADVANCED_PLANS,
+      },
+      {
+        id: "advanced-roles-permissions",
+        label: "Advanced roles & permissions",
         plans: BUSINESS_ONLY,
       },
       {
-        id: "integrations",
-        label: "CRM, API & MCP access",
+        id: "crm-integrations",
+        label: "CRM integrations",
+        plans: BUSINESS_ONLY,
+      },
+      {
+        id: "api-mcp-access",
+        label: "API & MCP access",
         plans: BUSINESS_ONLY,
       },
     ],
@@ -244,6 +265,10 @@ export const PRICING_FEATURES = Object.fromEntries(
 export function getPricingFeatureValue(plan, feature) {
   if (feature.limit) {
     return plan.limits[feature.limit];
+  }
+
+  if (feature.sharedLimit) {
+    return PRICING_CAPACITY[feature.sharedLimit];
   }
 
   return feature.plans.includes(plan.id);

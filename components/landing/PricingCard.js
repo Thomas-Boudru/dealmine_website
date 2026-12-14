@@ -39,21 +39,23 @@ export default function PricingCard({ plan, billing, onSelectPlan }) {
         ]
       : []),
 
-    ...plan.highlightedFeatures.map((featureId) =>
-      t(PRICING_FEATURES[featureId].label),
-    ),
+    ...plan.highlightedFeatures.map((featureId) => {
+      const feature = PRICING_FEATURES[featureId];
+
+      return t(feature.cardLabel || feature.label);
+    }),
 
     t("{{count}} monitored companies", {
       count: plan.limits.monitoredCompanies,
       value: formatNumber(plan.limits.monitoredCompanies),
     }),
 
-    t("{{value}} contact enrichments per month", {
-      value: formatNumber(plan.limits.contactEnrichments),
+    t("{{value}} monitored searches", {
+      value: formatNumber(plan.limits.monitoredSearches),
     }),
 
-    t("{{value}} deep research reports per month", {
-      value: formatNumber(plan.limits.deepResearchReports),
+    t("{{value}} monthly contact credits", {
+      value: formatNumber(plan.limits.contactEnrichmentCredits),
     }),
   ];
 
