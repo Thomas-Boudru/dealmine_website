@@ -220,12 +220,6 @@ export default function Pricing({ onSelectPlan }) {
           ))}
         </div>
 
-        <p className={styles.capacityNote}>
-          {t(
-            "Additional users, contact credits and monitoring capacity available on all plans.",
-          )}
-        </p>
-
         <div
           className={styles.sliderIndicators}
           role="group"
@@ -247,6 +241,12 @@ export default function Pricing({ onSelectPlan }) {
             />
           ))}
         </div>
+
+        <p className={styles.capacityNote}>
+          {t(
+            "Additional users, contact credits and monitoring capacity available on all plans.",
+          )}
+        </p>
 
         <div className={styles.comparisonControls}>
           <button

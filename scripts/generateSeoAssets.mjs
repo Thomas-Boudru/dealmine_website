@@ -5,11 +5,22 @@ import sharp from "sharp";
 const root = process.cwd();
 const publicDirectory = path.join(root, "public");
 const logoPath = path.join(publicDirectory, "logo", "logo.png");
-const faviconSourcePath = path.join(
+const faviconAssetsDirectory = path.join(
   root,
   "assets",
   "brand",
-  "dealmine-favicon.svg",
+);
+const faviconIcoSourcePath = path.join(
+  faviconAssetsDirectory,
+  "dealmine-favicon.ico",
+);
+const favicon32SourcePath = path.join(
+  faviconAssetsDirectory,
+  "dealmine-favicon-32.png",
+);
+const favicon180SourcePath = path.join(
+  faviconAssetsDirectory,
+  "dealmine-apple-touch-icon.png",
 );
 const backgroundPath = path.join(
   publicDirectory,
@@ -18,53 +29,26 @@ const backgroundPath = path.join(
 );
 const iconsOnly = process.argv.includes("--icons-only");
 
-async function createIcon(size, outputPath) {
-  await sharp(faviconSourcePath)
+async function createIcon(sourcePath, size, outputPath) {
+  await sharp(sourcePath)
     .resize(size, size, { fit: "fill" })
     .png()
     .toFile(outputPath);
 }
 
-function createIco(images) {
-  const directorySize = 6 + images.length * 16;
-  const header = Buffer.alloc(directorySize);
-  header.writeUInt16LE(0, 0);
-  header.writeUInt16LE(1, 2);
-  header.writeUInt16LE(images.length, 4);
-
-  let imageOffset = directorySize;
-  images.forEach(({ size, buffer }, index) => {
-    const entryOffset = 6 + index * 16;
-    header.writeUInt8(size === 256 ? 0 : size, entryOffset);
-    header.writeUInt8(size === 256 ? 0 : size, entryOffset + 1);
-    header.writeUInt8(0, entryOffset + 2);
-    header.writeUInt8(0, entryOffset + 3);
-    header.writeUInt16LE(1, entryOffset + 4);
-    header.writeUInt16LE(32, entryOffset + 6);
-    header.writeUInt32LE(buffer.length, entryOffset + 8);
-    header.writeUInt32LE(imageOffset, entryOffset + 12);
-    imageOffset += buffer.length;
-  });
-
-  return Buffer.concat([header, ...images.map(({ buffer }) => buffer)]);
-}
-
-await createIcon(32, path.join(publicDirectory, "favicon.png"));
-await createIcon(96, path.join(publicDirectory, "favicon-96x96.png"));
-await createIcon(192, path.join(publicDirectory, "icon-192.png"));
-await createIcon(180, path.join(publicDirectory, "apple-touch-icon.png"));
-await createIcon(512, path.join(publicDirectory, "icon-512.png"));
-
-const icoImages = await Promise.all(
-  [16, 32, 48].map(async (size) => ({
-    size,
-    buffer: await sharp(faviconSourcePath).resize(size, size).png().toBuffer(),
-  })),
-);
-await fs.writeFile(
-  path.join(publicDirectory, "favicon.ico"),
-  createIco(icoImages),
-);
+await Promise.all([
+  fs.copyFile(faviconIcoSourcePath, path.join(publicDirectory, "favicon.ico")),
+  fs.copyFile(favicon32SourcePath, path.join(publicDirectory, "favicon.png")),
+  fs.copyFile(
+    favicon180SourcePath,
+    path.join(publicDirectory, "apple-touch-icon.png"),
+  ),
+  createIcon(
+    favicon180SourcePath,
+    96,
+    path.join(publicDirectory, "favicon-96x96.png"),
+  ),
+]);
 
 if (!iconsOnly) {
   await sharp(logoPath)
@@ -86,7 +70,7 @@ if (!iconsOnly) {
       </linearGradient>
     </defs>
     <rect width="1200" height="630" fill="url(#shade)"/>
-    <text x="160" y="114" fill="#f5f5f5" font-family="Space Grotesk, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-2">DealMine</text>
+    <text x="160" y="114" fill="#f5f5f5" font-family="Space Grotesk, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-2">Dealmine</text>
     <text x="70" y="294" fill="#f8e3c3" font-family="Space Grotesk, Arial, sans-serif" font-size="58" font-weight="600" letter-spacing="-2.5">Discover opportunities</text>
     <text x="70" y="359" fill="#f8e3c3" font-family="Space Grotesk, Arial, sans-serif" font-size="58" font-weight="600" letter-spacing="-2.5">others miss.</text>
     <text x="72" y="437" fill="#f5f5f5" fill-opacity="0.82" font-family="Manrope, Arial, sans-serif" font-size="25">AI-powered B2B intelligence, buying signals</text>
@@ -108,6 +92,6 @@ if (!iconsOnly) {
 
 console.log(
   iconsOnly
-    ? "Generated DealMine favicon and application icons."
-    : "Generated DealMine SEO icons and Open Graph image.",
+    ? "Generated Dealmine favicon and application icons."
+    : "Generated Dealmine SEO icons and Open Graph image.",
 );

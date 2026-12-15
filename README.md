@@ -1,6 +1,6 @@
-# DealMine Website
+# Dealmine Website
 
-The public marketing website for DealMine, built with Next.js Pages Router and JavaScript.
+The public marketing website for Dealmine, built with Next.js Pages Router and JavaScript.
 
 ## Getting started
 

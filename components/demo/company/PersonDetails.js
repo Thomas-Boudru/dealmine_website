@@ -26,8 +26,8 @@ export default function PersonDetails({ company, person, formatDate, onClose }) 
   const handleLookup = (type) => {
     showFeedback(
       type === "email"
-        ? "Professional email lookup will be available in the full version of DealMine."
-        : "Professional phone lookup will be available in the full version of DealMine.",
+        ? "Professional email lookup will be available in the full version of Dealmine."
+        : "Professional phone lookup will be available in the full version of Dealmine.",
     );
   };
 
@@ -57,7 +57,7 @@ export default function PersonDetails({ company, person, formatDate, onClose }) 
       <PersonInformationFreshness
         freshness={person.freshness}
         formatDate={formatDate}
-        onRefresh={() => showFeedback("Information refresh will be available in the full version of DealMine.")}
+        onRefresh={() => showFeedback("Information refresh will be available in the full version of Dealmine.")}
       />
 
       {feedback && <p className={styles.demoFeedback} role="status">{feedback}</p>}

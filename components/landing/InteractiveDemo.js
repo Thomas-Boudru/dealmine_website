@@ -11,7 +11,7 @@ export default function InteractiveDemo() {
     <section id="interactive-demo" className={styles.section}>
       <div className={styles.container}>
         <div className={styles.intro}>
-          <h2 className={styles.title}>{t("See DealMine in action.")}</h2>
+          <h2 className={styles.title}>{t("See Dealmine in action.")}</h2>
         </div>
 
         <DemoFrame />

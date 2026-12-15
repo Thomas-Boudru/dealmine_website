@@ -28,9 +28,9 @@ export default function ContactPage() {
   return (
     <SecondaryPageLayout>
       <SeoHead
-        title={`${t("Contact")} | DealMine`}
+        title={`${t("Contact")} | Dealmine`}
         description={t(
-          "Get in touch with DealMine or schedule a call to discover how we can help your business.",
+          "Get in touch with Dealmine or schedule a call to discover how we can help your business.",
         )}
         path="/contact"
         pageLabel={t("Contact")}
@@ -42,7 +42,7 @@ export default function ContactPage() {
 
           <p className={styles.description}>
             {t(
-              "Have a question about DealMine or want to explore how it could help your business? We'd love to hear from you.",
+              "Have a question about Dealmine or want to explore how it could help your business? We'd love to hear from you.",
             )}
           </p>
         </header>
@@ -130,11 +130,11 @@ export default function ContactPage() {
               aria-hidden="true"
             />
 
-            <h2>{t("Discover DealMine")}</h2>
+            <h2>{t("Discover Dealmine")}</h2>
 
             <p className={styles.meetingDescription}>
               {t(
-                "Let's explore your business needs and discuss how DealMine could support your commercial strategy.",
+                "Let's explore your business needs and discuss how Dealmine could support your commercial strategy.",
               )}
             </p>
 

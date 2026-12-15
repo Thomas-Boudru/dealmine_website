@@ -29,7 +29,7 @@ export default function FAQ() {
           </h2>
 
           <p className={styles.description}>
-            {t("Everything you need to know about DealMine.")}
+            {t("Everything you need to know about Dealmine.")}
           </p>
 
           <div className={styles.contact}>

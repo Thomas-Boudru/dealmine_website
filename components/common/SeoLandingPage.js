@@ -42,7 +42,7 @@ export default function SeoLandingPage({ pageId }) {
               openEarlyAccess({ button_location: `${pageId}_hero` })
             }
           >
-            {t("Get early access to DealMine")}
+            {t("Get early access to Dealmine")}
             <ArrowRight size={17} aria-hidden="true" />
           </button>
         </header>
@@ -59,7 +59,7 @@ export default function SeoLandingPage({ pageId }) {
         </div>
 
         <aside className={styles.related} aria-labelledby="related-heading">
-          <p className={styles.relatedEyebrow}>{t("Explore DealMine")}</p>
+          <p className={styles.relatedEyebrow}>{t("Explore Dealmine")}</p>
           <h2 id="related-heading">{t("Continue exploring")}</h2>
           <div className={styles.relatedLinks}>
             {page.related.map((relatedId) => (

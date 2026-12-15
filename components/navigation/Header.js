@@ -304,7 +304,7 @@ export default function Header({
             <Link
               href="/"
               className={styles.logoLink}
-              aria-label="DealMine"
+              aria-label="Dealmine"
               onClick={closeMenus}
             >
               <Image

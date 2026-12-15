@@ -16,7 +16,7 @@ import {
 import { SITE_NAME, SITE_URL } from "../../lib/siteConfig";
 
 const ORGANIZATION_DESCRIPTION =
-  "DealMine is an AI-powered B2B intelligence platform for company discovery, buying signals, public tenders, company monitoring and competitive insights.";
+  "Dealmine is an AI-powered B2B intelligence platform for company discovery, buying signals, public tenders, company monitoring and competitive insights.";
 
 function safeJson(value) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
@@ -27,7 +27,7 @@ export default function SeoHead({
   description,
   path = "",
   image = DEFAULT_SOCIAL_IMAGE,
-  imageAlt = "DealMine — AI-powered B2B intelligence",
+  imageAlt = "Dealmine — AI-powered B2B intelligence",
   pageLabel,
   includeWebsite = false,
   noindex = false,

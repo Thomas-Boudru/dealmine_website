@@ -44,9 +44,9 @@ export default function LandingPage() {
   return (
     <div className={styles.page}>
       <SeoHead
-        title={t("DealMine — AI-Powered B2B Intelligence & Buying Signals")}
+        title={t("Dealmine — AI-Powered B2B Intelligence & Buying Signals")}
         description={t(
-          "Discover companies, uncover buying signals, explore public tenders and monitor competitors with DealMine, your AI-powered B2B intelligence platform.",
+          "Discover companies, uncover buying signals, explore public tenders and monitor competitors with Dealmine, your AI-powered B2B intelligence platform.",
         )}
         includeWebsite
       />

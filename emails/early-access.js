@@ -43,10 +43,10 @@ export function getEarlyAccessEmail({ fullName, language }) {
 
   const greeting = firstName ? `${t("Hi")} ${firstName},` : `${t("Hi")},`;
 
-  const subject = t("You're on the list — DealMine");
+  const subject = t("You're on the list — Dealmine");
 
   const previewText = t(
-    "You're on the list. We'll let you know when DealMine is ready for you.",
+    "You're on the list. We'll let you know when Dealmine is ready for you.",
   );
 
   const introduction = t(
@@ -468,7 +468,7 @@ export function getEarlyAccessEmail({ fullName, language }) {
                 line-height:25px;
                 color:#383838;
               ">
-                ${e("Thank you for your interest in DealMine.")}
+                ${e("Thank you for your interest in Dealmine.")}
               </p>
 
               <p style="
@@ -630,7 +630,7 @@ export function getEarlyAccessEmail({ fullName, language }) {
                 ${e("See you soon,")}
                 <br>
                 <strong style="color:#141414;">
-                  ${e("The DealMine team")}
+                  ${e("The Dealmine team")}
                 </strong>
               </p>
 
@@ -699,7 +699,7 @@ export function getEarlyAccessEmail({ fullName, language }) {
                       color:#777777;
                     "
                   >
-                    &copy; ${year} DealMine
+                    &copy; ${year} Dealmine
                     &nbsp;&middot;&nbsp;
 
                     <a
@@ -729,7 +729,7 @@ export function getEarlyAccessEmail({ fullName, language }) {
   const text = [
     subject,
     greeting,
-    t("Thank you for your interest in DealMine."),
+    t("Thank you for your interest in Dealmine."),
     introduction,
     [t("Company insights"), t("Business signals"), t("New opportunities")].join(
       " · ",
@@ -738,7 +738,7 @@ export function getEarlyAccessEmail({ fullName, language }) {
     demoText,
     `${t("Book a personal demo")}: ${BOOKING_URL}`,
     t("See you soon,"),
-    t("The DealMine team"),
+    t("The Dealmine team"),
     SITE_URL,
   ].join("\n\n");
 

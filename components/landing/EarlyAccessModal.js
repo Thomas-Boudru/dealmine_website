@@ -198,7 +198,7 @@ export default function EarlyAccessModal({
 
           <p className={styles.description}>
             {t(
-              "DealMine is currently in development. Access to the platform will initially be available to selected early users.",
+              "Dealmine is currently in development. Access to the platform will initially be available to selected early users.",
             )}
           </p>
 
@@ -239,12 +239,12 @@ export default function EarlyAccessModal({
 
           <p className={styles.description}>
             {t(
-              "Thank you for your interest in DealMine. We'll be in touch when early access becomes available.",
+              "Thank you for your interest in Dealmine. We'll be in touch when early access becomes available.",
             )}
           </p>
 
           <div className={styles.demoPrompt}>
-            <strong>{t("Want to discover DealMine sooner?")}</strong>
+            <strong>{t("Want to discover Dealmine sooner?")}</strong>
           </div>
 
           <a
@@ -272,7 +272,7 @@ export default function EarlyAccessModal({
 
             <p className={styles.description}>
               {t(
-                "Be among the first to try DealMine and discover a smarter way to explore your market.",
+                "Be among the first to try Dealmine and discover a smarter way to explore your market.",
               )}
             </p>
           </div>

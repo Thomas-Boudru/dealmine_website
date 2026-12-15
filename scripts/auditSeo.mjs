@@ -16,8 +16,6 @@ const assets = [
   "/favicon.ico",
   "/favicon.png",
   "/favicon-96x96.png",
-  "/icon-192.png",
-  "/icon-512.png",
   "/apple-touch-icon.png",
   "/logo/dealmine-logo-512.png",
   "/images/dealmine-og.png",
@@ -208,26 +206,34 @@ expect(
 expect(robots.includes("Disallow: /api/"), "robots.txt does not exclude /api/");
 
 const auditOrigin = new URL(origin);
-const redirectResponse = await new Promise((resolve, reject) => {
-  const request = http.request(
-    {
-      hostname: auditOrigin.hostname,
-      port: auditOrigin.port,
-      path: "/seo-redirect-check",
-      method: "GET",
-      headers: { host: "dealmine.io" },
-    },
-    (response) => {
-      response.resume();
-      resolve({
-        status: response.statusCode,
-        location: response.headers.location,
-      });
-    },
-  );
-  request.on("error", reject);
-  request.end();
-});
+const localAudit = ["localhost", "127.0.0.1"].includes(auditOrigin.hostname);
+const redirectResponse = localAudit
+  ? await new Promise((resolve, reject) => {
+      const request = http.request(
+        {
+          hostname: auditOrigin.hostname,
+          port: auditOrigin.port,
+          path: "/seo-redirect-check",
+          method: "GET",
+          headers: { host: "dealmine.io" },
+        },
+        (response) => {
+          response.resume();
+          resolve({
+            status: response.statusCode,
+            location: response.headers.location,
+          });
+        },
+      );
+      request.on("error", reject);
+      request.end();
+    })
+  : await fetch("https://dealmine.io/seo-redirect-check", {
+      redirect: "manual",
+    }).then((response) => ({
+      status: response.status,
+      location: response.headers.get("location"),
+    }));
 expect(
   [307, 308].includes(redirectResponse.status),
   `Non-www redirect returned ${redirectResponse.status}`,

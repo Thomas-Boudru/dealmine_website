@@ -179,7 +179,7 @@ export function AnalyticsConsentProvider({ children }) {
               {t(
                 isAnalyticsExcluded
                   ? "This browser is excluded from production analytics. You can include it again at any time."
-                  : "With your permission, DealMine stores an anonymous analytics identifier in this browser and sends privacy-friendly traffic and conversion events to PostHog. No analytics cookies, session recordings, form content or personal profiles are used.",
+                  : "With your permission, Dealmine stores an anonymous analytics identifier in this browser and sends privacy-friendly traffic and conversion events to PostHog. No analytics cookies, session recordings, form content or personal profiles are used.",
               )}{" "}
               <Link href="/privacy-policy">{t("Learn more")}</Link>
             </p>

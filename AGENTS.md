@@ -1,8 +1,8 @@
-# DealMine Website
+# Dealmine Website
 
 ## Project architecture
 
-- This repository contains DealMine's public marketing website only. It is not the DealMine SaaS application.
+- This repository contains Dealmine's public marketing website only. It is not the Dealmine SaaS application.
 - Use the Next.js Pages Router. Keep route files in `pages/` and keep the root-level project structure; do not introduce a `src/` directory.
 - Keep pages lightweight. Each page should import its corresponding main component from `components/`.
 - Organize reusable UI in `components/navigation/`, `components/landing/`, `components/demo/`, and `components/common/`.

@@ -18,8 +18,8 @@ export default function LegalDocument({ title, introduction, sections }) {
   return (
     <SecondaryPageLayout width="reading">
       <SeoHead
-        title={`${t(title)} | DealMine`}
-        description={t("Legal information and policies for the DealMine website.")}
+        title={`${t(title)} | Dealmine`}
+        description={t("Legal information and policies for the Dealmine website.")}
         path={title === "Privacy Policy" ? "/privacy-policy" : "/terms-of-service"}
         pageLabel={t(title)}
         noindex

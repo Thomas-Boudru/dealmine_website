@@ -86,7 +86,7 @@ const FOOTER_GROUPS = [
     title: "Company",
     links: [
       {
-        label: "About DealMine",
+        label: "About Dealmine",
         href: "/about",
       },
       {
@@ -120,7 +120,7 @@ export default function Footer({ onEarlyAccess }) {
       <div className={styles.container}>
         <div className={styles.main}>
           <div className={styles.brand}>
-            <Link href="/" className={styles.logo} aria-label="DealMine">
+            <Link href="/" className={styles.logo} aria-label="Dealmine">
               <Image
                 src="/logo/logo.png"
                 alt=""
@@ -176,7 +176,7 @@ export default function Footer({ onEarlyAccess }) {
 
         <div className={styles.bottom}>
           <p className={styles.copyright}>
-            © {new Date().getFullYear()} DealMine. {t("All rights reserved.")}
+            © {new Date().getFullYear()} Dealmine. {t("All rights reserved.")}
           </p>
 
           <div className={styles.preferences}>
