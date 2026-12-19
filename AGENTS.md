@@ -1,13 +1,25 @@
-# Dealmine Website
+# Dealmine Frontend
 
-## Project architecture
+## Working principles
 
-- This repository contains Dealmine's public marketing website only. It is not the Dealmine SaaS application.
-- Use the Next.js Pages Router. Keep route files in `pages/` and keep the root-level project structure; do not introduce a `src/` directory.
-- Keep pages lightweight. Each page should import its corresponding main component from `components/`.
-- Organize reusable UI in `components/navigation/`, `components/landing/`, `components/demo/`, and `components/common/`.
-- Keep static demonstration content in `data/`, shared utilities in `lib/`, and reusable hooks in `hooks/`.
-- Place fonts and public assets in `assets/` and `public/`, respectively.
+- Apply KISS, YAGNI, and DRY. Optimize for the lowest overall complexity.
+- Prefer modifying an existing implementation over creating a parallel one.
+- Avoid speculative architecture, unnecessary dependencies, excessive indirection, wrapper components, and barrel files.
+- Keep refactoring proportionate to the task. Do not perform unrelated cleanup or formatting.
+- Remove replaced or obsolete code only when its lack of use is conclusive and removal is safe.
+
+## Architecture
+
+- This repository contains the public website and will progressively contain the authenticated SaaS frontend. Backend business services remain in separate repositories.
+- Use the Next.js Pages Router, JavaScript, and the root-level structure. Do not introduce the App Router, TypeScript, a monorepo, or `src/`.
+- Keep `pages/` focused on routing, route parameters, page-level loading, metadata, composition, and authentication boundaries.
+- Put domain-specific components, pages, hooks, services, utilities, data, and styles in `features/<feature>/` by default.
+- Put UI in `components/` only when it is genuinely shared across feature boundaries. Extract shared code only when reuse or a common foundation is established.
+- Keep shared technical infrastructure in `lib/`, shared hooks in `hooks/`, translations in `i18n/` and `locales/`, and global design foundations in `styles/`.
+- Maintain clear ownership and dependency direction: routes may import features; features may import shared code; shared code must not import features.
+- Avoid circular dependencies, excessive nesting, and ambiguous directories such as `common`, `misc`, or `helpers`.
+- Create directories only when they contain useful current code. Do not scaffold future features or routes.
+- See `docs/architecture.md` for implemented boundaries and future direction.
 
 ## Technical stack
 
@@ -23,8 +35,8 @@
 
 - Use functional React components and default exports.
 - Use PascalCase for component names and component files. Use camelCase for variables, functions, and CSS class names.
-- Give each component its own CSS Module under the matching folder in `styles/`.
-- Keep static demo data separate from React components.
+- Keep feature-specific CSS Modules within the owning feature. Keep only global styles and shared design foundations in `styles/`.
+- Keep static data separate from React components and inside its owning feature unless genuinely shared.
 - Prefer readable, focused components and existing shared helpers over unnecessary abstractions.
 - Avoid inline styles unless a value must be dynamic.
 
@@ -42,6 +54,12 @@
 - The visual direction is premium and readable, combining charcoal, champagne, warm beige, and off-white.
 - Keep component styling in CSS Modules; use global CSS only for resets, typography defaults, and shared behavior.
 
+## Product consistency
+
+- Reuse existing components, styles, tokens, and interaction patterns.
+- Preserve visual language, responsive behavior, accessibility, analytics, SEO, routes, and public asset URLs during refactoring.
+- Do not change product behavior, copy, translations, or event names as a side effect of structural work.
+
 ## Accessibility and responsive requirements
 
 - Use semantic HTML and accessible interactive elements with visible keyboard focus.
@@ -49,12 +67,20 @@
 - Design responsively using the shared spacing tokens and test narrow viewports.
 - Do not hide horizontal overflow globally to mask layout problems.
 
-## Incremental implementation
+## Security and backend boundaries
 
-- Implement future landing-page sections incrementally and only as requested.
-- Do not modify unrelated components or broaden a task beyond its requested scope.
-- The current homepage is only a temporary technical verification page; do not treat it as the completed landing page.
-- Keep the marketing website distinct from future SaaS application features. Do not add authentication, databases, payments, backend services, or API integrations here unless explicitly requested.
+- Preserve server/client execution boundaries. Never expose private credentials, privileged operations, or server-only environment variables to browser bundles.
+- Keep business authorization, accounting calculations, and privileged database access in the backend.
+- Do not add direct browser access to privileged business database operations.
+- Centralize future business API access within the owning feature or a justified shared client; do not introduce a speculative API framework or state library.
+
+## Testing and decisions
+
+- Use the existing test and validation infrastructure. Add proportionate tests for meaningful behavior and regression risks; avoid redundant tests and validation-only dependencies.
+- Run lint and a production build after structural or routing changes. Use existing SEO and smoke tooling when relevant.
+- Make routine implementation and file-organization decisions autonomously when they follow these conventions.
+- Request approval before new dependencies, material architectural changes, or business decisions outside the task scope.
+- Report genuine blockers, pre-existing failures, and significant deviations clearly.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

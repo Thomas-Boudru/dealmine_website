@@ -2,8 +2,8 @@ import { useEffect, useMemo } from "react";
 import { I18nextProvider } from "react-i18next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import { createI18nInstance } from "../i18n/i18n";
-import { EarlyAccessProvider } from "../components/common/EarlyAccessContext";
-import { AnalyticsConsentProvider } from "../components/common/AnalyticsConsent";
+import { EarlyAccessProvider } from "../features/early-access/EarlyAccessContext";
+import { AnalyticsConsentProvider } from "../components/analytics/AnalyticsConsent";
 import "../styles/globals.css";
 
 const headingFont = Space_Grotesk({

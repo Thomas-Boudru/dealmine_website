@@ -1,8 +1,8 @@
-import LegalDocument from "../components/common/LegalDocument";
+import LegalDocument from "../features/marketing/pages/LegalDocument";
 import {
   TERMS_INTRODUCTION,
   TERMS_SECTIONS,
-} from "../data/legalDocuments";
+} from "../features/marketing/data/legalDocuments";
 
 export default function TermsOfServicePage() {
   return (

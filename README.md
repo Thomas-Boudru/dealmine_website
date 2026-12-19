@@ -1,6 +1,8 @@
 # Dealmine Website
 
-The public marketing website for Dealmine, built with Next.js Pages Router and JavaScript.
+The Next.js frontend for Dealmine. It currently serves the public marketing
+website and is structured to add the authenticated SaaS experience
+incrementally without creating a separate frontend application.
 
 ## Getting started
 
@@ -28,8 +30,16 @@ The development server runs at [http://localhost:3001](http://localhost:3001).
 
 Translation resources are in `locales/`; request-isolated i18next instances are created in `i18n/i18n.js`.
 
-## Project conventions
+## Architecture
 
-See [AGENTS.md](./AGENTS.md) for the architecture, styling, translation, and accessibility conventions.
+- `pages/` owns routing, page-level loading, metadata composition, and API route entry points.
+- `features/marketing/` owns the current marketing pages, demonstrations, data, hooks, utilities, and styles.
+- `features/early-access/` owns the early-access client experience; its API route and email template retain their framework-specific locations.
+- `components/` contains UI that is genuinely shared across feature boundaries.
+- `lib/` contains shared technical infrastructure, including analytics, SEO, email, and server-only clients.
+- `i18n/` and `locales/` contain the translation runtime and English, French, and Dutch resources.
+- `styles/` contains global styles and design tokens; feature-specific CSS Modules live with their owning feature.
 
-Copy `.env.example` to `.env.local` when configuring optional public site variables. Analytics and tracking are not enabled.
+See [docs/architecture.md](./docs/architecture.md) for implemented boundaries and future architectural direction. See [AGENTS.md](./AGENTS.md) for actionable development rules.
+
+Copy `.env.example` to `.env.local` when configuring optional public site variables.
